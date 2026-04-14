@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bond Portfolio Planner</title>
+<style>
+:root {
+  --bg-dark: #1a1a2e;
+  --bg-mid: #16213e;
+  --bg-light: #0f3460;
+  --bg-card: #1e2a45;
+  --text: #e0e0e0;
+  --text-dim: #8899aa;
+  --text-bright: #ffffff;
+  --border: #2a3a55;
+  --accent: #4fc3f7;
+  --green: #4caf50;
+  --red: #ef5350;
+  --amber: #ffb74d;
+  --row-even: #1a2740;
+  --row-odd: #1e2e4a;
+  --pin-green: #2e7d3233;
+  --exclude-red: #b7171733;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg-dark); color: var(--text); font-size: 13px; height: 100vh; overflow: hidden; }
+
+/* Top Bar */
+#topbar { background: var(--bg-mid); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; z-index: 10; }
+#topbar label { font-size: 12px; color: var(--text-dim); display: flex; flex-direction: column; gap: 2px; }
+#topbar input, #topbar select { background: var(--bg-dark); border: 1px solid var(--border); color: var(--text-bright); padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+#topbar input[type="number"] { width: 110px; }
+#topbar input[type="date"] { width: 130px; }
+#topbar .info-pill { background: var(--bg-light); padding: 4px 10px; border-radius: 12px; font-size: 11px; color: var(--accent); }
+#tranche-dates-container { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Layout */
+#main-layout { display: flex; height: calc(100vh - 52px); }
+#sidebar { width: 310px; min-width: 310px; background: var(--bg-mid); border-right: 1px solid var(--border); overflow-y: auto; padding: 12px; }
+#content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Sidebar */
+.filter-section { margin-bottom: 14px; }
+.filter-section h3 { font-size: 12px; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.filter-section label { font-size: 12px; cursor: pointer; }
+.radio-group, .checkbox-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.radio-group label, .checkbox-group label { display: flex; align-items: center; gap: 3px; padding: 2px 6px; background: var(--bg-dark); border-radius: 4px; font-size: 11px; }
+.range-inputs { display: flex; gap: 6px; align-items: center; }
+.range-inputs input { width: 70px; background: var(--bg-dark); border: 1px solid var(--border); color: var(--text); padding: 3px 6px; border-radius: 4px; font-size: 12px; }
+.range-inputs span { color: var(--text-dim); }
+.slider-container { display: flex; align-items: center; gap: 8px; }
+.slider-container input[type="range"] { flex: 1; accent-color: var(--accent); }
+.slider-container span { font-size: 12px; min-width: 35px; text-align: right; color: var(--text-bright); }
+#sidebar input[type="number"] { width: 100px; background: var(--bg-dark); border: 1px solid var(--border); color: var(--text); padding: 3px 6px; border-radius: 4px; font-size: 12px; }
+#btn-reset { width: 100%; padding: 6px; background: var(--bg-light); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; cursor: pointer; font-size: 12px; margin-top: 6px; }
+#btn-reset:hover { background: var(--accent); color: var(--bg-dark); }
+
+/* Bond table area */
+#table-area { flex: 1; overflow: auto; min-height: 200px; }
+#bond-count { padding: 6px 12px; font-size: 12px; color: var(--text-dim); background: var(--bg-card); border-bottom: 1px solid var(--border); }
+#bond-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#bond-table thead { position: sticky; top: 0; z-index: 5; }
+#bond-table th { background: var(--bg-light); color: var(--accent); padding: 6px 8px; text-align: left; cursor: pointer; user-select: none; white-space: nowrap; border-bottom: 2px solid var(--border); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+#bond-table th:hover { background: #1a4a7a; }
+#bond-table th .sort-arrow { font-size: 10px; margin-left: 3px; }
+#bond-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+#bond-table tbody tr:nth-child(even) { background: var(--row-even); }
+#bond-table tbody tr:nth-child(odd) { background: var(--row-odd); }
+#bond-table tr.status-pinned { background: var(--pin-green) !important; }
+#bond-table tr.status-excluded { background: var(--exclude-red) !important; opacity: 0.6; }
+#bond-table tr.no-ask { opacity: 0.45; }
+.status-cell { cursor: pointer; width: 28px; text-align: center; font-size: 14px; }
+.ytm-positive { color: var(--green); }
+.ytm-negative { color: var(--red); }
+.bucket-color-0 { border-left: 3px solid #4fc3f7; }
+.bucket-color-1 { border-left: 3px solid #81c784; }
+.bucket-color-2 { border-left: 3px solid #ffb74d; }
+.bucket-color-3 { border-left: 3px solid #ce93d8; }
+.bucket-color-4 { border-left: 3px solid #ef5350; }
+.bucket-color-5 { border-left: 3px solid #4dd0e1; }
+.bucket-color-6 { border-left: 3px solid #aed581; }
+.bucket-color-7 { border-left: 3px solid #ff8a65; }
+.bucket-color-8 { border-left: 3px solid #90a4ae; }
+.bucket-color-9 { border-left: 3px solid #f48fb1; }
+.bucket-color-none { border-left: 3px solid transparent; }
+
+/* Portfolio summary */
+#portfolio-area { border-top: 2px solid var(--border); overflow-y: auto; max-height: 45vh; min-height: 180px; background: var(--bg-card); }
+#portfolio-area h2 { padding: 8px 12px; font-size: 14px; color: var(--accent); background: var(--bg-mid); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+.portfolio-actions { display: flex; gap: 6px; }
+.portfolio-actions button, .portfolio-actions select { padding: 3px 10px; font-size: 11px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; background: var(--bg-dark); color: var(--text); }
+.portfolio-actions button:hover { background: var(--accent); color: var(--bg-dark); }
+.bucket-section { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.bucket-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.bucket-label { font-weight: 600; font-size: 13px; }
+.bucket-budget { color: var(--accent); font-size: 12px; }
+.bucket-bonds-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 4px; }
+.bucket-bonds-table th { text-align: left; padding: 2px 6px; color: var(--text-dim); font-weight: 500; }
+.bucket-bonds-table td { padding: 2px 6px; }
+.bucket-subtotals { font-size: 11px; color: var(--text-dim); display: flex; gap: 16px; padding-top: 4px; border-top: 1px solid var(--border); }
+.bucket-subtotals span { }
+.bucket-empty { color: var(--text-dim); font-style: italic; font-size: 12px; }
+#totals-bar { background: var(--bg-light); padding: 10px 16px; display: flex; gap: 24px; flex-wrap: wrap; border-top: 2px solid var(--accent); position: sticky; bottom: 0; }
+#totals-bar .total-item { display: flex; flex-direction: column; }
+#totals-bar .total-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+#totals-bar .total-value { font-size: 14px; font-weight: 700; color: var(--text-bright); }
+
+/* Compare modal */
+#compare-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 100; justify-content: center; align-items: center; }
+#compare-modal.active { display: flex; }
+#compare-content { background: var(--bg-mid); border: 1px solid var(--border); border-radius: 8px; padding: 20px; max-width: 800px; width: 90%; max-height: 80vh; overflow: auto; }
+#compare-content h3 { color: var(--accent); margin-bottom: 12px; }
+#compare-content table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#compare-content th, #compare-content td { padding: 6px 10px; border: 1px solid var(--border); text-align: left; }
+#compare-content th { background: var(--bg-light); color: var(--accent); }
+#compare-close { float: right; background: var(--red); color: white; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Resize handle */
+#resize-handle { height: 4px; background: var(--border); cursor: ns-resize; }
+#resize-handle:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <label>Total Budget
+    <input type="number" id="total-budget" value="900000" min="0" step="10000">
+  </label>
+  <label>Runway Amount
+    <input type="number" id="runway-amount" value="250000" min="0" step="10000">
+  </label>
+  <div class="info-pill" id="parking-amount-display">Parking: &euro;650,000</div>
+  <label>Parking Tranches
+    <select id="tranche-count">
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4" selected>4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+    </select>
+  </label>
+  <div id="tranche-dates-container"></div>
+  <label>Runway Sub-periods
+    <select id="runway-subperiods">
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" selected>5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+    </select>
+  </label>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div id="main-layout">
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="filter-section">
+      <h3>Currency</h3>
+      <div class="radio-group">
+        <label><input type="radio" name="currency" value="EUR" checked> EUR</label>
+        <label><input type="radio" name="currency" value="USD"> USD</label>
+        <label><input type="radio" name="currency" value="Both"> Both</label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h3>Rating</h3>
+      <div class="checkbox-group" id="rating-checkboxes"></div>
+    </div>
+    <div class="filter-section">
+      <h3>Callable</h3>
+      <div class="radio-group">
+        <label><input type="radio" name="callable" value="exclude" checked> Exclude</label>
+        <label><input type="radio" name="callable" value="include"> Include</label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h3>Coupon Range (%)</h3>
+      <div class="range-inputs">
+        <input type="number" id="coupon-min" value="0" min="0" max="100" step="0.1">
+        <span>&mdash;</span>
+        <input type="number" id="coupon-max" value="100" min="0" max="100" step="0.1">
+      </div>
+    </div>
+    <div class="filter-section">
+      <h3>YTM Range (%)</h3>
+      <div class="range-inputs">
+        <input type="number" id="ytm-min" value="0" min="-50" max="100" step="0.1">
+        <span>&mdash;</span>
+        <input type="number" id="ytm-max" value="100" min="-50" max="100" step="0.1">
+      </div>
+    </div>
+    <div class="filter-section">
+      <h3>Max per Issuer</h3>
+      <div class="slider-container">
+        <input type="range" id="max-issuer" min="5" max="100" value="20">
+        <span id="max-issuer-val">20%</span>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h3>Max per Sector</h3>
+      <div class="slider-container">
+        <input type="range" id="max-sector" min="5" max="100" value="30">
+        <span id="max-sector-val">30%</span>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h3>Min Nominal Max</h3>
+      <input type="number" id="min-nominal-max" value="10000" min="0" step="1000">
+    </div>
+    <button id="btn-reset">Reset Filters</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content">
+    <div id="bond-count">Showing 0 of 0 bonds</div>
+    <div id="table-area">
+      <table id="bond-table">
+        <thead>
+          <tr>
+            <th data-col="status" style="cursor:default;">&nbsp;</th>
+            <th data-col="is">Issuer <span class="sort-arrow"></span></th>
+            <th data-col="i">ISIN <span class="sort-arrow"></span></th>
+            <th data-col="c">Coupon% <span class="sort-arrow"></span></th>
+            <th data-col="y">YTM% <span class="sort-arrow"></span></th>
+            <th data-col="a">Ask Price <span class="sort-arrow"></span></th>
+            <th data-col="md">Maturity <span class="sort-arrow"></span></th>
+            <th data-col="r">Rating <span class="sort-arrow"></span></th>
+            <th data-col="s">Sector <span class="sort-arrow"></span></th>
+            <th data-col="mn">Min Nom. <span class="sort-arrow"></span></th>
+            <th data-col="ic">Callable <span class="sort-arrow"></span></th>
+          </tr>
+        </thead>
+        <tbody id="bond-tbody"></tbody>
+      </table>
+    </div>
+    <div id="resize-handle"></div>
+    <div id="portfolio-area">
+      <h2>
+        <span>Portfolio Allocation</span>
+        <div class="portfolio-actions">
+          <button id="btn-save">Save Scenario</button>
+          <select id="load-scenario"><option value="">Load Scenario...</option></select>
+          <button id="btn-compare">Compare</button>
+          <button id="btn-export">Export CSV</button>
+        </div>
+      </h2>
+      <div id="portfolio-buckets"></div>
+      <div id="totals-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Compare Modal -->
+<div id="compare-modal">
+  <div id="compare-content">
+    <button id="compare-close">&times;</button>
+    <h3>Scenario Comparison</h3>
+    <div id="compare-body"></div>
+  </div>
+</div>
+
+<script>
+// ============ BOND DATA ============
+const BOND_DATA = [{"i":"US037833BH21","is":"Apple","fn":"APPLE INC","md":"2045-05-13","c":4.38,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Computers & Network","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-13","b":null,"a":null,"y":null,"ym":19.08},{"i":"XS2892988192","is":"Lufthansa","fn":"LUFTHANSA AG MTN 24/32","md":"2032-09-03","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Aviation & Aeronautics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-03","b":101.72,"a":102.61,"y":3.66,"ym":6.39},{"i":"US58013MFT62","is":"McDonald's","fn":"MCDONALD'S CORP","md":"2052-09-09","c":5.15,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Hotel & Tourism","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-09","b":null,"a":null,"y":null,"ym":26.41},{"i":"FR001400QC85","is":"Eramet S.A.","fn":"ERAMET 24/29","md":"2029-11-30","c":6.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Mining","co":"France","mn":100000,"ic":false,"ncd":"2026-11-30","b":92.64,"a":94.51,"y":8.31,"ym":3.63},{"i":"US68389XCV55","is":"Oracle","fn":"ORACLE CORP","md":"2064-09-27","c":5.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-27","b":null,"a":null,"y":null,"ym":38.46},{"i":"US963320BE54","is":"Whirlpool","fn":"WHIRLPOOL CORP","md":"2033-06-15","c":6.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"USA","mn":2000,"ic":true,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":7.17},{"i":"USU9T38AAA86","is":"Under Armour","fn":"UNDER ARMOUR INC","md":"2030-07-15","c":7.25,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Textiles & Clothing","co":"USA","mn":2000,"ic":true,"ncd":"2026-07-15","b":null,"a":null,"y":null,"ym":4.25},{"i":"US70450YAM57","is":"PayPal","fn":"PAYPAL HOLDINGS INC","md":"2052-06-01","c":5.05,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Banking & Finance","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":26.14},{"i":"US30303M8J41","is":"Meta Platforms","fn":"META PLATFORMS INC","md":"2052-08-15","c":4.45,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":26.34},{"i":"US68389XCT00","is":"Oracle","fn":"ORACLE CORP","md":"2034-09-27","c":4.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-27","b":null,"a":null,"y":null,"ym":8.46},{"i":"USC10602BP10","is":"Bombardier","fn":"BOMBARDIER INC","md":"2032-06-01","c":7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Aviation & Aeronautics","co":"Canada","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":6.14},{"i":"US38148LAF31","is":"Goldman Sachs","fn":"GOLDMAN SACHS GROUP INC","md":"2045-05-22","c":5.15,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Banking & Finance","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-22","b":null,"a":null,"y":null,"ym":19.11},{"i":"US458140CH18","is":"Intel","fn":"INTEL CORP","md":"2043-02-10","c":5.63,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-10","b":null,"a":null,"y":null,"ym":16.83},{"i":"US90353TAQ31","is":"Uber","fn":"UBER TECHNOLOGIES INC","md":"2054-09-15","c":5.35,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":28.42},{"i":"US278642AF09","is":"eBay","fn":"EBAY INC","md":"2042-07-15","c":4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-07-15","b":null,"a":null,"y":null,"ym":16.25},{"i":"US855244AX79","is":"Starbucks","fn":"STARBUCKS CORP","md":"2050-03-12","c":3.35,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-12","b":null,"a":null,"y":null,"ym":23.91},{"i":"USP2121VAS36","is":"Carnival","fn":"CARNIVAL CORP","md":"2033-02-15","c":6.13,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Hotel & Tourism","co":"USA","mn":2000,"ic":true,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":6.84},{"i":"US37045VAP58","is":"General Motors","fn":"GENERAL MOTORS CO","md":"2038-04-01","c":5.15,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":11.97},{"i":"US68389XCJ28","is":"Oracle","fn":"ORACLE CORP","md":"2032-11-09","c":6.25,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-09","b":null,"a":null,"y":null,"ym":6.58},{"i":"US37045VAK61","is":"General Motors","fn":"GENERAL MOTORS CO","md":"2036-04-01","c":6.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":9.97},{"i":"US023135BJ40","is":"Amazon.com","fn":"AMAZON.COM INC","md":"2047-08-22","c":4.05,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-22","b":null,"a":null,"y":null,"ym":21.36},{"i":"US87264AAX37","is":"T-Mobile US","fn":"T-MOBILE USA INC","md":"2040-04-15","c":4.38,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":14.01},{"i":"US64110LBA35","is":"Netflix","fn":"NETFLIX INC","md":"2054-08-15","c":5.4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":28.34},{"i":"US713448FN30","is":"PepsiCo","fn":"PEPSICO INC","md":"2052-07-18","c":4.2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-07-18","b":null,"a":null,"y":null,"ym":26.26},{"i":"US716973AF98","is":"Pfizer","fn":"PFIZER INVESTMENT ENTER","md":"2043-05-19","c":5.11,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-19","b":null,"a":null,"y":null,"ym":17.1},{"i":"XS3091660194","is":"ZF Europe Finance B.V.","fn":"ZF EUROPE FI 25/30","md":"2030-06-12","c":7,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"","co":"Netherlands","mn":100000,"ic":true,"ncd":"2026-06-12","b":null,"a":null,"y":null,"ym":4.16},{"i":"US244199BM65","is":"Deere & Co","fn":"DEERE & COMPANY","md":"2055-01-19","c":5.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Machinery","co":"USA","mn":2000,"ic":true,"ncd":"2026-07-19","b":null,"a":null,"y":null,"ym":28.77},{"i":"US594918CE21","is":"Microsoft Corp.","fn":"MICROSOFT CORP","md":"2052-03-17","c":2.92,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-17","b":null,"a":null,"y":null,"ym":25.93},{"i":"US02079KAF49","is":"Alphabet","fn":"ALPHABET INC","md":"2050-08-15","c":2.05,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":24.34},{"i":"US67066GAH74","is":"NVIDIA","fn":"NVIDIA CORP","md":"2050-04-01","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":23.97},{"i":"US046353AG32","is":"AstraZeneca","fn":"ASTRAZENECA PLC","md":"2042-09-18","c":4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-18","b":null,"a":null,"y":null,"ym":16.43},{"i":"US149123CB51","is":"Caterpillar","fn":"CATERPILLAR INC","md":"2042-08-15","c":3.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Machinery","co":"USA","mn":2000,"ic":true,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":16.34},{"i":"US478160BV55","is":"Johnson & Johnson","fn":"JOHNSON & JOHNSON","md":"2046-03-01","c":3.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Consumer Goods","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-01","b":null,"a":null,"y":null,"ym":19.88},{"i":"US437076CC49","is":"Home Depot","fn":"HOME DEPOT INC","md":"2040-04-15","c":3.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Retail & Stores","co":"USA","mn":2000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":14.01},{"i":"US92343VHG23","is":"Verizon Communications Inc.","fn":"VERIZON COMMUNICATIONS","md":"2036-01-15","c":5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"","mn":2000,"ic":true,"ncd":"2026-07-15","b":null,"a":null,"y":null,"ym":9.76},{"i":"USU09513KM06","is":"BMW","fn":"BMW US CAPITAL LLC","md":"2035-03-21","c":5.4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Vehicles","co":"USA","mn":2000,"ic":true,"ncd":"2026-09-21","b":null,"a":null,"y":null,"ym":8.94},{"i":"USK0479SAG32","is":"A.P.Moeller-Maersk A/S","fn":"AP MOLLER-MAERSK A/S","md":"2033-09-14","c":5.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"","mn":2000,"ic":false,"ncd":"2026-09-14","b":null,"a":null,"y":null,"ym":7.42},{"i":"US67066GAG91","is":"NVIDIA","fn":"NVIDIA CORP","md":"2040-04-01","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":13.97},{"i":"US70450YAP88","is":"PayPal","fn":"PAYPAL HOLDINGS INC","md":"2034-06-01","c":5.15,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Banking & Finance","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":8.13},{"i":"US87264ADT97","is":"T-Mobile US","fn":"T-MOBILE USA INC","md":"2035-05-15","c":5.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB","s":"Telecommunication","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":9.09},{"i":"US097023CJ22","is":"Boeing","fn":"BOEING CO","md":"2034-05-01","c":3.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Aviation & Aeronautics","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-01","b":null,"a":null,"y":null,"ym":8.05},{"i":"US68389XCN30","is":"Oracle","fn":"ORACLE CORP","md":"2030-05-06","c":4.65,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-06","b":null,"a":null,"y":null,"ym":4.06},{"i":"US191216CW80","is":"Coca-Cola","fn":"COCA-COLA CO/THE","md":"2040-06-01","c":2.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":14.14},{"i":"US90353TAP57","is":"Uber","fn":"UBER TECHNOLOGIES INC","md":"2034-09-15","c":4.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":8.42},{"i":"US458140CL20","is":"Intel","fn":"INTEL CORP","md":"2034-02-21","c":5.15,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-21","b":null,"a":null,"y":null,"ym":7.86},{"i":"US046353AD01","is":"AstraZeneca","fn":"ASTRAZENECA PLC","md":"2037-09-15","c":6.45,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":11.43},{"i":"US437076AS19","is":"Home Depot","fn":"HOME DEPOT INC","md":"2036-12-16","c":5.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Retail & Stores","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-16","b":null,"a":null,"y":null,"ym":10.68},{"i":"US37045VAZ31","is":"General Motors","fn":"GENERAL MOTORS CO","md":"2032-10-15","c":5.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"USA","mn":2000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":6.51},{"i":"NO0012888769","is":"Katjes International","fn":"KATJES INT. IHS 23/28","md":"2028-09-21","c":6.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"EUR","r":"","s":"Consumer Goods","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-21","b":103.4,"a":104.1,"y":4.93,"ym":2.44},{"i":"US855244BM06","is":"Starbucks","fn":"STARBUCKS CORP","md":"2035-05-15","c":5.4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Corporate Bonds","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":9.09},{"i":"US883556DF64","is":"Thermo Fisher Scientific Inc.","fn":"THERMO FISHER SCIENTIFIC","md":"2037-10-07","c":4.89,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"","mn":2000,"ic":true,"ncd":"2026-10-07","b":null,"a":null,"y":null,"ym":11.49},{"i":"US023135BF28","is":"Amazon.com","fn":"AMAZON.COM INC","md":"2037-08-22","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-22","b":null,"a":null,"y":null,"ym":11.36},{"i":"USU09513JL42","is":"BMW","fn":"BMW US CAPITAL LLC","md":"2032-04-01","c":3.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Vehicles","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":5.97},{"i":"US58013MEZ32","is":"McDonald's","fn":"MCDONALD'S CORP","md":"2035-12-09","c":4.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Hotel & Tourism","co":"USA","mn":1000,"ic":false,"ncd":"2026-06-09","b":null,"a":null,"y":null,"ym":9.66},{"i":"US717081EC37","is":"Pfizer","fn":"PFIZER INC","md":"2036-12-15","c":4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":10.67},{"i":"US458140AN04","is":"Intel","fn":"INTEL CORP","md":"2032-12-15","c":4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":6.67},{"i":"US30303M8U95","is":"Meta Platforms","fn":"META PLATFORMS INC","md":"2034-08-15","c":4.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":8.34},{"i":"US278642BB85","is":"eBay","fn":"EBAY INC","md":"2032-11-22","c":6.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-22","b":null,"a":null,"y":null,"ym":6.61},{"i":"US149123CL34","is":"Caterpillar","fn":"CATERPILLAR INC","md":"2035-05-15","c":5.2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Machinery","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":9.09},{"i":"US87264ADS15","is":"T-Mobile US","fn":"T-MOBILE USA INC","md":"2032-05-15","c":5.13,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB","s":"Telecommunication","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":6.09},{"i":"US478160CF96","is":"Johnson & Johnson","fn":"JOHNSON & JOHNSON","md":"2037-03-03","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Consumer Goods","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-03","b":null,"a":null,"y":null,"ym":10.89},{"i":"US713448GK81","is":"PepsiCo","fn":"PEPSICO INC","md":"2035-07-23","c":5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":true,"ncd":"2026-07-23","b":null,"a":null,"y":null,"ym":9.28},{"i":"US24422EXU80","is":"Deere & Co","fn":"JOHN DEERE CAPITAL CORP","md":"2034-06-12","c":5.05,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"","co":"USA","mn":1000,"ic":false,"ncd":"2026-06-12","b":null,"a":null,"y":null,"ym":8.16},{"i":"US64110LAZ94","is":"Netflix","fn":"NETFLIX INC","md":"2034-08-15","c":4.9,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":8.34},{"i":"US37045VBA70","is":"General Motors","fn":"GENERAL MOTORS CO","md":"2030-04-15","c":5.63,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"USA","mn":2000,"ic":true,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":4.01},{"i":"US458140BU38","is":"Intel","fn":"INTEL CORP","md":"2031-08-12","c":2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-12","b":null,"a":null,"y":null,"ym":5.33},{"i":"US097023DC69","is":"Boeing","fn":"BOEING CO","md":"2031-02-01","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Aviation & Aeronautics","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-01","b":null,"a":null,"y":null,"ym":4.8},{"i":"US89236TKR58","is":"Toyota Motor Credit Corp.","fn":"TOYOTA MOTOR CREDIT CORP","md":"2033-01-12","c":4.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"Japan","mn":2000,"ic":false,"ncd":"2026-07-12","b":null,"a":null,"y":null,"ym":6.75},{"i":"US68389XCD57","is":"Oracle","fn":"ORACLE CORP","md":"2028-03-25","c":2.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-25","b":null,"a":null,"y":null,"ym":1.95},{"i":"US02079KAL17","is":"Alphabet","fn":"ALPHABET INC","md":"2035-05-15","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Internet & Software","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":9.09},{"i":"USU09513KR92","is":"BMW","fn":"BMW US CAPITAL LLC","md":"2030-08-11","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Vehicles","co":"USA","mn":2000,"ic":true,"ncd":"2026-08-11","b":null,"a":null,"y":null,"ym":4.33},{"i":"US70450YAL74","is":"PayPal","fn":"PAYPAL HOLDINGS INC","md":"2032-06-01","c":4.4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Banking & Finance","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":6.14},{"i":"US855244BC24","is":"Starbucks","fn":"STARBUCKS CORP","md":"2032-02-14","c":3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-14","b":null,"a":null,"y":null,"ym":5.84},{"i":"US594918BS26","is":"Microsoft Corp.","fn":"MICROSOFT CORP","md":"2036-08-08","c":3.45,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-08","b":null,"a":null,"y":null,"ym":10.32},{"i":"US30303M8H84","is":"Meta Platforms","fn":"META PLATFORMS INC","md":"2032-08-15","c":3.85,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":6.34},{"i":"US883556DD17","is":"Thermo Fisher Scientific Inc.","fn":"THERMO FISHER SCIENTIFIC","md":"2032-10-07","c":4.47,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"","mn":2000,"ic":true,"ncd":"2026-10-07","b":null,"a":null,"y":null,"ym":6.49},{"i":"US278642AW32","is":"eBay","fn":"EBAY INC","md":"2030-03-11","c":2.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-11","b":null,"a":null,"y":null,"ym":3.91},{"i":"US37045VBC37","is":"General Motors","fn":"GENERAL MOTORS CO","md":"2028-04-15","c":5.35,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"USA","mn":2000,"ic":true,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":2.01},{"i":"US87264ABF12","is":"T-Mobile US","fn":"T-MOBILE USA INC","md":"2030-04-15","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":4.01},{"i":"US89236TMT96","is":"Toyota Motor Credit Corp.","fn":"TOYOTA MOTOR CREDIT CORP","md":"2031-10-10","c":4.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"Japan","mn":2000,"ic":false,"ncd":"2026-10-10","b":null,"a":null,"y":null,"ym":5.49},{"i":"US037833FB15","is":"Apple","fn":"APPLE INC","md":"2035-05-12","c":4.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Computers & Network","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-12","b":null,"a":null,"y":null,"ym":9.08},{"i":"XS0295018070","is":"Tesco PLC","fn":"TSCOLN 5 1/8 04/47","md":"2047-04-10","c":5.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"","co":"UK","mn":50000,"ic":false,"ncd":"2027-04-10","b":null,"a":null,"y":null,"ym":20.99},{"i":"DE000A4DFLQ6","is":"Schaeffler","fn":"SCHAEFFLER  MTN 25/31","md":"2031-04-01","c":5.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BB+","s":"Vehicles","co":"Germany","mn":100000,"ic":true,"ncd":"2027-04-01","b":null,"a":null,"y":null,"ym":4.97},{"i":"US855244AZ28","is":"Starbucks","fn":"STARBUCKS CORP","md":"2030-11-15","c":2.55,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":4.59},{"i":"FR0010014845","is":"Gie PSA Tresorerie","fn":"PEUGOT 6 09/19/33","md":"2033-09-19","c":6,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Oil & Gas","co":"Belgium","mn":1000,"ic":false,"ncd":"2026-09-19","b":null,"a":null,"y":null,"ym":7.44},{"i":"US191216DY38","is":"Coca-Cola","fn":"COCA-COLA CO/THE","md":"2034-08-14","c":4.65,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-14","b":null,"a":null,"y":null,"ym":8.34},{"i":"FR001400DNF5","is":"Bouygues","fn":"BOUYGUES 22/42","md":"2042-06-30","c":5.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Constructions & Material","co":"France","mn":100000,"ic":false,"ncd":"2026-06-30","b":null,"a":null,"y":null,"ym":16.21},{"i":"US58013MFS89","is":"McDonald's","fn":"MCDONALD'S CORP","md":"2032-09-09","c":4.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Hotel & Tourism","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-09","b":null,"a":null,"y":null,"ym":6.41},{"i":"US70450YAH62","is":"PayPal","fn":"PAYPAL HOLDINGS INC","md":"2030-06-01","c":2.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Banking & Finance","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":4.13},{"i":"USK0479SAF58","is":"A.P.Moeller-Maersk A/S","fn":"AP MOLLER-MAERSK A/S","md":"2029-06-20","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"","mn":2000,"ic":false,"ncd":"2026-06-20","b":null,"a":null,"y":null,"ym":3.19},{"i":"US90353TAN00","is":"Uber","fn":"UBER TECHNOLOGIES INC","md":"2030-01-15","c":4.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-07-15","b":null,"a":null,"y":null,"ym":3.76},{"i":"US023135CR56","is":"Amazon.com","fn":"AMAZON.COM INC","md":"2032-12-01","c":4.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":6.64},{"i":"US437076CS90","is":"Home Depot","fn":"HOME DEPOT INC","md":"2032-09-15","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Retail & Stores","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":6.43},{"i":"US801060AJ31","is":"Sanofi S.A.","fn":"SANOFI SA","md":"2032-11-03","c":4.2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"","mn":2000,"ic":true,"ncd":"2026-05-03","b":null,"a":null,"y":null,"ym":6.56},{"i":"US24422EWL90","is":"Deere & Co","fn":"JOHN DEERE CAPITAL CORP","md":"2032-09-15","c":4.35,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":6.43},{"i":"USU74079AQ46","is":"Netflix","fn":"NETFLIX INC","md":"2030-06-15","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":4.17},{"i":"US458140CE86","is":"Intel","fn":"INTEL CORP","md":"2028-02-10","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-10","b":null,"a":null,"y":null,"ym":1.83},{"i":"US594918BC73","is":"Microsoft Corp.","fn":"MICROSOFT CORP","md":"2035-02-12","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-12","b":null,"a":null,"y":null,"ym":8.84},{"i":"US713448FM56","is":"PepsiCo","fn":"PEPSICO INC","md":"2032-07-18","c":3.9,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-07-18","b":null,"a":null,"y":null,"ym":6.26},{"i":"US89236TKU87","is":"Toyota Motor Credit Corp.","fn":"TOYOTA MOTOR CREDIT CORP","md":"2030-05-17","c":4.55,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"Japan","mn":2000,"ic":false,"ncd":"2026-05-17","b":null,"a":null,"y":null,"ym":4.09},{"i":"US717081FB45","is":"Pfizer","fn":"PFIZER INC","md":"2031-08-18","c":1.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-18","b":null,"a":null,"y":null,"ym":5.35},{"i":"US58013MFM10","is":"McDonald's","fn":"MCDONALD'S CORP","md":"2030-03-01","c":2.13,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Hotel & Tourism","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-01","b":null,"a":null,"y":null,"ym":3.88},{"i":"US717081EW90","is":"Pfizer","fn":"PFIZER INC","md":"2030-04-01","c":2.63,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":3.97},{"i":"USU74079AN15","is":"Netflix","fn":"NETFLIX INC","md":"2029-11-15","c":5.38,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":3.59},{"i":"XS2791960664","is":"E.ON","fn":"E.ON SE MTN 24/44","md":"2044-03-25","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-25","b":null,"a":null,"y":null,"ym":17.95},{"i":"US24422EYF05","is":"Deere & Co","fn":"JOHN DEERE CAPITAL CORP","md":"2030-10-15","c":4.38,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"","co":"USA","mn":1000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":4.51},{"i":"US30303M8M79","is":"Meta Platforms","fn":"META PLATFORMS INC","md":"2030-05-15","c":4.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":4.09},{"i":"US278642AU75","is":"eBay","fn":"EBAY INC","md":"2027-06-05","c":3.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-05","b":null,"a":null,"y":null,"ym":1.14},{"i":"US097023CM50","is":"Boeing","fn":"BOEING CO","md":"2027-02-01","c":2.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Aviation & Aeronautics","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-01","b":null,"a":null,"y":null,"ym":0.8},{"i":"US70450YAS28","is":"PayPal","fn":"PAYPAL HOLDINGS INC","md":"2028-03-06","c":4.45,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Banking & Finance","co":"USA","mn":2000,"ic":true,"ncd":"2026-09-06","b":null,"a":null,"y":null,"ym":1.9},{"i":"US87264ACZ66","is":"T-Mobile US","fn":"T-MOBILE USA INC","md":"2028-03-15","c":4.95,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":1.92},{"i":"US023135BS49","is":"Amazon.com","fn":"AMAZON.COM INC","md":"2030-06-03","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-03","b":null,"a":null,"y":null,"ym":4.14},{"i":"US191216DP21","is":"Coca-Cola","fn":"COCA-COLA CO/THE","md":"2032-01-05","c":2.25,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-07-05","b":null,"a":null,"y":null,"ym":5.73},{"i":"US855244AR02","is":"Starbucks","fn":"STARBUCKS CORP","md":"2028-11-15","c":4,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":2.59},{"i":"US437076CB65","is":"Home Depot","fn":"HOME DEPOT INC","md":"2030-04-15","c":2.7,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Retail & Stores","co":"USA","mn":2000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":4.01},{"i":"US149123CK50","is":"Caterpillar","fn":"CATERPILLAR INC","md":"2031-03-12","c":1.9,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Machinery","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-12","b":null,"a":null,"y":null,"ym":4.91},{"i":"US046353AW81","is":"AstraZeneca","fn":"ASTRAZENECA PLC","md":"2030-08-06","c":1.38,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-06","b":null,"a":null,"y":null,"ym":4.31},{"i":"DE000A382665","is":"Deutsche Pfandbriefbank","fn":"DT.PFBR.BANK MTN.35437","md":"2028-09-01","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-01","b":97.25,"a":97.86,"y":4.21,"ym":2.39},{"i":"US67066GAF19","is":"NVIDIA","fn":"NVIDIA CORP","md":"2030-04-01","c":2.85,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":3.97},{"i":"US478160DK72","is":"Johnson & Johnson","fn":"JOHNSON & JOHNSON","md":"2032-03-01","c":4.85,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Consumer Goods","co":"USA","mn":2000,"ic":true,"ncd":"2026-09-01","b":null,"a":null,"y":null,"ym":5.88},{"i":"US67066GAN43","is":"NVIDIA","fn":"NVIDIA CORP","md":"2031-06-15","c":2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":5.17},{"i":"XS2978482169","is":"E.ON","fn":"E.ON SE       MTN 25/40","md":"2040-01-16","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":true,"ncd":"2027-01-16","b":null,"a":null,"y":null,"ym":13.76},{"i":"USU4866DAC75","is":"KFC / Pizza Hut / Taco Bell","fn":"KFC HLD/PIZZA HUT/TACO","md":"2027-06-01","c":4.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":1.13},{"i":"US500769KD52","is":"KfW","fn":"KFW","md":"2034-02-28","c":4.38,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-28","b":null,"a":null,"y":null,"ym":7.88},{"i":"FI4000571260","is":"Finnair Oyj","fn":"FINNAIR 24/29","md":"2029-05-24","c":4.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Aviation & Aeronautics","co":"Finland","mn":100000,"ic":false,"ncd":"2026-05-24","b":null,"a":null,"y":null,"ym":3.11},{"i":"US713448GH52","is":"PepsiCo","fn":"PEPSICO INC","md":"2030-07-23","c":4.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":true,"ncd":"2026-07-23","b":null,"a":null,"y":null,"ym":4.28},{"i":"US191216DK34","is":"Coca-Cola","fn":"COCA-COLA CO/THE","md":"2031-03-05","c":2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-05","b":null,"a":null,"y":null,"ym":4.89},{"i":"US149123CG49","is":"Caterpillar","fn":"CATERPILLAR INC","md":"2029-09-19","c":2.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Machinery","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-19","b":null,"a":null,"y":null,"ym":3.44},{"i":"US58013MFF68","is":"McDonald's","fn":"MCDONALD'S CORP","md":"2028-04-01","c":3.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"BBB+","s":"Hotel & Tourism","co":"USA","mn":1000,"ic":false,"ncd":"2026-10-01","b":null,"a":null,"y":null,"ym":1.97},{"i":"US037833FA32","is":"Apple","fn":"APPLE INC","md":"2032-05-12","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Computers & Network","co":"USA","mn":2000,"ic":true,"ncd":"2026-05-12","b":null,"a":null,"y":null,"ym":6.08},{"i":"XS2895631641","is":"E.ON","fn":"E.ON SE MTN 24/38","md":"2038-09-05","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-05","b":null,"a":null,"y":null,"ym":12.4},{"i":"US64110LAS51","is":"Netflix","fn":"NETFLIX INC","md":"2028-04-15","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Telecommunication","co":"USA","mn":2000,"ic":false,"ncd":"2026-04-15","b":null,"a":null,"y":null,"ym":2.01},{"i":"US741503BC97","is":"Booking Holdings","fn":"BOOKING HOLDINGS INC","md":"2028-03-15","c":3.55,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A-","s":"Hotel & Tourism","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":1.92},{"i":"XS3015684361","is":"Metro","fn":"METRO        MTN 25/30","md":"2030-03-05","c":5.25,"ct":"RATING_LINKED","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Consumer Goods","co":"Germany","mn":1000,"ic":true,"ncd":"2027-03-05","b":null,"a":null,"y":null,"ym":3.89},{"i":"US037833DY36","is":"Apple","fn":"APPLE INC","md":"2030-08-20","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Computers & Network","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-20","b":null,"a":null,"y":null,"ym":4.35},{"i":"XS3032045398","is":"DHL Group","fn":"DEUTSCHE POST MTN.25/40","md":"2040-03-24","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":true,"ncd":"2027-03-24","b":null,"a":null,"y":null,"ym":13.95},{"i":"US478160CV47","is":"Johnson & Johnson","fn":"JOHNSON & JOHNSON","md":"2031-06-01","c":4.9,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Consumer Goods","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-01","b":null,"a":null,"y":null,"ym":5.13},{"i":"XS3080684551","is":"Grenke Finance","fn":"GRENKE FIN. 25/30 MTN","md":"2030-04-08","c":5.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Internet & Software","co":"Germany","mn":1000,"ic":false,"ncd":"2027-04-08","b":null,"a":null,"y":null,"ym":3.99},{"i":"US02079KAD90","is":"Alphabet","fn":"ALPHABET INC","md":"2030-08-15","c":1.1,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":4.34},{"i":"US89236TEM36","is":"Toyota Motor Credit Corp.","fn":"TOYOTA MOTOR CREDIT CORP","md":"2028-01-11","c":3.05,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"Japan","mn":2000,"ic":false,"ncd":"2026-07-11","b":null,"a":null,"y":null,"ym":1.75},{"i":"XS2976332283","is":"Nestlé Finance","fn":"NESTLE F.I. 25/45 MTN","md":"2045-01-14","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":true,"ncd":"2027-01-14","b":null,"a":null,"y":null,"ym":18.76},{"i":"US89236TKQ75","is":"Toyota Motor Credit Corp.","fn":"TOYOTA MOTOR CREDIT CORP","md":"2028-01-12","c":4.63,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"Japan","mn":2000,"ic":false,"ncd":"2026-07-12","b":null,"a":null,"y":null,"ym":1.75},{"i":"XS2055079904","is":"Wintershall Dea Finance B.V.","fn":"WIN.DEA FIN. 19/31","md":"2031-09-25","c":1.82,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Oil & Gas","co":"Germany","mn":100000,"ic":false,"ncd":"2026-09-25","b":null,"a":null,"y":null,"ym":5.45},{"i":"USU09513KJ76","is":"BMW","fn":"BMW US CAPITAL LLC","md":"2028-03-21","c":4.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"Vehicles","co":"USA","mn":2000,"ic":true,"ncd":"2026-09-21","b":null,"a":null,"y":null,"ym":1.94},{"i":"US14913UAX81","is":"Caterpillar","fn":"CATERPILLAR FINL SERVICE","md":"2030-01-08","c":4.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Machinery","co":"USA","mn":1000,"ic":true,"ncd":"2026-07-08","b":null,"a":null,"y":null,"ym":3.74},{"i":"XS2970728205","is":"Südzucker Intl Finance B.V.","fn":"SUEDZ.INTL 25/32","md":"2032-01-29","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Food","co":"Germany","mn":1000,"ic":true,"ncd":"2027-01-29","b":null,"a":null,"y":null,"ym":5.8},{"i":"US89236TNG66","is":"Toyota Motor Credit Corp.","fn":"TOYOTA MOTOR CREDIT CORP","md":"2027-05-14","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Vehicles","co":"Japan","mn":2000,"ic":false,"ncd":"2026-05-14","b":null,"a":null,"y":null,"ym":1.08},{"i":"US717081EP40","is":"Pfizer","fn":"PFIZER INC","md":"2028-09-15","c":3.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":2.43},{"i":"US30303M8L96","is":"Meta Platforms","fn":"META PLATFORMS INC","md":"2028-05-15","c":4.6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":2.09},{"i":"XS0350890470","is":"General Electric Capital","fn":"GE 6.025 03/01/38","md":"2038-03-01","c":6.03,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Across Different Sectors","co":"USA","mn":1000,"ic":false,"ncd":"2027-03-01","b":null,"a":null,"y":null,"ym":11.88},{"i":"XS2862984601","is":"EnBW International Finance","fn":"ENBW INTL F. 24/36 MTN","md":"2036-07-22","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-22","b":99.57,"a":100.51,"y":3.94,"ym":10.28},{"i":"US023135BY17","is":"Amazon.com","fn":"AMAZON.COM INC","md":"2028-05-12","c":1.65,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-05-12","b":null,"a":null,"y":null,"ym":2.08},{"i":"US500769KK95","is":"KfW","fn":"KFW","md":"2030-07-15","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-15","b":null,"a":null,"y":null,"ym":4.25},{"i":"US67066GAM69","is":"NVIDIA","fn":"NVIDIA CORP","md":"2028-06-15","c":1.55,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA-","s":"Corporate Bonds","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-15","b":null,"a":null,"y":null,"ym":2.17},{"i":"XS1955187932","is":"Siemens Finance","fn":"SIEMENS FIN 19/39 MTN","md":"2039-02-28","c":1.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Electronics","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-28","b":77.45,"a":78.4,"y":3.92,"ym":12.88},{"i":"XS2802892054","is":"Porsche Holding","fn":"PORSCHE        MTN 24/32","md":"2032-09-27","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-27","b":100.3,"a":101.16,"y":3.92,"ym":6.46},{"i":"XS3229499101","is":"DHL Group","fn":"DEUTSCHE POST MTN.25/37","md":"2037-11-25","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":true,"ncd":"2026-11-25","b":null,"a":null,"y":null,"ym":11.62},{"i":"US713448GA00","is":"PepsiCo","fn":"PEPSICO INC","md":"2028-02-07","c":4.45,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":true,"ncd":"2026-08-07","b":null,"a":null,"y":null,"ym":1.82},{"i":"XS2721465271","is":"Heidelberg Materials","fn":"HEIDMATFINLU 23/33 MTN","md":"2033-11-21","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":true,"ncd":"2026-11-21","b":null,"a":null,"y":null,"ym":7.61},{"i":"DE000A2GSCX1","is":"Mercedes Benz","fn":"DAIGR 2 1/8 07/03/37","md":"2037-07-03","c":2.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-03","b":null,"a":null,"y":null,"ym":11.22},{"i":"US437076CH36","is":"Home Depot","fn":"HOME DEPOT INC","md":"2028-09-15","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Retail & Stores","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-15","b":null,"a":null,"y":null,"ym":2.43},{"i":"XS2595417945","is":"McDonald's","fn":"MCDONALDS 23/35 MTN","md":"2035-03-07","c":4.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Hotel & Tourism","co":"USA","mn":100000,"ic":false,"ncd":"2027-03-07","b":null,"a":null,"y":null,"ym":8.9},{"i":"XS2942479044","is":"EnBW International Finance","fn":"ENBW INTL F. 24/35 MTN","md":"2035-11-20","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-20","b":null,"a":null,"y":null,"ym":9.6},{"i":"XS3178858224","is":"Fresenius","fn":"FRESENIUS SE MTN 25/34","md":"2034-03-15","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":true,"ncd":"2027-03-15","b":null,"a":null,"y":null,"ym":7.92},{"i":"XS0161100515","is":"Telecom Italia Finance","fn":"TITIM 7 3/4 01/24/33","md":"2033-01-24","c":7.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"B+ *+","s":"Telecommunication","co":"Italy","mn":1000,"ic":false,"ncd":"2027-01-24","b":null,"a":null,"y":null,"ym":6.78},{"i":"XS2630111719","is":"Bayer","fn":"BAYER AG     MTN 23/33","md":"2033-05-26","c":4.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Chemistry","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-26","b":null,"a":null,"y":null,"ym":7.12},{"i":"XS2842061421","is":"Heidelberg Materials","fn":"HEIDELB.MAT. MTN 24/34","md":"2034-07-19","c":3.95,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-19","b":null,"a":null,"y":null,"ym":8.27},{"i":"US500769KJ23","is":"KfW","fn":"KFW","md":"2028-05-15","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-15","b":null,"a":null,"y":null,"ym":2.09},{"i":"XS2263684933","is":"Nestlé Finance","fn":"NESTLE F.I. 20/40 MTN","md":"2040-12-03","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-12-03","b":null,"a":null,"y":null,"ym":14.64},{"i":"XS3171594636","is":"E.ON International Finance","fn":"E.ON INTL F. 25/35 MTN","md":"2035-09-03","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":true,"ncd":"2026-09-03","b":null,"a":null,"y":null,"ym":9.39},{"i":"XS3185374884","is":"Nestlé Finance","fn":"NESTLE F.I. 25/38 MTN","md":"2038-09-23","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":true,"ncd":"2026-09-23","b":null,"a":null,"y":null,"ym":12.45},{"i":"US24422ETW92","is":"Deere & Co","fn":"JOHN DEERE CAPITAL CORP","md":"2027-09-08","c":2.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"A","s":"","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-08","b":null,"a":null,"y":null,"ym":1.4},{"i":"XS2625968776","is":"BMW Finance","fn":"BMW FIN. 23/35 MTN","md":"2035-05-22","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-22","b":null,"a":null,"y":null,"ym":9.11},{"i":"XS2584685387","is":"RWE","fn":"RWE AG       MTN 23/35","md":"2035-02-13","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-13","b":null,"a":null,"y":null,"ym":8.84},{"i":"DE000A3LT423","is":"BMW","fn":"BMW US CAP 24/34 MTN","md":"2034-02-02","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"USA","mn":1000,"ic":false,"ncd":"2027-02-02","b":null,"a":null,"y":null,"ym":7.81},{"i":"DE000A383FH4","is":"Semper idem Underberg AG","fn":"SEMPER IDEM ANL 24/30","md":"2030-10-02","c":5.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Consumer Goods","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-02","b":null,"a":null,"y":null,"ym":4.47},{"i":"US191216DJ60","is":"Coca-Cola","fn":"COCA-COLA CO/THE","md":"2028-03-05","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Food","co":"USA","mn":2000,"ic":false,"ncd":"2026-09-05","b":null,"a":null,"y":null,"ym":1.89},{"i":"XS2747600109","is":"E.ON","fn":"E.ON SE      MTN 24/36","md":"2036-01-15","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-15","b":null,"a":null,"y":null,"ym":9.76},{"i":"XS2722717555","is":"EnBW International Finance","fn":"ENBW INTL F. 23/34 MTN","md":"2034-05-23","c":4.3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-23","b":null,"a":null,"y":null,"ym":8.11},{"i":"XS2886118236","is":"OMV","fn":"OMV 24/36 MTN","md":"2036-09-04","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2026-09-04","b":null,"a":null,"y":null,"ym":10.4},{"i":"XS1707075245","is":"Nestlé Finance","fn":"NESTLE FIN.INTL 17/37 MTN","md":"2037-11-02","c":1.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-11-02","b":null,"a":null,"y":null,"ym":11.56},{"i":"XS2887901911","is":"BMW","fn":"BMW INT. INV 24/34 MTN","md":"2034-08-27","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-27","b":null,"a":null,"y":null,"ym":8.37},{"i":"US037833EC07","is":"Apple","fn":"APPLE INC","md":"2028-02-08","c":1.2,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Computers & Network","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-08","b":null,"a":null,"y":null,"ym":1.82},{"i":"BE6285457519","is":"Anheuser-Busch InBev N.V./S.A.","fn":"ABIBB 2 3/4 03/17/36","md":"2036-03-17","c":2.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"","co":"Belgium","mn":1000,"ic":false,"ncd":"2027-03-17","b":null,"a":null,"y":null,"ym":9.93},{"i":"XS2574873183","is":"E.ON","fn":"E.ON SE MTN 23/35","md":"2035-01-12","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-12","b":null,"a":null,"y":null,"ym":8.75},{"i":"US478160DH44","is":"Johnson & Johnson","fn":"JOHNSON & JOHNSON","md":"2028-03-01","c":4.55,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AAA","s":"Consumer Goods","co":"USA","mn":2000,"ic":true,"ncd":"2026-09-01","b":null,"a":null,"y":null,"ym":1.88},{"i":"US594918BY93","is":"Microsoft Corp.","fn":"MICROSOFT CORP","md":"2027-02-06","c":3.3,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-06","b":null,"a":null,"y":null,"ym":0.82},{"i":"XS2698773913","is":"BMW Finance","fn":"BMW FINANCE 23/33 MTN","md":"2033-10-04","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-04","b":null,"a":null,"y":null,"ym":7.48},{"i":"US02079KAJ60","is":"Alphabet","fn":"ALPHABET INC","md":"2027-08-15","c":0.8,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"AA+","s":"Internet & Software","co":"USA","mn":2000,"ic":false,"ncd":"2026-08-15","b":null,"a":null,"y":null,"ym":1.34},{"i":"XS3075490261","is":"BMW Finance","fn":"BMW FINANCE 25/34 MTN","md":"2034-11-20","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-20","b":null,"a":null,"y":null,"ym":8.61},{"i":"XS2694874533","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 23/31","md":"2031-09-25","c":4.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-25","b":null,"a":null,"y":null,"ym":5.45},{"i":"XS2784415718","is":"DHL Group","fn":"DEUTSCHE POST MTN.24/36","md":"2036-03-25","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-25","b":null,"a":null,"y":null,"ym":9.95},{"i":"XS2928478747","is":"Nestlé Finance","fn":"NESTLE F.I. 24/36 MTN","md":"2036-10-28","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-10-28","b":null,"a":null,"y":null,"ym":10.54},{"i":"XS2752873005","is":"Nestlé Finance","fn":"NESTLE F.I. 24/37 MTN","md":"2037-01-23","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-01-23","b":null,"a":null,"y":null,"ym":10.78},{"i":"FR001400P3E2","is":"RCI Banque","fn":"RCI BANQUE 24/31 MTN","md":"2031-04-04","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2027-04-04","b":null,"a":null,"y":null,"ym":4.97},{"i":"DE000A4DFLP8","is":"Schaeffler","fn":"SCHAEFFLER  MTN 25/28","md":"2028-04-01","c":4.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BB+","s":"Vehicles","co":"Germany","mn":100000,"ic":true,"ncd":"2027-04-01","b":null,"a":null,"y":null,"ym":1.97},{"i":"US046353AN82","is":"AstraZeneca","fn":"ASTRAZENECA PLC","md":"2027-06-12","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"USD","r":"","s":"Pharmaceuticals & Cosmetics","co":"USA","mn":2000,"ic":false,"ncd":"2026-06-12","b":null,"a":null,"y":null,"ym":1.16},{"i":"XS3036647777","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 25/32","md":"2032-04-08","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":true,"ncd":"2027-04-08","b":null,"a":null,"y":null,"ym":5.99},{"i":"FR001400SSO4","is":"RCI Banque","fn":"RCI BANQUE 24/30 MTN","md":"2030-09-30","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2026-09-30","b":null,"a":null,"y":null,"ym":4.47},{"i":"DE000A30WF84","is":"Deutsche Pfandbriefbank","fn":"DT.PFBR.BANK MTN.35424","md":"2027-02-05","c":5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-05","b":null,"a":null,"y":null,"ym":0.82},{"i":"XS2237447961","is":"Fresenius","fn":"FRESENIUS SE MTN 20/33","md":"2033-01-28","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-28","b":84.12,"a":85.18,"y":3.62,"ym":6.8},{"i":"XS2643320109","is":"Porsche Holding","fn":"PORSCHE        MTN 23/30","md":"2030-09-27","c":4.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-27","b":101.63,"a":102.61,"y":3.61,"ym":4.46},{"i":"XS2982332319","is":"BMW","fn":"BMW INT. INV 25/33 MTN","md":"2033-01-22","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-22","b":98.59,"a":99.49,"y":3.59,"ym":6.78},{"i":"XS2589367528","is":"B.A.T. Netherlands Finance BV","fn":"B.A.T.NL FIN 23/31","md":"2031-02-16","c":5.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Alcohol & Tobacco","co":"UK","mn":100000,"ic":false,"ncd":"2027-02-16","b":107.03,"a":107.82,"y":3.59,"ym":4.85},{"i":"XS2726335099","is":"Roche Finance Europe B.V.","fn":"ROCHE F. EUR 23/36 MTN","md":"2036-12-04","c":3.59,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"","co":"Switzerland","mn":100000,"ic":false,"ncd":"2026-12-04","b":98.65,"a":100.05,"y":3.58,"ym":10.64},{"i":"XS2412044641","is":"RWE","fn":"RWE AG       MTN 21/33","md":"2033-11-26","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-26","b":82.14,"a":83.09,"y":3.57,"ym":7.62},{"i":"XS2978594989","is":"E.ON","fn":"E.ON SE       MTN 25/33","md":"2033-04-16","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":true,"ncd":"2026-04-16","b":98.76,"a":99.62,"y":3.56,"ym":7.01},{"i":"XS2823825802","is":"BMW","fn":"BMW INT. INV 24/32 MTN","md":"2032-11-17","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-17","b":98.72,"a":99.63,"y":3.56,"ym":6.6},{"i":"XS2717310945","is":"Nestlé Finance","fn":"NESTLE F.I. 23/35 MTN","md":"2035-11-14","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-11-14","b":100.61,"a":101.5,"y":3.56,"ym":9.59},{"i":"XS2745726047","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 24/31","md":"2031-04-11","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-04-11","b":101.19,"a":101.98,"y":3.56,"ym":4.99},{"i":"DE000A2YNZY4","is":"Mercedes Benz","fn":"MERCEDESBENZ MTN 19/34","md":"2034-08-08","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-08","b":81.83,"a":82.77,"y":3.55,"ym":8.32},{"i":"XS0162990229","is":"EDF","fn":"EDF 5 5/8 02/21/33","md":"2033-02-21","c":5.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"France","mn":1000,"ic":false,"ncd":"2027-02-21","b":110.97,"a":112.48,"y":3.54,"ym":6.86},{"i":"XS2778370051","is":"Metro","fn":"METRO        MTN 24/29","md":"2029-03-07","c":4.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Consumer Goods","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-07","b":102.2,"a":102.93,"y":3.54,"ym":2.9},{"i":"XS3178086230","is":"Symrise","fn":"SYMRISE AG ANL.25/32","md":"2032-09-24","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Chemistry","co":"Germany","mn":1000,"ic":true,"ncd":"2026-09-24","b":97.37,"a":98.36,"y":3.54,"ym":6.45},{"i":"XS2802891833","is":"Porsche Holding","fn":"PORSCHE        MTN 24/29","md":"2029-09-27","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-27","b":99.65,"a":100.7,"y":3.53,"ym":3.46},{"i":"XS0162513211","is":"E.ON International Finance","fn":"E.ON INTL FIN. MTN 03/33","md":"2033-02-14","c":5.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-14","b":111.93,"a":113.29,"y":3.53,"ym":6.84},{"i":"DE000A2YN2V0","is":"Hochtief","fn":"HOCHTIEF AG MTN 19/31","md":"2031-09-03","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-03","b":86.85,"a":89.05,"y":3.52,"ym":5.39},{"i":"XS2746662936","is":"T-Mobile US","fn":"T MOBILE USA 24/32","md":"2032-05-08","c":3.7,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Telecommunication","co":"USA","mn":100000,"ic":false,"ncd":"2026-05-08","b":100,"a":100.99,"y":3.52,"ym":6.07},{"i":"FR001400T9Q9","is":"Bque Fédérative du Cr. Mutuel","fn":"BFCM 24/31 MTN","md":"2031-10-17","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"","co":"France","mn":100000,"ic":false,"ncd":"2026-10-17","b":97.71,"a":98.68,"y":3.52,"ym":5.51},{"i":"XS2673547746","is":"E.ON","fn":"E.ON SE MTN 23/33","md":"2033-08-29","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-29","b":102.04,"a":103.13,"y":3.51,"ym":7.38},{"i":"FR0000471930","is":"Orange","fn":"FRTEL 8 1/8 01/33","md":"2033-01-28","c":8.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"France","mn":1000,"ic":false,"ncd":"2027-01-28","b":126.22,"a":127.5,"y":3.51,"ym":6.8},{"i":"FR00140106Z3","is":"RCI Banque","fn":"RCI BANQUE 25/30 MTN","md":"2030-06-06","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":true,"ncd":"2026-06-06","b":98.48,"a":99.54,"y":3.5,"ym":4.15},{"i":"XS1901055472","is":"EnBW International Finance","fn":"ENBW INTL FIN. 18/33 MTN","md":"2033-10-31","c":1.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-31","b":88.25,"a":89.43,"y":3.49,"ym":7.55},{"i":"XS1554373834","is":"Fresenius Finance Ireland PLC","fn":"FREGR 3 01/30/32","md":"2032-01-30","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-30","b":96.61,"a":97.47,"y":3.49,"ym":5.8},{"i":"XS2837886287","is":"Volkswagen Financial Services","fn":"VW FIN.SERV.    MTN.24/30","md":"2030-09-10","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-10","b":100.63,"a":101.58,"y":3.48,"ym":4.41},{"i":"XS2577874782","is":"Heidelberg Materials","fn":"HEIDEL.CEMENT MTN 23/32","md":"2032-05-31","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-31","b":100.7,"a":101.6,"y":3.46,"ym":6.13},{"i":"FR001400KY69","is":"RCI Banque","fn":"RCI BANQUE 23/29 MTN","md":"2029-10-02","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2026-10-02","b":103.49,"a":104.57,"y":3.46,"ym":3.47},{"i":"XS2462321485","is":"Nestlé Finance","fn":"NESTLE F.I. 22/35 MTN","md":"2035-03-29","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-03-29","b":84.31,"a":85.27,"y":3.44,"ym":8.96},{"i":"XS1167667283","is":"Volkswagen International Financial","fn":"VW 1 5/8 01/16/30","md":"2030-01-16","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-16","b":92.8,"a":93.74,"y":3.43,"ym":3.76},{"i":"XS3233499089","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 25/30","md":"2030-11-24","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":true,"ncd":"2026-11-24","b":98.43,"a":99.28,"y":3.42,"ym":4.62},{"i":"XS2887896574","is":"MTU Aero Engines","fn":"MTU AERO ENG. ANL 24/31","md":"2031-09-18","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Aviation & Aeronautics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-18","b":101.27,"a":102.23,"y":3.42,"ym":5.43},{"i":"DE000A2TSTR0","is":"KfW","fn":"KRED.F.WIED.19/39 MTN","md":"2039-07-04","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-04","b":71.92,"a":73.36,"y":3.41,"ym":13.22},{"i":"DE000A383EL9","is":"Hochtief","fn":"HOCHTIEF AG MTN 24/30","md":"2030-05-31","c":4.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-31","b":102.14,"a":103.17,"y":3.41,"ym":4.13},{"i":"XS2615940215","is":"Porsche Holding","fn":"PORSCHE        MTN 23/28","md":"2028-09-27","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-27","b":101.66,"a":102.51,"y":3.42,"ym":2.46},{"i":"DE000A3LSYH6","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 24/32 MTN","md":"2032-01-10","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-10","b":98.42,"a":99.19,"y":3.41,"ym":5.74},{"i":"XS2374594823","is":"Volkswagen Financial Services","fn":"VOLKSW.FIN.SERV.MTN.21/30","md":"2030-02-12","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-12","b":88.37,"a":89.32,"y":3.39,"ym":3.84},{"i":"NO0013168005","is":"Karlsberg Brauerei","fn":"KARLSBERG BR.ITV 24/29","md":"2029-05-02","c":6,"ct":"FIXED_INTEREST_RATE","cp":"SEMI_ANNUALLY","cur":"EUR","r":"","s":"Alcohol & Tobacco","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-02","b":105.75,"a":107.6,"y":3.34,"ym":3.05},{"i":"XS2698713695","is":"Fresenius","fn":"FRESENIUS SE MTN 23/30","md":"2030-10-05","c":5.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-05","b":106.22,"a":107.13,"y":3.38,"ym":4.48},{"i":"XS2791959906","is":"E.ON","fn":"E.ON SE MTN 24/32","md":"2032-03-25","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-25","b":99.83,"a":100.73,"y":3.36,"ym":5.95},{"i":"XS2644423035","is":"DHL Group","fn":"DEUTSCHE POST MTN.23/33","md":"2033-07-03","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-03","b":99.08,"a":100.08,"y":3.36,"ym":7.22},{"i":"DE000A4EB2Y0","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 25/31 MTN","md":"2031-09-05","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-05","b":98.01,"a":98.89,"y":3.35,"ym":5.4},{"i":"FR001400H2O3","is":"RCI Banque","fn":"RCI BANQUE 23/27 MTN","md":"2027-04-06","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2027-04-06","b":100.49,"a":101.09,"y":3.35,"ym":0.98},{"i":"XS2555198162","is":"Nestlé Finance","fn":"NESTLE F.I. 22/34 MTN","md":"2034-11-15","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-11-15","b":99.25,"a":100.23,"y":3.34,"ym":8.59},{"i":"XS2862984510","is":"EnBW International Finance","fn":"ENBW INTL F. 24/31 MTN","md":"2031-07-22","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-22","b":100.04,"a":100.87,"y":3.32,"ym":5.27},{"i":"FR001400N3F1","is":"RCI Banque","fn":"RCI BANQUE 24/29 MTN","md":"2029-01-12","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2027-01-12","b":100.88,"a":101.44,"y":3.32,"ym":2.75},{"i":"XS2343822503","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 21/29","md":"2029-07-19","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-19","b":90.91,"a":91.82,"y":3.31,"ym":3.27},{"i":"XS2383886947","is":"Lanxess","fn":"LANXESS AG 21/27 MTN","md":"2027-09-08","c":0,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Chemistry","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-08","b":94.75,"a":95.55,"y":3.29,"ym":1.4},{"i":"DE000A2YPFU9","is":"Mercedes Benz","fn":"MERCEDESBENZ MTN 19/31","md":"2031-11-06","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-06","b":88.24,"a":89.11,"y":3.3,"ym":5.57},{"i":"XS2350746215","is":"Nestlé Finance","fn":"NESTLE F.I. 21/34 MTN","md":"2034-02-14","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-02-14","b":80.63,"a":81.81,"y":3.3,"ym":7.84},{"i":"XS3084418907","is":"DHL Group","fn":"DEUTSCHE POST MTN.25/32","md":"2032-06-05","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":true,"ncd":"2026-06-05","b":98.19,"a":99.07,"y":3.29,"ym":6.15},{"i":"XS3075490188","is":"BMW Finance","fn":"BMW FINANCE 25/31 MTN","md":"2031-05-20","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-20","b":98.95,"a":99.82,"y":3.29,"ym":5.1},{"i":"XS2694872594","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 23/29","md":"2029-03-25","c":4.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-25","b":103.09,"a":103.69,"y":3.29,"ym":2.95},{"i":"XS2177580508","is":"E.ON","fn":"E.ON SE MTN 20/31","md":"2031-08-20","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-20","b":87.39,"a":88.36,"y":3.28,"ym":5.35},{"i":"XS3074499511","is":"Heidelberg Materials","fn":"HEID.M.FIN.L 25/30 MTN","md":"2030-07-10","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":true,"ncd":"2026-07-10","b":97.98,"a":98.9,"y":3.28,"ym":4.24},{"i":"XS2107332640","is":"Goldman Sachs","fn":"GOLDM.S.GRP 20/30 MTN","md":"2030-01-21","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2027-01-21","b":90.81,"a":91.64,"y":3.26,"ym":3.78},{"i":"FR001400D0F9","is":"Carrefour","fn":"CARREFOUR 22/28 MTN","md":"2028-10-12","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Retail & Stores","co":"France","mn":100000,"ic":false,"ncd":"2026-10-12","b":101.61,"a":102.03,"y":3.27,"ym":2.5},{"i":"XS2595412631","is":"Nestlé Finance","fn":"NESTLE F.I. 23/33 MTN","md":"2033-03-13","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-03-13","b":102.1,"a":103.03,"y":3.25,"ym":6.92},{"i":"XS2815984732","is":"Lufthansa","fn":"LUFTHANSA AG MTN 24/30","md":"2030-05-21","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Aviation & Aeronautics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-21","b":101.86,"a":102.82,"y":3.25,"ym":4.1},{"i":"XS3229496180","is":"DHL Group","fn":"DEUTSCHE POST MTN.25/31","md":"2031-11-25","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":true,"ncd":"2026-11-25","b":97.93,"a":98.73,"y":3.25,"ym":5.62},{"i":"XS3171591889","is":"E.ON International Finance","fn":"E.ON INTL F. 25/31 MTN","md":"2031-09-03","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":true,"ncd":"2026-09-03","b":97.89,"a":98.79,"y":3.25,"ym":5.39},{"i":"XS2077546682","is":"E.ON","fn":"E.ON SE MTN 19/31","md":"2031-11-07","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-07","b":85.96,"a":86.85,"y":3.24,"ym":5.57},{"i":"DE000A3LH6U5","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 23/31 MTN","md":"2031-05-30","c":3.7,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-30","b":101.19,"a":102.11,"y":3.25,"ym":5.13},{"i":"XS3178858497","is":"Fresenius","fn":"FRESENIUS SE MTN 25/29","md":"2029-09-15","c":2.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":true,"ncd":"2026-09-15","b":97.57,"a":98.44,"y":3.24,"ym":3.43},{"i":"XS2887901598","is":"BMW","fn":"BMW INT. INV 24/30 MTN","md":"2030-08-27","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-27","b":98.79,"a":99.55,"y":3.24,"ym":4.37},{"i":"DE000A4DFCB7","is":"Evonik Industries AG","fn":"EVONIK IND.MTN 25/30","md":"2030-01-15","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"","co":"","mn":1000,"ic":true,"ncd":"2027-01-15","b":99.2,"a":100.05,"y":3.24,"ym":3.76},{"i":"FR001400WK95","is":"RCI Banque","fn":"RCI BANQUE 25/28 MTN","md":"2028-01-17","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":true,"ncd":"2027-01-17","b":99.86,"a":100.44,"y":3.24,"ym":1.76},{"i":"DE000A2TR083","is":"Mercedes Benz","fn":"MERCEDESBENZ MTN 19/31","md":"2031-02-27","c":2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-27","b":93.66,"a":94.53,"y":3.23,"ym":4.88},{"i":"XS2745725155","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 24/28","md":"2028-10-11","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-11","b":100.96,"a":101.51,"y":3.24,"ym":2.5},{"i":"XS2463518998","is":"E.ON","fn":"E.ON SE MTN 22/31","md":"2031-03-29","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-29","b":91.83,"a":92.77,"y":3.23,"ym":4.96},{"i":"DE000A3827R4","is":"Sixt","fn":"SIXT SE    MTN24/29","md":"2029-01-25","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-25","b":100.63,"a":101.38,"y":3.22,"ym":2.79},{"i":"XS2084488209","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 19/29","md":"2029-11-29","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-29","b":92.58,"a":93.39,"y":3.21,"ym":3.63},{"i":"XS2049616894","is":"Siemens Finance","fn":"SIEMENS FIN 19/34 MTN","md":"2034-09-05","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Electronics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-05","b":79.34,"a":80.41,"y":3.2,"ym":8.4},{"i":"XS3036647694","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 25/28","md":"2028-12-08","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":true,"ncd":"2026-12-08","b":99.37,"a":99.83,"y":3.19,"ym":2.66},{"i":"XS2177122897","is":"DHL Group","fn":"DEUTSCHE POST MTN.20/32","md":"2032-05-20","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-20","b":87.21,"a":88.06,"y":3.18,"ym":6.1},{"i":"XS2630112014","is":"Bayer","fn":"BAYER AG     MTN 23/29","md":"2029-08-26","c":4.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Chemistry","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-26","b":102.45,"a":103.35,"y":3.19,"ym":3.37},{"i":"XS2722717472","is":"EnBW International Finance","fn":"ENBW INTL F. 23/30 MTN","md":"2030-05-23","c":3.85,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-23","b":101.73,"a":102.59,"y":3.17,"ym":4.11},{"i":"XS2643320018","is":"Porsche Holding","fn":"PORSCHE        MTN 23/27","md":"2027-09-27","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-27","b":100.92,"a":101.33,"y":3.18,"ym":1.46},{"i":"XS2634687912","is":"Bank of America","fn":"BK AMERICA 23/28 MTN","md":"2028-06-12","c":4.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Banking & Finance","co":"USA","mn":100000,"ic":false,"ncd":"2026-06-12","b":101.36,"a":101.99,"y":3.17,"ym":2.17},{"i":"XS2747600018","is":"E.ON","fn":"E.ON SE      MTN 24/31","md":"2031-01-15","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-15","b":100,"a":100.92,"y":3.16,"ym":4.76},{"i":"XS2482872251","is":"Fresenius","fn":"FRESENIUS SE MTN 22/30","md":"2030-05-24","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-24","b":97.97,"a":98.91,"y":3.16,"ym":4.11},{"i":"DE000A383TE2","is":"KfW","fn":"KRED.F.WIED.25/35 MTN","md":"2035-01-17","c":2.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-17","b":95.84,"a":96.89,"y":3.16,"ym":8.76},{"i":"XS2536502227","is":"Goldman Sachs","fn":"GOLDM.S.GRP 22/29 MTN","md":"2029-09-21","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2026-09-21","b":101.79,"a":102.68,"y":3.17,"ym":3.44},{"i":"DE000A382988","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 24/30 MTN","md":"2030-11-15","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-15","b":99.53,"a":100.37,"y":3.16,"ym":4.59},{"i":"XS2282095970","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 21/29","md":"2029-01-12","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-12","b":92.58,"a":93.11,"y":3.15,"ym":2.75},{"i":"XS2280845145","is":"BMW Finance","fn":"BMW FIN. 21/33 MTN","md":"2033-01-11","c":0.2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-11","b":81.17,"a":82.33,"y":3.15,"ym":6.75},{"i":"XS2102357105","is":"BMW Finance","fn":"BMW FIN. 20/32 MTN","md":"2032-01-14","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-14","b":87.26,"a":88.22,"y":3.14,"ym":5.75},{"i":"XS2905504754","is":"Knorr Bremse","fn":"KNORR BREMSE MTN 24/32","md":"2032-09-30","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-30","b":99.35,"a":100.62,"y":3.14,"ym":6.47},{"i":"XS2263684776","is":"Nestlé Finance","fn":"NESTLE F.I. 20/33 MTN","md":"2033-03-03","c":0,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-03-03","b":79.96,"a":80.86,"y":3.13,"ym":6.89},{"i":"XS2976328760","is":"Nestlé Finance","fn":"NESTLE F.I. 25/32 MTN","md":"2032-01-14","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":true,"ncd":"2027-01-14","b":97.81,"a":98.65,"y":3.14,"ym":5.75},{"i":"XS1362373224","is":"Goldman Sachs","fn":"GS 3 02/12/31","md":"2031-02-12","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2027-02-12","b":98.07,"a":99.43,"y":3.13,"ym":4.84},{"i":"XS2441552192","is":"Goldman Sachs","fn":"GOLDM.S.GRP 22/29 MTN","md":"2029-02-07","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2027-02-07","b":94.42,"a":95.02,"y":3.12,"ym":2.82},{"i":"XS2886118079","is":"OMV","fn":"OMV 24/31 MTN","md":"2031-09-04","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2026-09-04","b":99.7,"a":100.61,"y":3.13,"ym":5.39},{"i":"XS2154348424","is":"OMV","fn":"OMV 20/32 MTN","md":"2032-04-09","c":2.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2027-04-09","b":95.09,"a":96.03,"y":3.11,"ym":5.99},{"i":"DE000A382699","is":"Deutsche Pfandbriefbank","fn":"DT.PFBR.BANK PF.R.15349","md":"2030-01-29","c":2.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-29","b":null,"a":null,"y":null,"ym":3.8},{"i":"XS2982332400","is":"BMW","fn":"BMW INT. INV 25/29 MTN","md":"2029-07-22","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-22","b":99.3,"a":100.07,"y":3.1,"ym":3.27},{"i":"XS2558395278","is":"EnBW International Finance","fn":"ENBW INTL F. 22/29 MTN","md":"2029-11-22","c":4.05,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-22","b":102.41,"a":103.18,"y":3.1,"ym":3.61},{"i":"XS2292954893","is":"Goldman Sachs","fn":"GOLDM.S.GRP 21/28 MTN","md":"2028-01-26","c":0.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2027-01-26","b":94.72,"a":95.16,"y":3.07,"ym":1.79},{"i":"XS2482887879","is":"RWE","fn":"RWE AG       MTN 22/30","md":"2030-05-24","c":2.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-24","b":97.81,"a":98.78,"y":3.07,"ym":4.11},{"i":"DE000A352ED1","is":"KfW","fn":"K.F.W.       ANL. 34","md":"2034-01-10","c":2.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-10","b":95.91,"a":97.01,"y":3.06,"ym":7.75},{"i":"DE000A289XG8","is":"Mercedes Benz","fn":"MERCEDESBENZ MTN 20/30","md":"2030-05-22","c":2.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-22","b":96.5,"a":97.4,"y":3.06,"ym":4.11},{"i":"XS2558972415","is":"Continental","fn":"CONTINENTAL MTN22/27","md":"2027-11-30","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-30","b":100.46,"a":100.88,"y":3.06,"ym":1.63},{"i":"XS2621007231","is":"Booking Holdings","fn":"BOOKING HLDG 23/28","md":"2028-11-12","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Hotel & Tourism","co":"USA","mn":100000,"ic":false,"ncd":"2026-11-12","b":100.89,"a":101.39,"y":3.06,"ym":2.58},{"i":"DE000A351WB9","is":"Sixt","fn":"SIXT SE    MTN23/27","md":"2027-10-09","c":5.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-09","b":102.41,"a":102.95,"y":3.07,"ym":1.49},{"i":"XS2152061904","is":"Volkswagen Financial Services","fn":"VOLKSW.FIN.SERV.MTN.20/28","md":"2028-04-06","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-04-06","b":99.99,"a":100.62,"y":3.05,"ym":1.98},{"i":"XS3032045471","is":"DHL Group","fn":"DEUTSCHE POST MTN.25/30","md":"2030-03-24","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":true,"ncd":"2027-03-24","b":99.04,"a":99.83,"y":3.05,"ym":3.95},{"i":"XS2695009998","is":"Grenke Finance","fn":"GRENKE FIN. 23/27 MTN","md":"2027-04-06","c":7.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Internet & Software","co":"Germany","mn":1000,"ic":false,"ncd":"2027-04-06","b":103.99,"a":104.57,"y":3.07,"ym":0.98},{"i":"XS2047500926","is":"E.ON","fn":"E.ON SE MTN 19/30","md":"2030-02-28","c":0.35,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-28","b":89.43,"a":90.29,"y":3.04,"ym":3.88},{"i":"XS2438616240","is":"Volkswagen Financial Services","fn":"VOLKSW.FIN.SERV.MTN.22/28","md":"2028-01-31","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-31","b":95.62,"a":96.26,"y":3.04,"ym":1.8},{"i":"XS2895631567","is":"E.ON","fn":"E.ON SE MTN 24/30","md":"2030-03-05","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-05","b":99.35,"a":100.34,"y":3.03,"ym":3.89},{"i":"DE000A2LQHT2","is":"KfW","fn":"KRED.F.WIED.18/33 MTN","md":"2033-05-09","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-09","b":87.18,"a":88.06,"y":3.03,"ym":7.07},{"i":"BE6276040431","is":"Anheuser-Busch InBev N.V./S.A.","fn":"ABIBB 1 1/2 04/18/30","md":"2030-04-18","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"","co":"Belgium","mn":1000,"ic":false,"ncd":"2026-04-18","b":93.55,"a":94.32,"y":3.02,"ym":4.01},{"i":"XS2625968347","is":"BMW Finance","fn":"BMW FIN. 23/30 MTN","md":"2030-07-22","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-22","b":100.05,"a":100.91,"y":3.02,"ym":4.27},{"i":"XS1972547696","is":"Volkswagen Financial Services","fn":"VOLKSW.FIN.SERV.MTN.19/27","md":"2027-10-01","c":2.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-01","b":98.36,"a":98.92,"y":3.01,"ym":1.47},{"i":"DE000A30V9M4","is":"KfW","fn":"KRED.F.WIED.23/33 MTN","md":"2033-06-07","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-06-07","b":97.97,"a":99.17,"y":3.01,"ym":7.15},{"i":"XS1948611840","is":"BMW Finance","fn":"BMW FIN. 19/29 MTN","md":"2029-02-06","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-06","b":95.59,"a":96,"y":3,"ym":2.82},{"i":"XS2942478822","is":"EnBW International Finance","fn":"ENBW INTL F. 24/29 MTN","md":"2029-05-20","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-20","b":99.15,"a":100.02,"y":2.99,"ym":3.1},{"i":"DE000A2YNZX6","is":"Mercedes Benz","fn":"DAIMLER AG.MTN 19/30","md":"2030-02-08","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-08","b":91.05,"a":92.02,"y":2.99,"ym":3.82},{"i":"XS2324724645","is":"Fraport","fn":"FRAPORT AG IS 21/28","md":"2028-03-31","c":1.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Services","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-31","b":97.31,"a":97.91,"y":2.99,"ym":1.97},{"i":"XS2189613982","is":"OMV","fn":"OMV 20/30 MTN","md":"2030-06-16","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2026-06-16","b":90.11,"a":91.35,"y":2.98,"ym":4.18},{"i":"XS2047479469","is":"Hella","fn":"HELLA GMBH+CO.ANL 19/27","md":"2027-01-26","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-26","b":97.44,"a":98.11,"y":2.96,"ym":0.79},{"i":"XS1861206636","is":"Goldman Sachs","fn":"GOLDM.S.GRP 18/28 MTN","md":"2028-11-01","c":2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2026-11-01","b":96.98,"a":97.64,"y":2.97,"ym":2.55},{"i":"DE000A3E5L98","is":"EWE AG","fn":"EWE       MTN 21/28","md":"2028-06-08","c":0.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-06-08","b":93.84,"a":94.42,"y":2.96,"ym":2.15},{"i":"XS1761785077","is":"E.ON International Finance","fn":"E.ON INTL FIN. 18/29 MTN","md":"2029-07-31","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-31","b":94.44,"a":95.45,"y":2.97,"ym":3.3},{"i":"XS2530444624","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 22/27","md":"2027-09-20","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-20","b":100.83,"a":101.24,"y":2.98,"ym":1.44},{"i":"DE000A2GSE59","is":"KfW","fn":"KRED.F.WIED.17/32 MTN","md":"2032-09-15","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-15","b":88.48,"a":89.37,"y":2.97,"ym":6.43},{"i":"XS2698773830","is":"BMW Finance","fn":"BMW FINANCE 23/28 MTN","md":"2028-10-04","c":3.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-04","b":101.62,"a":102.13,"y":2.97,"ym":2.48},{"i":"XS2447564332","is":"BMW Finance","fn":"BMW FIN. 22/28 MTN","md":"2028-05-22","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-22","b":95.59,"a":96.08,"y":2.95,"ym":2.11},{"i":"DE000A2YB7B5","is":"Schaeffler","fn":"SCHAEFFLER  MTN 19/27","md":"2027-03-26","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-26","b":99.05,"a":99.93,"y":2.95,"ym":0.95},{"i":"XS2892988275","is":"Lufthansa","fn":"LUFTHANSA AG MTN 24/28","md":"2028-09-03","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Aviation & Aeronautics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-03","b":101,"a":101.56,"y":2.94,"ym":2.39},{"i":"XS1796209010","is":"Goldman Sachs","fn":"GOLDM.S.GRP 18/28 MTN","md":"2028-03-22","c":2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2027-03-22","b":97.79,"a":98.28,"y":2.92,"ym":1.94},{"i":"XS2242728041","is":"EnBW International Finance","fn":"ENBW INTL F. 20/30 MTN","md":"2030-10-19","c":0.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-19","b":87.99,"a":88.94,"y":2.9,"ym":4.52},{"i":"XS2195096420","is":"Symrise","fn":"SYMRISE AG ANL.20/27","md":"2027-07-01","c":1.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Chemistry","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-01","b":97.52,"a":98.21,"y":2.89,"ym":1.22},{"i":"XS0553728709","is":"Deutsche Telekom International Finance","fn":"DT 4 1/2 10/28/30","md":"2030-10-28","c":4.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-28","b":105.71,"a":106.72,"y":2.9,"ym":4.54},{"i":"XS1810653540","is":"Heidelberg Materials","fn":"HDLBGCEM.FIN.LU. 18/28","md":"2028-04-24","c":1.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-04-24","b":97.33,"a":97.79,"y":2.89,"ym":2.03},{"i":"XS1936208419","is":"Fresenius","fn":"FRESENIUS SE MTN 19/29","md":"2029-02-15","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-15","b":99.43,"a":99.97,"y":2.89,"ym":2.84},{"i":"XS3028251497","is":"Nordic Investment Bank","fn":"NORD.INV.BK 25/32 MTN","md":"2032-03-19","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Banking & Finance","co":"Finland","mn":1000,"ic":false,"ncd":"2027-03-19","b":98.49,"a":99.95,"y":2.88,"ym":5.93},{"i":"XS2152329053","is":"Fresenius","fn":"FRESENIUS SE MTN 20/27","md":"2027-10-08","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-08","b":97.75,"a":98.2,"y":2.88,"ym":1.49},{"i":"XS2412044567","is":"RWE","fn":"RWE AG       MTN 21/28","md":"2028-11-26","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-26","b":93.58,"a":94.11,"y":2.86,"ym":2.62},{"i":"DE000NLB4RS5","is":"Norddeutsche Landesbank","fn":"NORDLB MTN 23/28","md":"2028-07-11","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA+","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-11","b":103.49,"a":104.28,"y":2.88,"ym":2.25},{"i":"DE000A383P48","is":"KfW","fn":"KRED.F.WIED.24/31 MTN","md":"2031-10-15","c":2.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-15","b":97.31,"a":98.15,"y":2.87,"ym":5.51},{"i":"XS1823502577","is":"BASF SE","fn":"BASF            MTN 18/30","md":"2030-05-22","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-22","b":93.91,"a":94.79,"y":2.86,"ym":4.11},{"i":"XS2574873266","is":"E.ON","fn":"E.ON SE MTN 23/28","md":"2028-01-12","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-12","b":100.56,"a":101.06,"y":2.87,"ym":1.75},{"i":"DE000A382962","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 24/27 MTN","md":"2027-09-15","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-15","b":100.11,"a":100.53,"y":2.86,"ym":1.42},{"i":"XS1917590959","is":"OMV","fn":"OMV AG 18/28 MTN","md":"2028-12-04","c":1.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2026-12-04","b":97.08,"a":97.54,"y":2.85,"ym":2.64},{"i":"XS2555198089","is":"Nestlé Finance","fn":"NESTLE F.I. 22/31 MTN","md":"2031-01-15","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-01-15","b":100.95,"a":101.79,"y":2.84,"ym":4.76},{"i":"XS2177580250","is":"E.ON","fn":"E.ON SE MTN 20/28","md":"2028-02-20","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-20","b":95.76,"a":96.29,"y":2.83,"ym":1.86},{"i":"DE000A169NC2","is":"Mercedes Benz","fn":"DAIGR 1 3/8 05/11/28","md":"2028-05-11","c":1.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-11","b":96.5,"a":97.11,"y":2.83,"ym":2.08},{"i":"DE000A3LT431","is":"BMW","fn":"BMW US CAP 24/27 MTN","md":"2027-11-02","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"USA","mn":1000,"ic":false,"ncd":"2026-11-02","b":99.81,"a":100.25,"y":2.83,"ym":1.56},{"i":"XS2717309855","is":"Nestlé Finance","fn":"NESTLE F.I. 23/30 MTN","md":"2030-01-17","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-01-17","b":101.48,"a":102.37,"y":2.83,"ym":3.76},{"i":"XS1828033834","is":"Deutsche Telekom International Finance","fn":"DT.TELEK.INTL F.18/29 MTN","md":"2029-12-01","c":2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"Germany","mn":1000,"ic":false,"ncd":"2026-12-01","b":96.26,"a":97.19,"y":2.82,"ym":3.64},{"i":"XS2018637327","is":"Heidelberg Materials","fn":"HEIDFINLLUX 19/27 MTN","md":"2027-12-01","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-12-01","b":96.77,"a":97.33,"y":2.82,"ym":1.63},{"i":"XS2584685031","is":"RWE","fn":"RWE AG       MTN 23/29","md":"2029-02-13","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-13","b":101.3,"a":102.16,"y":2.82,"ym":2.84},{"i":"XS2928133334","is":"Nestlé Finance","fn":"NESTLE F.I. 24/30 MTN","md":"2030-10-28","c":2.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-10-28","b":98.19,"a":99.18,"y":2.82,"ym":4.54},{"i":"XS2887901325","is":"BMW","fn":"BMW INT. INV 24/27 MTN","md":"2027-08-27","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-27","b":99.81,"a":100.24,"y":2.82,"ym":1.37},{"i":"DE000A3LSYG8","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 24/27 MTN","md":"2027-07-10","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-10","b":99.77,"a":100.23,"y":2.81,"ym":1.24},{"i":"XS0984087204","is":"ÖBB-Infrastruktur AG","fn":"OEBB INFRAST 13/33 MTN","md":"2033-10-24","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA+","s":"Corporate Bonds","co":"Austria","mn":1000,"ic":false,"ncd":"2026-10-24","b":98.35,"a":101.32,"y":2.8,"ym":7.53},{"i":"XS1702729275","is":"E.ON International Finance","fn":"E.ON INTL FIN. 17/27 MTN","md":"2027-10-19","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-19","b":97.24,"a":97.73,"y":2.8,"ym":1.52},{"i":"DE000A2GSLY0","is":"Mercedes Benz","fn":"MERCEDESBENZ MTN 17/27","md":"2027-11-15","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-15","b":96.72,"a":97.26,"y":2.78,"ym":1.59},{"i":"XS2480515662","is":"Wuerth Finance International","fn":"WUERTH FIN 22/30 MTN","md":"2030-08-23","c":2.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-23","b":96.39,"a":97.33,"y":2.78,"ym":4.36},{"i":"XS0782697071","is":"ÖBB-Infrastruktur AG","fn":"OBND 3 3/8 05/18/32","md":"2032-05-18","c":3.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA+","s":"Corporate Bonds","co":"Austria","mn":1000,"ic":false,"ncd":"2026-05-18","b":99.04,"a":103.29,"y":2.78,"ym":6.1},{"i":"XS2103014291","is":"E.ON","fn":"E.ON SE MTN 20/27","md":"2027-09-29","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-29","b":96.14,"a":96.61,"y":2.77,"ym":1.46},{"i":"XS1747444831","is":"BMW Finance","fn":"BMW FIN. NV 18/28 MTN","md":"2028-01-10","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-10","b":96.74,"a":97.25,"y":2.76,"ym":1.74},{"i":"XS1382791975","is":"Deutsche Telekom International Finance","fn":"DT 1 1/2 04/03/28","md":"2028-04-03","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"Germany","mn":1000,"ic":false,"ncd":"2027-04-03","b":97.05,"a":97.62,"y":2.76,"ym":1.97},{"i":"XS2055728054","is":"BMW Finance","fn":"BMW FIN. 19/27 MTN","md":"2027-09-24","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-24","b":96.22,"a":96.68,"y":2.74,"ym":1.45},{"i":"XS2176534795","is":"Wuerth Finance International","fn":"WUERTH FIN 20/27 MTN","md":"2027-11-22","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-22","b":96.2,"a":96.9,"y":2.74,"ym":1.61},{"i":"DE000A2R9ZU9","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 19/27 MTN","md":"2027-05-06","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-06","b":97.37,"a":97.82,"y":2.74,"ym":1.06},{"i":"DE000A2YN2U2","is":"Hochtief","fn":"HOCHTIEF AG MTN 19/27","md":"2027-09-03","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-03","b":96.26,"a":96.99,"y":2.74,"ym":1.39},{"i":"XS2595650222","is":"Landwirtschaftliche Rentenbank","fn":"LANDWIRT.R.BK 23/30 MTN","md":"2030-09-06","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-06","b":100.92,"a":102.1,"y":2.74,"ym":4.4},{"i":"XS2595410775","is":"Nestlé Finance","fn":"NESTLE F.I. 23/27 MTN","md":"2027-12-13","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-12-13","b":100.82,"a":101.27,"y":2.71,"ym":1.67},{"i":"XS1629387462","is":"Heidelberg Materials","fn":"HDLBGCEM.FIN.LU. 17/27","md":"2027-06-14","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Constructions & Material","co":"Germany","mn":1000,"ic":false,"ncd":"2026-06-14","b":98.15,"a":98.64,"y":2.7,"ym":1.17},{"i":"DE000CZ45ZK9","is":"Commerzbank AG","fn":"COBA              OMH 28","md":"2028-02-25","c":2.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"","co":"","mn":1000,"ic":false,"ncd":"2027-02-25","b":99.15,"a":99.65,"y":2.69,"ym":1.87},{"i":"XS1718418103","is":"BASF SE","fn":"BASF SE","md":"2027-11-15","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-15","b":96.81,"a":97.22,"y":2.68,"ym":1.59},{"i":"DE000A30WFV1","is":"Deutsche Pfandbriefbank","fn":"DT.PFBR.BANK MTN.35416","md":"2026-08-28","c":4.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Banking & Finance","co":"Germany","mn":100000,"ic":false,"ncd":"2026-08-28","b":99.71,"a":100.6,"y":2.75,"ym":0.38},{"i":"XS0306646042","is":"ENEL S.p.A.","fn":"ENEL S.P.A. 07/27 MTN","md":"2027-06-21","c":5.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"","co":"Italy","mn":50000,"ic":false,"ncd":"2026-06-21","b":102.91,"a":103.37,"y":2.7,"ym":1.19},{"i":"XS1707075328","is":"Nestlé Finance","fn":"NESTLE FIN.INTL 17/29 MTN","md":"2029-11-02","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-11-02","b":94.32,"a":95.21,"y":2.68,"ym":3.56},{"i":"XS2198879145","is":"Fraport","fn":"FRAPORT AG 20/27","md":"2027-07-09","c":2.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"","s":"Services","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-09","b":98.77,"a":99.33,"y":2.68,"ym":1.24},{"i":"XS2154347707","is":"OMV","fn":"OMV 20/28 MTN","md":"2028-04-09","c":2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2027-04-09","b":98.21,"a":98.72,"y":2.67,"ym":1.99},{"i":"DE000A3LBMY2","is":"Mercedes Benz Finance Canada","fn":"MERC.B.FI.CA 22/27 MTN","md":"2027-02-23","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-23","b":99.84,"a":100.28,"y":2.67,"ym":0.87},{"i":"DE000A11QTF7","is":"KfW","fn":"KRED.F.WIED.15/30 MTN","md":"2030-04-23","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-04-23","b":90.33,"a":91.4,"y":2.65,"ym":4.03},{"i":"DE000A2LQSN2","is":"KfW","fn":"KRED.F.WIED.19/29 MTN","md":"2029-01-15","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-15","b":94.48,"a":95.04,"y":2.64,"ym":2.76},{"i":"XS2350632472","is":"Nestlé Finance","fn":"NESTLE F.I. 21/29 MTN","md":"2029-06-14","c":0.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2026-06-14","b":91.95,"a":92.84,"y":2.63,"ym":3.17},{"i":"DE000A351MT2","is":"KfW","fn":"KRED.F.WIED.23/28 MTN","md":"2028-10-10","c":3.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-10","b":100.63,"a":101.19,"y":2.63,"ym":2.49},{"i":"XS2286422071","is":"Council of Europe Developm.Bk","fn":"CEB 21/31 MTN","md":"2031-01-20","c":0,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"","co":"France","mn":1000,"ic":false,"ncd":"2027-01-20","b":86.3,"a":88.4,"y":2.62,"ym":4.77},{"i":"XS2049616621","is":"Siemens Finance","fn":"SIEMENS FIN 19/29 MTN","md":"2029-09-05","c":0.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Electronics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-05","b":90.85,"a":92.01,"y":2.61,"ym":3.4},{"i":"DE000A382475","is":"KfW","fn":"KRED.F.WIED.24/29 MTN","md":"2029-04-26","c":2.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-04-26","b":99.16,"a":100.03,"y":2.61,"ym":3.04},{"i":"XS1734533372","is":"DHL Group","fn":"DEUTSCHE POST AG","md":"2027-12-13","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Transportation","co":"Germany","mn":1000,"ic":false,"ncd":"2026-12-13","b":97.02,"a":97.44,"y":2.59,"ym":1.67},{"i":"XS2209794408","is":"KfW","fn":"KRED.F.WIED.20/28 MTN","md":"2028-09-15","c":0,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-15","b":93.43,"a":94,"y":2.58,"ym":2.43},{"i":"DE000A2LQSH4","is":"KfW","fn":"KRED.F.WIED.18/28 MTN","md":"2028-06-28","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-06-28","b":95.59,"a":96.15,"y":2.56,"ym":2.21},{"i":"XS0875797515","is":"Deutsche Telekom International Finance","fn":"DT 3 1/4 01/17/28","md":"2028-01-17","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-17","b":100.68,"a":101.2,"y":2.55,"ym":1.76},{"i":"XS1874128033","is":"Siemens Finance","fn":"SIEMENS FINANC. 18/27 MTN","md":"2027-09-06","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Electronics","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-06","b":97.34,"a":97.92,"y":2.53,"ym":1.4},{"i":"FR0013476090","is":"RCI Banque","fn":"RCI BANQUE 20/27 MTN","md":"2027-01-15","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2027-01-15","b":98.47,"a":98.96,"y":2.53,"ym":0.76},{"i":"XS2462321212","is":"Nestlé Finance","fn":"NESTLE F.I. 22/27 MTN","md":"2027-03-29","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-03-29","b":98.14,"a":98.46,"y":2.52,"ym":0.96},{"i":"DE000A1UDWN5","is":"Siemens Finance","fn":"SIEGR 2 7/8 03/10/28","md":"2028-03-10","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Electronics","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-10","b":99.82,"a":100.68,"y":2.51,"ym":1.91},{"i":"XS0300113254","is":"Procter & Gamble Co., The","fn":"PG 4 7/8 05/11/27","md":"2027-05-11","c":4.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Health Care","co":"USA","mn":50000,"ic":false,"ncd":"2026-05-11","b":101.86,"a":102.48,"y":2.51,"ym":1.08},{"i":"XS2374595044","is":"Volkswagen Financial Services","fn":"VOLKSW.FIN.SERV.MTN.21/27","md":"2027-02-12","c":0.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-12","b":97.47,"a":98.08,"y":2.48,"ym":0.84},{"i":"XS2555196463","is":"Nestlé Finance","fn":"NESTLE F.I. 22/28 MTN","md":"2028-03-15","c":3,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Food","co":"Switzerland","mn":1000,"ic":false,"ncd":"2027-03-15","b":100.39,"a":100.94,"y":2.49,"ym":1.92},{"i":"XS2558395351","is":"EnBW International Finance","fn":"ENBW INTL F. 22/26 MTN","md":"2026-11-22","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-22","b":100.35,"a":100.68,"y":2.49,"ym":0.61},{"i":"DE000A194DE7","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 18/27MTN","md":"2027-02-09","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-09","b":98.78,"a":99.23,"y":2.45,"ym":0.83},{"i":"DE000A2GSFA2","is":"KfW","fn":"K.F.W.ANL.V.17/2027","md":"2027-09-15","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-15","b":96.76,"a":97.32,"y":2.44,"ym":1.42},{"i":"XS2084497705","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 19/26","md":"2026-11-30","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-30","b":98.49,"a":98.88,"y":2.43,"ym":0.63},{"i":"DE000A383B10","is":"KfW","fn":"KRED.F.WIED.24/27 MTN","md":"2027-10-01","c":2.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-01","b":99.87,"a":100.43,"y":2.45,"ym":1.47},{"i":"DE000A351Y94","is":"KfW","fn":"K.F.W.       ANL. 27","md":"2027-08-05","c":2.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-05","b":99.46,"a":99.97,"y":2.4,"ym":1.31},{"i":"XS1893631769","is":"Volkswagen Financial Services","fn":"VOLKSW.FIN.SERV.MTN.18/26","md":"2026-10-16","c":2.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-16","b":99.57,"a":99.93,"y":2.39,"ym":0.51},{"i":"XS1071747023","is":"ÖBB-Infrastruktur AG","fn":"OBND 2 1/4 05/28/29","md":"2029-05-28","c":2.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA+","s":"Corporate Bonds","co":"Austria","mn":1000,"ic":false,"ncd":"2026-05-28","b":97.25,"a":99.66,"y":2.36,"ym":3.12},{"i":"XS2630111982","is":"Bayer","fn":"BAYER AG     MTN 23/26","md":"2026-08-26","c":4,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Chemistry","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-26","b":100.21,"a":100.58,"y":2.4,"ym":0.37},{"i":"DE000A254PP9","is":"KfW","fn":"KRED.F.WIED.20/27 MTN","md":"2027-03-31","c":0,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-03-31","b":97.35,"a":97.81,"y":2.32,"ym":0.96},{"i":"DE000A13SL34","is":"SAP","fn":"SAP SE MTN 14/27","md":"2027-02-22","c":1.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Internet & Software","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-22","b":98.98,"a":99.55,"y":2.28,"ym":0.86},{"i":"XS1557095616","is":"Deutsche Telekom International Finance","fn":"DT.TELEK.INTL F.17/27 MTN","md":"2027-01-30","c":1.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-30","b":98.88,"a":99.3,"y":2.27,"ym":0.8},{"i":"XS1999841445","is":"KfW","fn":"KRED.F.WIED.19/27 MTN","md":"2027-05-05","c":0.01,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-05","b":97.11,"a":97.67,"y":2.26,"ym":1.06},{"i":"DE000A2YNZW8","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. MTN 19/26","md":"2026-11-08","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-08","b":98.56,"a":98.98,"y":2.19,"ym":0.57},{"i":"DE000A2DAR65","is":"KfW","fn":"K.F.W.ANL.V.17/2027","md":"2027-02-22","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-02-22","b":96.71,"a":97.02,"y":4.22,"ym":0.86},{"i":"XS1734689620","is":"OMV","fn":"OMV AG 17/26 MTN","md":"2026-12-14","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A-","s":"Raw Materials","co":"Austria","mn":1000,"ic":false,"ncd":"2026-12-14","b":98.75,"a":99.23,"y":2.17,"ym":0.67},{"i":"XS2745344601","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 24/26","md":"2026-10-11","c":3.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-11","b":100.06,"a":100.7,"y":2.19,"ym":0.5},{"i":"XS2069380991","is":"E.ON","fn":"E.ON SE MTN 19/26","md":"2026-10-24","c":0.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-10-24","b":98.6,"a":99.02,"y":2.13,"ym":0.53},{"i":"XS1180130939","is":"Coöperatieve Rabobank","fn":"RABOBK NEDERLD 15/27 MTN","md":"2027-02-03","c":1.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Banking & Finance","co":"Netherlands","mn":1000,"ic":false,"ncd":"2027-02-03","b":98.81,"a":99.4,"y":2.13,"ym":0.81},{"i":"XS2625968693","is":"BMW Finance","fn":"BMW FIN. 23/26 MTN","md":"2026-11-22","c":3.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-11-22","b":100.2,"a":100.66,"y":2.15,"ym":0.61},{"i":"XS1615677280","is":"Landwirtschaftliche Rentenbank","fn":"LANDWIRT.R.BK 17/27 MTN","md":"2027-05-18","c":0.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-18","b":97.58,"a":98.4,"y":2.12,"ym":1.1},{"i":"XS2837886014","is":"Volkswagen Financial Services","fn":"VW FIN.SERV.    MTN.24/26","md":"2026-09-10","c":3.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-10","b":100.19,"a":100.64,"y":2.17,"ym":0.41},{"i":"XS1135277140","is":"Shell Finance","fn":"RDSALN 1 5/8 01/20/27","md":"2027-01-20","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A+","s":"Oil & Gas","co":"Netherlands","mn":100000,"ic":false,"ncd":"2027-01-20","b":98.94,"a":99.64,"y":2.1,"ym":0.77},{"i":"XS2178586157","is":"Continental","fn":"CONTINENTAL MTN20/26","md":"2026-08-27","c":2.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-27","b":99.71,"a":100.15,"y":2.09,"ym":0.37},{"i":"DE000BLB6J02","is":"Bayerische Landesbank","fn":"BAY.LDSBK.    MTH 23/27","md":"2027-01-11","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2027-01-11","b":100.46,"a":101.05,"y":2.07,"ym":0.75},{"i":"XS0691970601","is":"ÖBB-Infrastruktur AG","fn":"OBND 3 1/2 10/19/26","md":"2026-10-19","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA+","s":"Corporate Bonds","co":"Austria","mn":1000,"ic":false,"ncd":"2026-10-19","b":100.21,"a":100.74,"y":2.05,"ym":0.52},{"i":"FR0013267473","is":"Crédit Agricole","fn":"CRE.AGR.PUB.SEC.SCF 17/27","md":"2027-08-02","c":0.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2026-08-02","b":97.38,"a":98.62,"y":1.96,"ym":1.3},{"i":"DE000A289XJ2","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 20/26 MTN","md":"2026-08-22","c":2,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-08-22","b":99.61,"a":100.03,"y":1.92,"ym":0.36},{"i":"XS1458408561","is":"Goldman Sachs","fn":"GS 1 5/8 07/27/26","md":"2026-07-27","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2026-07-27","b":99.55,"a":99.98,"y":1.7,"ym":0.29},{"i":"XS2010447238","is":"BMW Finance","fn":"BMW FIN. 19/26 MTN","md":"2026-07-13","c":0.75,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-13","b":99.45,"a":99.78,"y":1.64,"ym":0.25},{"i":"DE000A2TSTU4","is":"KfW","fn":"KRED.F.WIED.19/26 MTN","md":"2026-09-30","c":0,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-30","b":98.71,"a":99.27,"y":1.59,"ym":0.47},{"i":"XS1897340854","is":"KfW","fn":"K.F.W.MTN.V.18/26","md":"2026-09-28","c":0.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AAA","s":"Banking & Finance","co":"Germany","mn":1000,"ic":false,"ncd":"2026-09-28","b":98.97,"a":99.51,"y":1.58,"ym":0.46},{"i":"XS2343822842","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 21/26","md":"2026-07-20","c":0.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-07-20","b":99.15,"a":99.69,"y":1.54,"ym":0.27},{"i":"DE000A2RYD91","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 19/26 MTN","md":"2026-06-26","c":1.38,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-06-26","b":99.55,"a":99.98,"y":1.47,"ym":0.2},{"i":"XS2014291616","is":"Volkswagen Leasing","fn":"VOLKSWAGEN LEASING 19/26","md":"2026-06-19","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-06-19","b":99.56,"a":100.04,"y":1.28,"ym":0.18},{"i":"XS1397134609","is":"Linde Finance","fn":"LINGR 1 04/20/28","md":"2028-04-20","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Chemistry","co":"Ireland","mn":1000,"ic":false,"ncd":"2026-04-20","b":96.16,"a":99.54,"y":1.23,"ym":2.02},{"i":"XS2178769076","is":"Fresenius Medical Care","fn":"FRESE.MED.CARE  MTN 20/26","md":"2026-05-29","c":1,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Health Care","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-29","b":99.6,"a":99.98,"y":1.16,"ym":0.13},{"i":"XS1074144871","is":"Goldman Sachs","fn":"GS 2 7/8 06/03/26","md":"2026-06-03","c":2.88,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Banking & Finance","co":"USA","mn":1000,"ic":false,"ncd":"2026-06-03","b":99.85,"a":100.26,"y":1,"ym":0.14},{"i":"DE000A3LH6T7","is":"Mercedes Benz Finance","fn":"M.B.INT.FIN. 23/26 MTN","md":"2026-05-30","c":3.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-30","b":99.94,"a":100.36,"y":0.69,"ym":0.13},{"i":"XS2479941499","is":"VISA","fn":"VISA 22/26","md":"2026-06-15","c":1.5,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Banking & Finance","co":"USA","mn":100000,"ic":false,"ncd":"2026-06-15","b":99.64,"a":100.16,"y":0.57,"ym":0.17},{"i":"XS1829217345","is":"E.ON International Finance","fn":"E.ON INTL FIN. 18/26 MTN","md":"2026-05-30","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB","s":"Energy & Water","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-30","b":99.31,"a":99.73,"y":3.77,"ym":0.13},{"i":"FR0013334695","is":"RCI Banque","fn":"RCI BANQUE 18/26 MTN","md":"2026-05-26","c":1.63,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB-","s":"Banking & Finance","co":"France","mn":1000,"ic":false,"ncd":"2026-05-26","b":99.68,"a":100.15,"y":0.35,"ym":0.12},{"i":"XS1617898363","is":"Deutsche Telekom International Finance","fn":"DT.TELEK.INTL F.17/26 MTN","md":"2026-05-22","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"BBB+","s":"Telecommunication","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-22","b":99.66,"a":100.09,"y":0.28,"ym":0.11},{"i":"XS1823246803","is":"BMW Finance","fn":"BMW FIN. NV 18/26 MTN","md":"2026-05-22","c":1.13,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"A","s":"Vehicles","co":"Germany","mn":1000,"ic":false,"ncd":"2026-05-22","b":99.69,"a":100.11,"y":0.09,"ym":0.11},{"i":"XS1412417617","is":"National Australia Bank","fn":"NATL AUSTR. BK 16/26 MTN","md":"2026-05-18","c":1.25,"ct":"FIXED_INTEREST_RATE","cp":"ANNUALLY","cur":"EUR","r":"AA-","s":"Banking & Finance","co":"Australia","mn":1000,"ic":false,"ncd":"2026-05-18","b":99.7,"a":100.26,"y":-1.44,"ym":0.1}];
+
+// ============ STATE ============
+const TODAY = '2026-04-13';
+const DEFAULT_TRANCHES = ['2026-05-01','2026-08-01','2026-11-01','2027-02-01'];
+const RUNWAY_END = '2029-06-30';
+const RATING_ORDER = ['AAA','AA+','AA','AA-','A+','A','A-','BBB+','BBB','BBB-','BB+','NR'];
+const INVESTMENT_GRADE = new Set(['AAA','AA+','AA','AA-','A+','A','A-','BBB+','BBB','BBB-']);
+
+let bondStatus = {}; // isin -> 'auto' | 'pinned' | 'excluded'
+let sortCol = 'y';
+let sortAsc = false;
+let debounceTimer = null;
+
+// ============ INIT ============
+function init() {
+  buildRatingCheckboxes();
+  buildTrancheDates();
+  attachListeners();
+  recalculate();
+  loadScenarioList();
+}
+
+function buildRatingCheckboxes() {
+  const container = document.getElementById('rating-checkboxes');
+  RATING_ORDER.forEach(r => {
+    const lbl = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = r;
+    cb.checked = INVESTMENT_GRADE.has(r);
+    cb.addEventListener('change', scheduleRecalc);
+    lbl.appendChild(cb);
+    lbl.appendChild(document.createTextNode(' ' + r));
+    container.appendChild(lbl);
+  });
+}
+
+function buildTrancheDates() {
+  const count = parseInt(document.getElementById('tranche-count').value);
+  const container = document.getElementById('tranche-dates-container');
+  const existing = container.querySelectorAll('input[type="date"]');
+  const currentVals = [];
+  existing.forEach(inp => currentVals.push(inp.value));
+  container.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const lbl = document.createElement('label');
+    lbl.textContent = 'T' + (i + 1);
+    const inp = document.createElement('input');
+    inp.type = 'date';
+    inp.className = 'tranche-date';
+    inp.value = currentVals[i] || (DEFAULT_TRANCHES[i] || addMonths(DEFAULT_TRANCHES[DEFAULT_TRANCHES.length - 1] || TODAY, (i - DEFAULT_TRANCHES.length + 1) * 3));
+    inp.addEventListener('change', scheduleRecalc);
+    lbl.appendChild(inp);
+    container.appendChild(lbl);
+  }
+  scheduleRecalc();
+}
+
+function addMonths(dateStr, m) {
+  const d = new Date(dateStr);
+  d.setMonth(d.getMonth() + m);
+  return d.toISOString().slice(0, 10);
+}
+
+function attachListeners() {
+  document.getElementById('total-budget').addEventListener('input', scheduleRecalc);
+  document.getElementById('runway-amount').addEventListener('input', scheduleRecalc);
+  document.getElementById('tranche-count').addEventListener('change', () => { buildTrancheDates(); });
+  document.getElementById('runway-subperiods').addEventListener('change', scheduleRecalc);
+  document.querySelectorAll('input[name="currency"]').forEach(r => r.addEventListener('change', scheduleRecalc));
+  document.querySelectorAll('input[name="callable"]').forEach(r => r.addEventListener('change', scheduleRecalc));
+  document.getElementById('coupon-min').addEventListener('input', scheduleRecalc);
+  document.getElementById('coupon-max').addEventListener('input', scheduleRecalc);
+  document.getElementById('ytm-min').addEventListener('input', scheduleRecalc);
+  document.getElementById('ytm-max').addEventListener('input', scheduleRecalc);
+  document.getElementById('max-issuer').addEventListener('input', () => {
+    document.getElementById('max-issuer-val').textContent = document.getElementById('max-issuer').value + '%';
+    scheduleRecalc();
+  });
+  document.getElementById('max-sector').addEventListener('input', () => {
+    document.getElementById('max-sector-val').textContent = document.getElementById('max-sector').value + '%';
+    scheduleRecalc();
+  });
+  document.getElementById('min-nominal-max').addEventListener('input', scheduleRecalc);
+  document.getElementById('btn-reset').addEventListener('click', resetFilters);
+
+  // Table header sort
+  document.querySelectorAll('#bond-table th[data-col]').forEach(th => {
+    if (th.dataset.col === 'status') return;
+    th.addEventListener('click', () => {
+      if (sortCol === th.dataset.col) sortAsc = !sortAsc;
+      else { sortCol = th.dataset.col; sortAsc = true; }
+      recalculate();
+    });
+  });
+
+  // Scenario buttons
+  document.getElementById('btn-save').addEventListener('click', saveScenario);
+  document.getElementById('load-scenario').addEventListener('change', loadScenario);
+  document.getElementById('btn-compare').addEventListener('click', showCompare);
+  document.getElementById('btn-export').addEventListener('click', exportCSV);
+  document.getElementById('compare-close').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('active'));
+  document.getElementById('compare-modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('active'); });
+
+  // Resize handle
+  const handle = document.getElementById('resize-handle');
+  let resizing = false, startY, startH;
+  handle.addEventListener('mousedown', e => {
+    resizing = true; startY = e.clientY;
+    startH = document.getElementById('portfolio-area').offsetHeight;
+    document.addEventListener('mousemove', onResize);
+    document.addEventListener('mouseup', () => { resizing = false; document.removeEventListener('mousemove', onResize); });
+  });
+  function onResize(e) {
+    if (!resizing) return;
+    const diff = startY - e.clientY;
+    const newH = Math.max(120, Math.min(window.innerHeight * 0.7, startH + diff));
+    document.getElementById('portfolio-area').style.maxHeight = newH + 'px';
+    document.getElementById('portfolio-area').style.minHeight = newH + 'px';
+  }
+}
+
+function scheduleRecalc() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(recalculate, 100);
+}
+
+// ============ FILTERS ============
+function getFilters() {
+  const currency = document.querySelector('input[name="currency"]:checked').value;
+  const callable = document.querySelector('input[name="callable"]:checked').value;
+  const ratings = new Set();
+  document.querySelectorAll('#rating-checkboxes input:checked').forEach(cb => ratings.add(cb.value));
+  return {
+    currency,
+    callable,
+    ratings,
+    couponMin: parseFloat(document.getElementById('coupon-min').value) || 0,
+    couponMax: parseFloat(document.getElementById('coupon-max').value) || 100,
+    ytmMin: parseFloat(document.getElementById('ytm-min').value) || -100,
+    ytmMax: parseFloat(document.getElementById('ytm-max').value) || 100,
+    maxIssuer: parseInt(document.getElementById('max-issuer').value) / 100,
+    maxSector: parseInt(document.getElementById('max-sector').value) / 100,
+    minNominalMax: parseInt(document.getElementById('min-nominal-max').value) || 999999,
+  };
+}
+
+function normalizeRating(r) {
+  if (!r || r.trim() === '') return 'NR';
+  const clean = r.replace(/\s*\*.*/, '').trim();
+  if (RATING_ORDER.includes(clean)) return clean;
+  return 'NR';
+}
+
+function ratingScore(r) {
+  const idx = RATING_ORDER.indexOf(normalizeRating(r));
+  return idx === -1 ? 99 : idx;
+}
+
+function bondPassesFilter(bond, filters) {
+  if (filters.currency !== 'Both' && bond.cur !== filters.currency) return false;
+  if (filters.callable === 'exclude' && bond.ic) return false;
+  const nr = normalizeRating(bond.r);
+  if (!filters.ratings.has(nr)) return false;
+  if (bond.c < filters.couponMin || bond.c > filters.couponMax) return false;
+  if (bond.y !== null && (bond.y < filters.ytmMin || bond.y > filters.ytmMax)) return false;
+  if (bond.mn > filters.minNominalMax) return false;
+  return true;
+}
+
+// ============ BUCKETS ============
+function getBuckets() {
+  const totalBudget = parseFloat(document.getElementById('total-budget').value) || 0;
+  const runwayAmount = parseFloat(document.getElementById('runway-amount').value) || 0;
+  const parkingAmount = Math.max(0, totalBudget - runwayAmount);
+  const trancheCount = parseInt(document.getElementById('tranche-count').value);
+  const subperiodCount = parseInt(document.getElementById('runway-subperiods').value);
+
+  // Update parking display
+  document.getElementById('parking-amount-display').innerHTML = 'Parking: &euro;' + parkingAmount.toLocaleString();
+
+  const trancheDates = [];
+  document.querySelectorAll('.tranche-date').forEach(inp => trancheDates.push(inp.value));
+  trancheDates.sort();
+
+  const buckets = [];
+  const parkingPerTranche = trancheCount > 0 ? parkingAmount / trancheCount : 0;
+
+  // Parking tranches
+  for (let i = 0; i < trancheCount; i++) {
+    const startDate = i === 0 ? TODAY : trancheDates[i - 1];
+    const endDate = trancheDates[i];
+    buckets.push({
+      type: 'parking',
+      label: 'Parking T' + (i + 1),
+      startDate,
+      endDate,
+      budget: parkingPerTranche,
+      colorIdx: i,
+    });
+  }
+
+  // Runway sub-periods
+  const lastTrancheDate = trancheDates.length > 0 ? trancheDates[trancheDates.length - 1] : TODAY;
+  const runwayStart = new Date(lastTrancheDate);
+  const runwayEnd = new Date(RUNWAY_END);
+  const totalDays = (runwayEnd - runwayStart) / (1000 * 60 * 60 * 24);
+  const daysPerSub = totalDays / subperiodCount;
+  const runwayPerSub = subperiodCount > 0 ? runwayAmount / subperiodCount : 0;
+
+  for (let i = 0; i < subperiodCount; i++) {
+    const start = new Date(runwayStart.getTime() + i * daysPerSub * 86400000);
+    const end = new Date(runwayStart.getTime() + (i + 1) * daysPerSub * 86400000);
+    buckets.push({
+      type: 'runway',
+      label: 'Runway ' + (i + 1),
+      startDate: start.toISOString().slice(0, 10),
+      endDate: end.toISOString().slice(0, 10),
+      budget: runwayPerSub,
+      colorIdx: trancheCount + i,
+    });
+  }
+
+  return buckets;
+}
+
+function getBucketForBond(bond, buckets) {
+  const maturity = bond.md;
+  for (let i = 0; i < buckets.length; i++) {
+    if (maturity >= buckets[i].startDate && maturity <= buckets[i].endDate) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+// ============ ALLOCATION ============
+function allocatePortfolio(filteredBonds, buckets, filters) {
+  const allocation = buckets.map(b => ({ ...b, bonds: [], totalAllocated: 0 }));
+
+  for (let bi = 0; bi < buckets.length; bi++) {
+    const bucket = allocation[bi];
+    const budget = bucket.budget;
+    if (budget <= 0) continue;
+
+    // Find eligible bonds for this bucket
+    const eligible = filteredBonds.filter(bond => {
+      const status = bondStatus[bond.i] || 'auto';
+      if (status === 'excluded') return false;
+      if (bond.a === null) return false;
+      const maturity = bond.md;
+      return maturity >= bucket.startDate && maturity <= bucket.endDate;
+    });
+
+    // Separate pinned and auto
+    const pinned = eligible.filter(b => (bondStatus[b.i] || 'auto') === 'pinned');
+    const auto = eligible.filter(b => (bondStatus[b.i] || 'auto') === 'auto');
+
+    // Sort auto by YTM desc
+    auto.sort((a, b) => (b.y || 0) - (a.y || 0));
+
+    // Track concentration within this bucket
+    const issuerAlloc = {};
+    const sectorAlloc = {};
+    const selected = [];
+
+    // Add pinned first
+    pinned.forEach(bond => {
+      selected.push(bond);
+      issuerAlloc[bond.is] = (issuerAlloc[bond.is] || 0) + 1;
+      sectorAlloc[bond.s] = (sectorAlloc[bond.s] || 0) + 1;
+    });
+
+    // Target 3-5 bonds per bucket
+    const targetCount = Math.max(3, Math.min(5, eligible.length));
+    const remaining = targetCount - selected.length;
+
+    // Add auto bonds
+    for (const bond of auto) {
+      if (selected.length >= targetCount) break;
+      const issuerCount = issuerAlloc[bond.is] || 0;
+      const sectorCount = sectorAlloc[bond.s] || 0;
+      // Check concentration: use counts relative to target
+      if (targetCount > 1) {
+        if (issuerCount / targetCount >= filters.maxIssuer) continue;
+        if (bond.s && sectorCount / targetCount >= filters.maxSector) continue;
+      }
+      selected.push(bond);
+      issuerAlloc[bond.is] = issuerCount + 1;
+      sectorAlloc[bond.s] = (sectorAlloc[bond.s] || 0) + 1;
+    }
+
+    // Allocate equal amounts
+    if (selected.length > 0) {
+      const perBond = budget / selected.length;
+      selected.forEach(bond => {
+        // Round to min nominal
+        const units = Math.max(1, Math.floor(perBond / bond.mn));
+        const allocated = units * bond.mn;
+        bucket.bonds.push({ ...bond, allocated: Math.min(allocated, perBond) });
+      });
+      bucket.totalAllocated = bucket.bonds.reduce((s, b) => s + b.allocated, 0);
+    }
+  }
+
+  return allocation;
+}
+
+// ============ RENDER ============
+function recalculate() {
+  const filters = getFilters();
+  const buckets = getBuckets();
+
+  // Filter bonds
+  const allBonds = BOND_DATA;
+  const filtered = allBonds.filter(b => bondPassesFilter(b, filters) || (bondStatus[b.i] === 'pinned'));
+
+  // Sort
+  const sorted = [...filtered].sort((a, b) => {
+    let va = a[sortCol], vb = b[sortCol];
+    if (sortCol === 'md' || sortCol === 'ncd') { va = va || ''; vb = vb || ''; }
+    else if (sortCol === 'is' || sortCol === 'i' || sortCol === 'r' || sortCol === 's') { va = (va || '').toLowerCase(); vb = (vb || '').toLowerCase(); }
+    else if (sortCol === 'ic') { va = va ? 1 : 0; vb = vb ? 1 : 0; }
+    else { va = va === null ? -Infinity : va; vb = vb === null ? -Infinity : vb; }
+    if (va < vb) return sortAsc ? -1 : 1;
+    if (va > vb) return sortAsc ? 1 : -1;
+    return 0;
+  });
+
+  // Update count
+  document.getElementById('bond-count').textContent = 'Showing ' + filtered.length + ' of ' + allBonds.length + ' bonds';
+
+  // Render table
+  renderTable(sorted, buckets);
+
+  // Allocate & render portfolio
+  const allocation = allocatePortfolio(filtered, buckets, filters);
+  renderPortfolio(allocation);
+
+  // Update sort arrows
+  document.querySelectorAll('#bond-table th .sort-arrow').forEach(sp => sp.textContent = '');
+  const activeHeader = document.querySelector('#bond-table th[data-col="' + sortCol + '"] .sort-arrow');
+  if (activeHeader) activeHeader.textContent = sortAsc ? ' \u25B2' : ' \u25BC';
+}
+
+function renderTable(bonds, buckets) {
+  const tbody = document.getElementById('bond-tbody');
+  // Build HTML string for performance
+  let html = '';
+  for (const bond of bonds) {
+    const status = bondStatus[bond.i] || 'auto';
+    const bucketIdx = getBucketForBond(bond, buckets);
+    const bucketClass = bucketIdx >= 0 ? 'bucket-color-' + (bucketIdx % 10) : 'bucket-color-none';
+    const statusClass = status === 'pinned' ? 'status-pinned' : status === 'excluded' ? 'status-excluded' : '';
+    const noAskClass = bond.a === null ? 'no-ask' : '';
+    const statusIcon = status === 'pinned' ? '\uD83D\uDCCC' : status === 'excluded' ? '\u274C' : '\u25CB';
+    const ytmDisplay = bond.y !== null && bond.a !== null ? bond.y.toFixed(2) : 'N/A';
+    const ytmClass = bond.y !== null ? (bond.y >= 0 ? 'ytm-positive' : 'ytm-negative') : '';
+    const askDisplay = bond.a !== null ? bond.a.toFixed(2) : 'N/A';
+
+    html += '<tr class="' + bucketClass + ' ' + statusClass + ' ' + noAskClass + '" data-isin="' + bond.i + '">';
+    html += '<td class="status-cell" data-isin="' + bond.i + '">' + statusIcon + '</td>';
+    html += '<td title="' + escHtml(bond.fn) + '">' + escHtml(bond.is) + '</td>';
+    html += '<td style="font-family:monospace;font-size:11px;">' + bond.i + '</td>';
+    html += '<td>' + bond.c.toFixed(2) + '</td>';
+    html += '<td class="' + ytmClass + '">' + ytmDisplay + '</td>';
+    html += '<td>' + askDisplay + '</td>';
+    html += '<td>' + bond.md + '</td>';
+    html += '<td>' + (bond.r || 'NR') + '</td>';
+    html += '<td title="' + escHtml(bond.s) + '">' + truncate(bond.s, 18) + '</td>';
+    html += '<td>' + bond.mn.toLocaleString() + '</td>';
+    html += '<td>' + (bond.ic ? 'Yes' : 'No') + '</td>';
+    html += '</tr>';
+  }
+  tbody.innerHTML = html;
+
+  // Attach click handlers for status cycling
+  tbody.querySelectorAll('.status-cell').forEach(cell => {
+    cell.addEventListener('click', (e) => {
+      const isin = cell.dataset.isin;
+      const current = bondStatus[isin] || 'auto';
+      const next = current === 'auto' ? 'pinned' : current === 'pinned' ? 'excluded' : 'auto';
+      if (next === 'auto') delete bondStatus[isin];
+      else bondStatus[isin] = next;
+      recalculate();
+    });
+  });
+}
+
+function renderPortfolio(allocation) {
+  const container = document.getElementById('portfolio-buckets');
+  let html = '';
+
+  let totalAllocated = 0, totalCouponWeighted = 0, totalYtmWeighted = 0, totalInterest = 0, totalWeight = 0;
+  let allRatings = [];
+
+  for (const bucket of allocation) {
+    html += '<div class="bucket-section">';
+    html += '<div class="bucket-header">';
+    html += '<span class="bucket-label" style="border-left: 3px solid ' + getBucketColor(bucket.colorIdx) + '; padding-left: 8px;">' + escHtml(bucket.label) + ' <span style="color:var(--text-dim);font-weight:400;font-size:11px;">(' + bucket.startDate + ' to ' + bucket.endDate + ')</span></span>';
+    html += '<span class="bucket-budget">&euro;' + bucket.budget.toLocaleString(undefined, {maximumFractionDigits:0}) + '</span>';
+    html += '</div>';
+
+    if (bucket.bonds.length === 0) {
+      html += '<div class="bucket-empty">No eligible bonds for this bucket</div>';
+    } else {
+      html += '<table class="bucket-bonds-table"><thead><tr><th>Issuer</th><th>ISIN</th><th>Coupon%</th><th>YTM%</th><th>Ask</th><th>Allocated</th></tr></thead><tbody>';
+      let bCoupon = 0, bYtm = 0, bWeight = 0, bInterest = 0;
+      for (const b of bucket.bonds) {
+        const ytmDisp = b.y !== null ? b.y.toFixed(2) + '%' : 'N/A';
+        html += '<tr>';
+        html += '<td>' + escHtml(b.is) + '</td>';
+        html += '<td style="font-family:monospace;font-size:10px;">' + b.i + '</td>';
+        html += '<td>' + b.c.toFixed(2) + '%</td>';
+        html += '<td class="' + (b.y >= 0 ? 'ytm-positive' : 'ytm-negative') + '">' + ytmDisp + '</td>';
+        html += '<td>' + (b.a !== null ? b.a.toFixed(2) : 'N/A') + '</td>';
+        html += '<td>&euro;' + b.allocated.toLocaleString(undefined, {maximumFractionDigits:0}) + '</td>';
+        html += '</tr>';
+        bCoupon += b.c * b.allocated;
+        bYtm += (b.y || 0) * b.allocated;
+        bWeight += b.allocated;
+        // Interest = face_value * coupon_rate; face_value = allocated / ask_price * 100
+        const faceValue = b.a ? (b.allocated / b.a) * 100 : 0;
+        const interest = faceValue * b.c / 100;
+        bInterest += interest;
+        allRatings.push(b.r);
+      }
+      html += '</tbody></table>';
+      const avgCoupon = bWeight > 0 ? (bCoupon / bWeight).toFixed(2) : '0.00';
+      const avgYtm = bWeight > 0 ? (bYtm / bWeight).toFixed(2) : '0.00';
+      html += '<div class="bucket-subtotals">';
+      html += '<span>Bonds: ' + bucket.bonds.length + '</span>';
+      html += '<span>Avg Coupon: ' + avgCoupon + '%</span>';
+      html += '<span>Avg YTM: ' + avgYtm + '%</span>';
+      html += '<span>Est. Interest: &euro;' + bInterest.toLocaleString(undefined, {maximumFractionDigits:0}) + '/yr</span>';
+      html += '<span>Allocated: &euro;' + bWeight.toLocaleString(undefined, {maximumFractionDigits:0}) + '</span>';
+      html += '</div>';
+
+      totalCouponWeighted += bCoupon;
+      totalYtmWeighted += bYtm;
+      totalWeight += bWeight;
+      totalInterest += bInterest;
+    }
+    totalAllocated += bucket.totalAllocated;
+    html += '</div>';
+  }
+  container.innerHTML = html;
+
+  // Totals bar
+  const totalBudget = parseFloat(document.getElementById('total-budget').value) || 0;
+  const avgCoupon = totalWeight > 0 ? (totalCouponWeighted / totalWeight).toFixed(2) : '0.00';
+  const avgYtm = totalWeight > 0 ? (totalYtmWeighted / totalWeight).toFixed(2) : '0.00';
+  // Estimate total P&L: YTM-based return over weighted average maturity
+  // Simple: total_interest over all buckets
+  const avgRating = computeAvgRating(allRatings);
+
+  const totalsBar = document.getElementById('totals-bar');
+  totalsBar.innerHTML = '<div class="total-item"><span class="total-label">Total Allocated</span><span class="total-value">&euro;' + totalAllocated.toLocaleString(undefined,{maximumFractionDigits:0}) + ' / &euro;' + totalBudget.toLocaleString(undefined,{maximumFractionDigits:0}) + '</span></div>'
+    + '<div class="total-item"><span class="total-label">Avg Coupon</span><span class="total-value">' + avgCoupon + '%</span></div>'
+    + '<div class="total-item"><span class="total-label">Avg YTM</span><span class="total-value">' + avgYtm + '%</span></div>'
+    + '<div class="total-item"><span class="total-label">Est. Annual Interest</span><span class="total-value">&euro;' + totalInterest.toLocaleString(undefined,{maximumFractionDigits:0}) + '</span></div>'
+    + '<div class="total-item"><span class="total-label">Avg Rating</span><span class="total-value">' + avgRating + '</span></div>'
+    + '<div class="total-item"><span class="total-label">Buckets Filled</span><span class="total-value">' + allocation.filter(a => a.bonds.length > 0).length + ' / ' + allocation.length + '</span></div>';
+}
+
+function computeAvgRating(ratings) {
+  if (ratings.length === 0) return 'N/A';
+  const scores = ratings.map(r => {
+    const idx = RATING_ORDER.indexOf(normalizeRating(r));
+    return idx === -1 ? RATING_ORDER.length - 1 : idx;
+  });
+  const avg = scores.reduce((s, v) => s + v, 0) / scores.length;
+  const roundedIdx = Math.round(avg);
+  return RATING_ORDER[Math.min(roundedIdx, RATING_ORDER.length - 1)] || 'N/A';
+}
+
+function getBucketColor(idx) {
+  const colors = ['#4fc3f7','#81c784','#ffb74d','#ce93d8','#ef5350','#4dd0e1','#aed581','#ff8a65','#90a4ae','#f48fb1'];
+  return colors[idx % colors.length];
+}
+
+// ============ SCENARIOS ============
+function getConfig() {
+  const trancheDates = [];
+  document.querySelectorAll('.tranche-date').forEach(inp => trancheDates.push(inp.value));
+  return {
+    totalBudget: document.getElementById('total-budget').value,
+    runwayAmount: document.getElementById('runway-amount').value,
+    trancheCount: document.getElementById('tranche-count').value,
+    trancheDates,
+    runwaySubperiods: document.getElementById('runway-subperiods').value,
+    currency: document.querySelector('input[name="currency"]:checked').value,
+    callable: document.querySelector('input[name="callable"]:checked').value,
+    ratings: Array.from(document.querySelectorAll('#rating-checkboxes input:checked')).map(cb => cb.value),
+    couponMin: document.getElementById('coupon-min').value,
+    couponMax: document.getElementById('coupon-max').value,
+    ytmMin: document.getElementById('ytm-min').value,
+    ytmMax: document.getElementById('ytm-max').value,
+    maxIssuer: document.getElementById('max-issuer').value,
+    maxSector: document.getElementById('max-sector').value,
+    minNominalMax: document.getElementById('min-nominal-max').value,
+    bondStatus: { ...bondStatus },
+  };
+}
+
+function applyConfig(cfg) {
+  document.getElementById('total-budget').value = cfg.totalBudget;
+  document.getElementById('runway-amount').value = cfg.runwayAmount;
+  document.getElementById('tranche-count').value = cfg.trancheCount;
+  buildTrancheDates();
+  const dateInputs = document.querySelectorAll('.tranche-date');
+  cfg.trancheDates.forEach((d, i) => { if (dateInputs[i]) dateInputs[i].value = d; });
+  document.getElementById('runway-subperiods').value = cfg.runwaySubperiods;
+  document.querySelector('input[name="currency"][value="' + cfg.currency + '"]').checked = true;
+  document.querySelector('input[name="callable"][value="' + cfg.callable + '"]').checked = true;
+  document.querySelectorAll('#rating-checkboxes input').forEach(cb => { cb.checked = cfg.ratings.includes(cb.value); });
+  document.getElementById('coupon-min').value = cfg.couponMin;
+  document.getElementById('coupon-max').value = cfg.couponMax;
+  document.getElementById('ytm-min').value = cfg.ytmMin;
+  document.getElementById('ytm-max').value = cfg.ytmMax;
+  document.getElementById('max-issuer').value = cfg.maxIssuer;
+  document.getElementById('max-sector').value = cfg.maxSector;
+  document.getElementById('max-issuer-val').textContent = cfg.maxIssuer + '%';
+  document.getElementById('max-sector-val').textContent = cfg.maxSector + '%';
+  document.getElementById('min-nominal-max').value = cfg.minNominalMax;
+  bondStatus = cfg.bondStatus || {};
+  recalculate();
+}
+
+function saveScenario() {
+  const name = prompt('Scenario name:');
+  if (!name) return;
+  const scenarios = JSON.parse(localStorage.getItem('bond-planner-scenarios') || '{}');
+  scenarios[name] = getConfig();
+  localStorage.setItem('bond-planner-scenarios', JSON.stringify(scenarios));
+  loadScenarioList();
+}
+
+function loadScenario() {
+  const sel = document.getElementById('load-scenario');
+  const name = sel.value;
+  if (!name) return;
+  const scenarios = JSON.parse(localStorage.getItem('bond-planner-scenarios') || '{}');
+  if (scenarios[name]) applyConfig(scenarios[name]);
+  sel.value = '';
+}
+
+function loadScenarioList() {
+  const sel = document.getElementById('load-scenario');
+  const scenarios = JSON.parse(localStorage.getItem('bond-planner-scenarios') || '{}');
+  sel.innerHTML = '<option value="">Load Scenario...</option>';
+  Object.keys(scenarios).forEach(name => {
+    const opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = name;
+    sel.appendChild(opt);
+  });
+}
+
+function showCompare() {
+  const scenarios = JSON.parse(localStorage.getItem('bond-planner-scenarios') || '{}');
+  const names = Object.keys(scenarios);
+  if (names.length === 0) { alert('No saved scenarios to compare.'); return; }
+  const toCompare = names.slice(0, 3);
+
+  let html = '<table><thead><tr><th>Metric</th>';
+  toCompare.forEach(n => html += '<th>' + escHtml(n) + '</th>');
+  html += '</tr></thead><tbody>';
+
+  const metrics = [
+    ['Total Budget', cfg => '\u20AC' + parseInt(cfg.totalBudget).toLocaleString()],
+    ['Runway Amount', cfg => '\u20AC' + parseInt(cfg.runwayAmount).toLocaleString()],
+    ['Parking Amount', cfg => '\u20AC' + (parseInt(cfg.totalBudget) - parseInt(cfg.runwayAmount)).toLocaleString()],
+    ['Parking Tranches', cfg => cfg.trancheCount],
+    ['Runway Sub-periods', cfg => cfg.runwaySubperiods],
+    ['Currency', cfg => cfg.currency],
+    ['Callable', cfg => cfg.callable],
+    ['Ratings', cfg => cfg.ratings.join(', ')],
+    ['Coupon Range', cfg => cfg.couponMin + '% - ' + cfg.couponMax + '%'],
+    ['YTM Range', cfg => cfg.ytmMin + '% - ' + cfg.ytmMax + '%'],
+    ['Max Issuer', cfg => cfg.maxIssuer + '%'],
+    ['Max Sector', cfg => cfg.maxSector + '%'],
+    ['Pinned Bonds', cfg => Object.values(cfg.bondStatus || {}).filter(s => s === 'pinned').length],
+    ['Excluded Bonds', cfg => Object.values(cfg.bondStatus || {}).filter(s => s === 'excluded').length],
+  ];
+
+  metrics.forEach(([label, fn]) => {
+    html += '<tr><td>' + label + '</td>';
+    toCompare.forEach(n => html += '<td>' + fn(scenarios[n]) + '</td>');
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('compare-body').innerHTML = html;
+  document.getElementById('compare-modal').classList.add('active');
+}
+
+function exportCSV() {
+  const filters = getFilters();
+  const buckets = getBuckets();
+  const filtered = BOND_DATA.filter(b => bondPassesFilter(b, filters) || (bondStatus[b.i] === 'pinned'));
+  const allocation = allocatePortfolio(filtered, buckets, filters);
+
+  let csv = 'Bucket,Type,Issuer,ISIN,Full Name,Coupon%,YTM%,Ask Price,Maturity,Rating,Sector,Min Nominal,Allocated\n';
+  for (const bucket of allocation) {
+    for (const b of bucket.bonds) {
+      csv += '"' + bucket.label + '","' + bucket.type + '","' + (b.is || '').replace(/"/g,'""') + '","' + b.i + '","' + (b.fn || '').replace(/"/g,'""') + '",' + b.c + ',' + (b.y || '') + ',' + (b.a || '') + ',"' + b.md + '","' + (b.r || '') + '","' + (b.s || '').replace(/"/g,'""') + '",' + b.mn + ',' + b.allocated.toFixed(0) + '\n';
+    }
+  }
+
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'bond-portfolio-' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ============ RESET ============
+function resetFilters() {
+  document.getElementById('total-budget').value = 900000;
+  document.getElementById('runway-amount').value = 250000;
+  document.getElementById('tranche-count').value = 4;
+  buildTrancheDates();
+  // Reset tranche dates to defaults
+  const dateInputs = document.querySelectorAll('.tranche-date');
+  DEFAULT_TRANCHES.forEach((d, i) => { if (dateInputs[i]) dateInputs[i].value = d; });
+  document.getElementById('runway-subperiods').value = 5;
+  document.querySelector('input[name="currency"][value="EUR"]').checked = true;
+  document.querySelector('input[name="callable"][value="exclude"]').checked = true;
+  document.querySelectorAll('#rating-checkboxes input').forEach(cb => { cb.checked = INVESTMENT_GRADE.has(cb.value); });
+  document.getElementById('coupon-min').value = 0;
+  document.getElementById('coupon-max').value = 100;
+  document.getElementById('ytm-min').value = 0;
+  document.getElementById('ytm-max').value = 100;
+  document.getElementById('max-issuer').value = 20;
+  document.getElementById('max-sector').value = 30;
+  document.getElementById('max-issuer-val').textContent = '20%';
+  document.getElementById('max-sector-val').textContent = '30%';
+  document.getElementById('min-nominal-max').value = 10000;
+  bondStatus = {};
+  recalculate();
+}
+
+// ============ UTILS ============
+function escHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function truncate(str, len) {
+  if (!str) return '';
+  return str.length > len ? str.slice(0, len) + '\u2026' : str;
+}
+
+// ============ START ============
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

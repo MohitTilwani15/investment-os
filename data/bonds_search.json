@@ -1,0 +1,4416 @@
+{
+  "total": 441,
+  "fetched": 441,
+  "bonds": [
+    {
+      "isin": "US037833BH21",
+      "issuer": "Apple",
+      "name": "May 2045",
+      "subtitle": "Apple · USD",
+      "sector": "Computers & Network",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS2892988192",
+      "issuer": "Lufthansa",
+      "name": "Sep 2032",
+      "subtitle": "Lufthansa · EUR",
+      "sector": "Aviation & Aeronautics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US58013MFT62",
+      "issuer": "McDonald's",
+      "name": "Sep 2052",
+      "subtitle": "McDonald's · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "FR001400QC85",
+      "issuer": "Eramet S.A.",
+      "name": "Nov 2029",
+      "subtitle": "Eramet S.A. · EUR",
+      "sector": "Mining",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US68389XCV55",
+      "issuer": "Oracle",
+      "name": "Sep 2064",
+      "subtitle": "Oracle · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US963320BE54",
+      "issuer": "Whirlpool",
+      "name": "Jun 2033",
+      "subtitle": "Whirlpool · USD",
+      "sector": "",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USU9T38AAA86",
+      "issuer": "Under Armour",
+      "name": "Jul 2030",
+      "subtitle": "Under Armour · USD",
+      "sector": "Textiles & Clothing",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US70450YAM57",
+      "issuer": "PayPal",
+      "name": "Jun 2052",
+      "subtitle": "PayPal · USD",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US30303M8J41",
+      "issuer": "Meta Platforms",
+      "name": "Aug 2052",
+      "subtitle": "Meta Platforms · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US68389XCT00",
+      "issuer": "Oracle",
+      "name": "Sep 2034",
+      "subtitle": "Oracle · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USC10602BP10",
+      "issuer": "Bombardier",
+      "name": "Jun 2032",
+      "subtitle": "Bombardier · USD",
+      "sector": "Aviation & Aeronautics",
+      "country": "Canada",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US38148LAF31",
+      "issuer": "Goldman Sachs",
+      "name": "May 2045",
+      "subtitle": "Goldman Sachs · USD",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US458140CH18",
+      "issuer": "Intel",
+      "name": "Feb 2043",
+      "subtitle": "Intel · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US90353TAQ31",
+      "issuer": "Uber",
+      "name": "Sep 2054",
+      "subtitle": "Uber · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US278642AF09",
+      "issuer": "eBay",
+      "name": "Jul 2042",
+      "subtitle": "eBay · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US855244AX79",
+      "issuer": "Starbucks",
+      "name": "Mar 2050",
+      "subtitle": "Starbucks · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "USP2121VAS36",
+      "issuer": "Carnival",
+      "name": "Feb 2033",
+      "subtitle": "Carnival · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US37045VAP58",
+      "issuer": "General Motors",
+      "name": "Apr 2038",
+      "subtitle": "General Motors · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US68389XCJ28",
+      "issuer": "Oracle",
+      "name": "Nov 2032",
+      "subtitle": "Oracle · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US37045VAK61",
+      "issuer": "General Motors",
+      "name": "Apr 2036",
+      "subtitle": "General Motors · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US023135BJ40",
+      "issuer": "Amazon.com",
+      "name": "Aug 2047",
+      "subtitle": "Amazon.com · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US87264AAX37",
+      "issuer": "T-Mobile US",
+      "name": "Apr 2040",
+      "subtitle": "T-Mobile US · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US64110LBA35",
+      "issuer": "Netflix",
+      "name": "Aug 2054",
+      "subtitle": "Netflix · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US713448FN30",
+      "issuer": "PepsiCo",
+      "name": "Jul 2052",
+      "subtitle": "PepsiCo · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US716973AF98",
+      "issuer": "Pfizer",
+      "name": "May 2043",
+      "subtitle": "Pfizer · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS3091660194",
+      "issuer": "ZF Europe Finance B.V.",
+      "name": "Jun 2030",
+      "subtitle": "ZF Europe Finance B.V. · EUR",
+      "sector": "",
+      "country": "Netherlands",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US244199BM65",
+      "issuer": "Deere & Co",
+      "name": "Jan 2055",
+      "subtitle": "Deere & Co · USD",
+      "sector": "Machinery",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US594918CE21",
+      "issuer": "Microsoft Corp.",
+      "name": "Mar 2052",
+      "subtitle": "Microsoft Corp. · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US02079KAF49",
+      "issuer": "Alphabet",
+      "name": "Aug 2050",
+      "subtitle": "Alphabet · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US67066GAH74",
+      "issuer": "NVIDIA",
+      "name": "Apr 2050",
+      "subtitle": "NVIDIA · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US046353AG32",
+      "issuer": "AstraZeneca",
+      "name": "Sep 2042",
+      "subtitle": "AstraZeneca · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US149123CB51",
+      "issuer": "Caterpillar",
+      "name": "Aug 2042",
+      "subtitle": "Caterpillar · USD",
+      "sector": "Machinery",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US478160BV55",
+      "issuer": "Johnson & Johnson",
+      "name": "Mar 2046",
+      "subtitle": "Johnson & Johnson · USD",
+      "sector": "Consumer Goods",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US437076CC49",
+      "issuer": "Home Depot",
+      "name": "Apr 2040",
+      "subtitle": "Home Depot · USD",
+      "sector": "Retail & Stores",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US92343VHG23",
+      "issuer": "Verizon Communications Inc.",
+      "name": "Jan 2036",
+      "subtitle": "Verizon Communications Inc. · USD",
+      "sector": "",
+      "country": "",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USU09513KM06",
+      "issuer": "BMW",
+      "name": "Mar 2035",
+      "subtitle": "BMW · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USK0479SAG32",
+      "issuer": "A.P.Moeller-Maersk A/S",
+      "name": "Sep 2033",
+      "subtitle": "A.P.Moeller-Maersk A/S · USD",
+      "sector": "",
+      "country": "",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US67066GAG91",
+      "issuer": "NVIDIA",
+      "name": "Apr 2040",
+      "subtitle": "NVIDIA · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US70450YAP88",
+      "issuer": "PayPal",
+      "name": "Jun 2034",
+      "subtitle": "PayPal · USD",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US87264ADT97",
+      "issuer": "T-Mobile US",
+      "name": "May 2035",
+      "subtitle": "T-Mobile US · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US097023CJ22",
+      "issuer": "Boeing",
+      "name": "May 2034",
+      "subtitle": "Boeing · USD",
+      "sector": "Aviation & Aeronautics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US68389XCN30",
+      "issuer": "Oracle",
+      "name": "May 2030",
+      "subtitle": "Oracle · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US191216CW80",
+      "issuer": "Coca-Cola",
+      "name": "Jun 2040",
+      "subtitle": "Coca-Cola · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US90353TAP57",
+      "issuer": "Uber",
+      "name": "Sep 2034",
+      "subtitle": "Uber · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US458140CL20",
+      "issuer": "Intel",
+      "name": "Feb 2034",
+      "subtitle": "Intel · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US046353AD01",
+      "issuer": "AstraZeneca",
+      "name": "Sep 2037",
+      "subtitle": "AstraZeneca · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US437076AS19",
+      "issuer": "Home Depot",
+      "name": "Dec 2036",
+      "subtitle": "Home Depot · USD",
+      "sector": "Retail & Stores",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US37045VAZ31",
+      "issuer": "General Motors",
+      "name": "Oct 2032",
+      "subtitle": "General Motors · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "NO0012888769",
+      "issuer": "Katjes International",
+      "name": "Sep 2028",
+      "subtitle": "Katjes International · EUR",
+      "sector": "Consumer Goods",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US855244BM06",
+      "issuer": "Starbucks",
+      "name": "May 2035",
+      "subtitle": "Starbucks · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US883556DF64",
+      "issuer": "Thermo Fisher Scientific Inc.",
+      "name": "Oct 2037",
+      "subtitle": "Thermo Fisher Scientific Inc. · USD",
+      "sector": "",
+      "country": "",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US023135BF28",
+      "issuer": "Amazon.com",
+      "name": "Aug 2037",
+      "subtitle": "Amazon.com · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "USU09513JL42",
+      "issuer": "BMW",
+      "name": "Apr 2032",
+      "subtitle": "BMW · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US58013MEZ32",
+      "issuer": "McDonald's",
+      "name": "Dec 2035",
+      "subtitle": "McDonald's · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US717081EC37",
+      "issuer": "Pfizer",
+      "name": "Dec 2036",
+      "subtitle": "Pfizer · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US458140AN04",
+      "issuer": "Intel",
+      "name": "Dec 2032",
+      "subtitle": "Intel · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US30303M8U95",
+      "issuer": "Meta Platforms",
+      "name": "Aug 2034",
+      "subtitle": "Meta Platforms · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US278642BB85",
+      "issuer": "eBay",
+      "name": "Nov 2032",
+      "subtitle": "eBay · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US149123CL34",
+      "issuer": "Caterpillar",
+      "name": "May 2035",
+      "subtitle": "Caterpillar · USD",
+      "sector": "Machinery",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US87264ADS15",
+      "issuer": "T-Mobile US",
+      "name": "May 2032",
+      "subtitle": "T-Mobile US · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US478160CF96",
+      "issuer": "Johnson & Johnson",
+      "name": "Mar 2037",
+      "subtitle": "Johnson & Johnson · USD",
+      "sector": "Consumer Goods",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US713448GK81",
+      "issuer": "PepsiCo",
+      "name": "Jul 2035",
+      "subtitle": "PepsiCo · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US24422EXU80",
+      "issuer": "Deere & Co",
+      "name": "Jun 2034",
+      "subtitle": "Deere & Co · USD",
+      "sector": "",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US64110LAZ94",
+      "issuer": "Netflix",
+      "name": "Aug 2034",
+      "subtitle": "Netflix · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US37045VBA70",
+      "issuer": "General Motors",
+      "name": "Apr 2030",
+      "subtitle": "General Motors · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US458140BU38",
+      "issuer": "Intel",
+      "name": "Aug 2031",
+      "subtitle": "Intel · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US097023DC69",
+      "issuer": "Boeing",
+      "name": "Feb 2031",
+      "subtitle": "Boeing · USD",
+      "sector": "Aviation & Aeronautics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US89236TKR58",
+      "issuer": "Toyota Motor Credit Corp.",
+      "name": "Jan 2033",
+      "subtitle": "Toyota Motor Credit Corp. · USD",
+      "sector": "Vehicles",
+      "country": "Japan",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US68389XCD57",
+      "issuer": "Oracle",
+      "name": "Mar 2028",
+      "subtitle": "Oracle · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US02079KAL17",
+      "issuer": "Alphabet",
+      "name": "May 2035",
+      "subtitle": "Alphabet · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USU09513KR92",
+      "issuer": "BMW",
+      "name": "Aug 2030",
+      "subtitle": "BMW · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US70450YAL74",
+      "issuer": "PayPal",
+      "name": "Jun 2032",
+      "subtitle": "PayPal · USD",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US855244BC24",
+      "issuer": "Starbucks",
+      "name": "Feb 2032",
+      "subtitle": "Starbucks · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US594918BS26",
+      "issuer": "Microsoft Corp.",
+      "name": "Aug 2036",
+      "subtitle": "Microsoft Corp. · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US30303M8H84",
+      "issuer": "Meta Platforms",
+      "name": "Aug 2032",
+      "subtitle": "Meta Platforms · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US883556DD17",
+      "issuer": "Thermo Fisher Scientific Inc.",
+      "name": "Oct 2032",
+      "subtitle": "Thermo Fisher Scientific Inc. · USD",
+      "sector": "",
+      "country": "",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US278642AW32",
+      "issuer": "eBay",
+      "name": "Mar 2030",
+      "subtitle": "eBay · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US37045VBC37",
+      "issuer": "General Motors",
+      "name": "Apr 2028",
+      "subtitle": "General Motors · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US87264ABF12",
+      "issuer": "T-Mobile US",
+      "name": "Apr 2030",
+      "subtitle": "T-Mobile US · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US89236TMT96",
+      "issuer": "Toyota Motor Credit Corp.",
+      "name": "Oct 2031",
+      "subtitle": "Toyota Motor Credit Corp. · USD",
+      "sector": "Vehicles",
+      "country": "Japan",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US037833FB15",
+      "issuer": "Apple",
+      "name": "May 2035",
+      "subtitle": "Apple · USD",
+      "sector": "Computers & Network",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS0295018070",
+      "issuer": "Tesco PLC",
+      "name": "Apr 2047",
+      "subtitle": "Tesco PLC · EUR",
+      "sector": "",
+      "country": "UK",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "DE000A4DFLQ6",
+      "issuer": "Schaeffler",
+      "name": "Apr 2031",
+      "subtitle": "Schaeffler · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US855244AZ28",
+      "issuer": "Starbucks",
+      "name": "Nov 2030",
+      "subtitle": "Starbucks · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR0010014845",
+      "issuer": "Gie PSA Tresorerie",
+      "name": "Sep 2033",
+      "subtitle": "Gie PSA Tresorerie · EUR",
+      "sector": "Oil & Gas",
+      "country": "Belgium",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US191216DY38",
+      "issuer": "Coca-Cola",
+      "name": "Aug 2034",
+      "subtitle": "Coca-Cola · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR001400DNF5",
+      "issuer": "Bouygues",
+      "name": "Jun 2042",
+      "subtitle": "Bouygues · EUR",
+      "sector": "Constructions & Material",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US58013MFS89",
+      "issuer": "McDonald's",
+      "name": "Sep 2032",
+      "subtitle": "McDonald's · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US70450YAH62",
+      "issuer": "PayPal",
+      "name": "Jun 2030",
+      "subtitle": "PayPal · USD",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USK0479SAF58",
+      "issuer": "A.P.Moeller-Maersk A/S",
+      "name": "Jun 2029",
+      "subtitle": "A.P.Moeller-Maersk A/S · USD",
+      "sector": "",
+      "country": "",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US90353TAN00",
+      "issuer": "Uber",
+      "name": "Jan 2030",
+      "subtitle": "Uber · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US023135CR56",
+      "issuer": "Amazon.com",
+      "name": "Dec 2032",
+      "subtitle": "Amazon.com · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US437076CS90",
+      "issuer": "Home Depot",
+      "name": "Sep 2032",
+      "subtitle": "Home Depot · USD",
+      "sector": "Retail & Stores",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US801060AJ31",
+      "issuer": "Sanofi S.A.",
+      "name": "Nov 2032",
+      "subtitle": "Sanofi S.A. · USD",
+      "sector": "",
+      "country": "",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US24422EWL90",
+      "issuer": "Deere & Co",
+      "name": "Sep 2032",
+      "subtitle": "Deere & Co · USD",
+      "sector": "",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USU74079AQ46",
+      "issuer": "Netflix",
+      "name": "Jun 2030",
+      "subtitle": "Netflix · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US458140CE86",
+      "issuer": "Intel",
+      "name": "Feb 2028",
+      "subtitle": "Intel · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US594918BC73",
+      "issuer": "Microsoft Corp.",
+      "name": "Feb 2035",
+      "subtitle": "Microsoft Corp. · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US713448FM56",
+      "issuer": "PepsiCo",
+      "name": "Jul 2032",
+      "subtitle": "PepsiCo · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US89236TKU87",
+      "issuer": "Toyota Motor Credit Corp.",
+      "name": "May 2030",
+      "subtitle": "Toyota Motor Credit Corp. · USD",
+      "sector": "Vehicles",
+      "country": "Japan",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US717081FB45",
+      "issuer": "Pfizer",
+      "name": "Aug 2031",
+      "subtitle": "Pfizer · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US58013MFM10",
+      "issuer": "McDonald's",
+      "name": "Mar 2030",
+      "subtitle": "McDonald's · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US717081EW90",
+      "issuer": "Pfizer",
+      "name": "Apr 2030",
+      "subtitle": "Pfizer · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "USU74079AN15",
+      "issuer": "Netflix",
+      "name": "Nov 2029",
+      "subtitle": "Netflix · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2791960664",
+      "issuer": "E.ON",
+      "name": "Mar 2044",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US24422EYF05",
+      "issuer": "Deere & Co",
+      "name": "Oct 2030",
+      "subtitle": "Deere & Co · USD",
+      "sector": "",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US30303M8M79",
+      "issuer": "Meta Platforms",
+      "name": "May 2030",
+      "subtitle": "Meta Platforms · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US278642AU75",
+      "issuer": "eBay",
+      "name": "Jun 2027",
+      "subtitle": "eBay · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US097023CM50",
+      "issuer": "Boeing",
+      "name": "Feb 2027",
+      "subtitle": "Boeing · USD",
+      "sector": "Aviation & Aeronautics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "US70450YAS28",
+      "issuer": "PayPal",
+      "name": "Mar 2028",
+      "subtitle": "PayPal · USD",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US87264ACZ66",
+      "issuer": "T-Mobile US",
+      "name": "Mar 2028",
+      "subtitle": "T-Mobile US · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US023135BS49",
+      "issuer": "Amazon.com",
+      "name": "Jun 2030",
+      "subtitle": "Amazon.com · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US191216DP21",
+      "issuer": "Coca-Cola",
+      "name": "Jan 2032",
+      "subtitle": "Coca-Cola · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US855244AR02",
+      "issuer": "Starbucks",
+      "name": "Nov 2028",
+      "subtitle": "Starbucks · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US437076CB65",
+      "issuer": "Home Depot",
+      "name": "Apr 2030",
+      "subtitle": "Home Depot · USD",
+      "sector": "Retail & Stores",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US149123CK50",
+      "issuer": "Caterpillar",
+      "name": "Mar 2031",
+      "subtitle": "Caterpillar · USD",
+      "sector": "Machinery",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US046353AW81",
+      "issuer": "AstraZeneca",
+      "name": "Aug 2030",
+      "subtitle": "AstraZeneca · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A382665",
+      "issuer": "Deutsche Pfandbriefbank",
+      "name": "Sep 2028",
+      "subtitle": "Deutsche Pfandbriefbank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US67066GAF19",
+      "issuer": "NVIDIA",
+      "name": "Apr 2030",
+      "subtitle": "NVIDIA · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US478160DK72",
+      "issuer": "Johnson & Johnson",
+      "name": "Mar 2032",
+      "subtitle": "Johnson & Johnson · USD",
+      "sector": "Consumer Goods",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US67066GAN43",
+      "issuer": "NVIDIA",
+      "name": "Jun 2031",
+      "subtitle": "NVIDIA · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2978482169",
+      "issuer": "E.ON",
+      "name": "Jan 2040",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "USU4866DAC75",
+      "issuer": "KFC / Pizza Hut / Taco Bell",
+      "name": "Jun 2027",
+      "subtitle": "KFC / Pizza Hut / Taco Bell · USD",
+      "sector": "",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US500769KD52",
+      "issuer": "KfW",
+      "name": "Feb 2034",
+      "subtitle": "KfW · USD",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FI4000571260",
+      "issuer": "Finnair Oyj",
+      "name": "May 2029",
+      "subtitle": "Finnair Oyj · EUR",
+      "sector": "Aviation & Aeronautics",
+      "country": "Finland",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US713448GH52",
+      "issuer": "PepsiCo",
+      "name": "Jul 2030",
+      "subtitle": "PepsiCo · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US191216DK34",
+      "issuer": "Coca-Cola",
+      "name": "Mar 2031",
+      "subtitle": "Coca-Cola · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US149123CG49",
+      "issuer": "Caterpillar",
+      "name": "Sep 2029",
+      "subtitle": "Caterpillar · USD",
+      "sector": "Machinery",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US58013MFF68",
+      "issuer": "McDonald's",
+      "name": "Apr 2028",
+      "subtitle": "McDonald's · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US037833FA32",
+      "issuer": "Apple",
+      "name": "May 2032",
+      "subtitle": "Apple · USD",
+      "sector": "Computers & Network",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2895631641",
+      "issuer": "E.ON",
+      "name": "Sep 2038",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US64110LAS51",
+      "issuer": "Netflix",
+      "name": "Apr 2028",
+      "subtitle": "Netflix · USD",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US741503BC97",
+      "issuer": "Booking Holdings",
+      "name": "Mar 2028",
+      "subtitle": "Booking Holdings · USD",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS3015684361",
+      "issuer": "Metro",
+      "name": "Mar 2030",
+      "subtitle": "Metro · EUR",
+      "sector": "Consumer Goods",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US037833DY36",
+      "issuer": "Apple",
+      "name": "Aug 2030",
+      "subtitle": "Apple · USD",
+      "sector": "Computers & Network",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3032045398",
+      "issuer": "DHL Group",
+      "name": "Mar 2040",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US478160CV47",
+      "issuer": "Johnson & Johnson",
+      "name": "Jun 2031",
+      "subtitle": "Johnson & Johnson · USD",
+      "sector": "Consumer Goods",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3080684551",
+      "issuer": "Grenke Finance",
+      "name": "Apr 2030",
+      "subtitle": "Grenke Finance · EUR",
+      "sector": "Internet & Software",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US02079KAD90",
+      "issuer": "Alphabet",
+      "name": "Aug 2030",
+      "subtitle": "Alphabet · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US89236TEM36",
+      "issuer": "Toyota Motor Credit Corp.",
+      "name": "Jan 2028",
+      "subtitle": "Toyota Motor Credit Corp. · USD",
+      "sector": "Vehicles",
+      "country": "Japan",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2976332283",
+      "issuer": "Nestlé Finance",
+      "name": "Jan 2045",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US89236TKQ75",
+      "issuer": "Toyota Motor Credit Corp.",
+      "name": "Jan 2028",
+      "subtitle": "Toyota Motor Credit Corp. · USD",
+      "sector": "Vehicles",
+      "country": "Japan",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2055079904",
+      "issuer": "Wintershall Dea Finance B.V.",
+      "name": "Sep 2031",
+      "subtitle": "Wintershall Dea Finance B.V. · EUR",
+      "sector": "Oil & Gas",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "USU09513KJ76",
+      "issuer": "BMW",
+      "name": "Mar 2028",
+      "subtitle": "BMW · USD",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US14913UAX81",
+      "issuer": "Caterpillar",
+      "name": "Jan 2030",
+      "subtitle": "Caterpillar · USD",
+      "sector": "Machinery",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2970728205",
+      "issuer": "Südzucker Intl Finance B.V.",
+      "name": "Jan 2032",
+      "subtitle": "Südzucker Intl Finance B.V. · EUR",
+      "sector": "Food",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US89236TNG66",
+      "issuer": "Toyota Motor Credit Corp.",
+      "name": "May 2027",
+      "subtitle": "Toyota Motor Credit Corp. · USD",
+      "sector": "Vehicles",
+      "country": "Japan",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US717081EP40",
+      "issuer": "Pfizer",
+      "name": "Sep 2028",
+      "subtitle": "Pfizer · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US30303M8L96",
+      "issuer": "Meta Platforms",
+      "name": "May 2028",
+      "subtitle": "Meta Platforms · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS0350890470",
+      "issuer": "General Electric Capital",
+      "name": "Mar 2038",
+      "subtitle": "General Electric Capital · EUR",
+      "sector": "Across Different Sectors",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS2862984601",
+      "issuer": "EnBW International Finance",
+      "name": "Jul 2036",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US023135BY17",
+      "issuer": "Amazon.com",
+      "name": "May 2028",
+      "subtitle": "Amazon.com · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "US500769KK95",
+      "issuer": "KfW",
+      "name": "Jul 2030",
+      "subtitle": "KfW · USD",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "USD",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US67066GAM69",
+      "issuer": "NVIDIA",
+      "name": "Jun 2028",
+      "subtitle": "NVIDIA · USD",
+      "sector": "Corporate Bonds",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS1955187932",
+      "issuer": "Siemens Finance",
+      "name": "Feb 2039",
+      "subtitle": "Siemens Finance · EUR",
+      "sector": "Electronics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS2802892054",
+      "issuer": "Porsche Holding",
+      "name": "Sep 2032",
+      "subtitle": "Porsche Holding · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3229499101",
+      "issuer": "DHL Group",
+      "name": "Nov 2037",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US713448GA00",
+      "issuer": "PepsiCo",
+      "name": "Feb 2028",
+      "subtitle": "PepsiCo · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2721465271",
+      "issuer": "Heidelberg Materials",
+      "name": "Nov 2033",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A2GSCX1",
+      "issuer": "Mercedes Benz",
+      "name": "Jul 2037",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US437076CH36",
+      "issuer": "Home Depot",
+      "name": "Sep 2028",
+      "subtitle": "Home Depot · USD",
+      "sector": "Retail & Stores",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2595417945",
+      "issuer": "McDonald's",
+      "name": "Mar 2035",
+      "subtitle": "McDonald's · EUR",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2942479044",
+      "issuer": "EnBW International Finance",
+      "name": "Nov 2035",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3178858224",
+      "issuer": "Fresenius",
+      "name": "Mar 2034",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS0161100515",
+      "issuer": "Telecom Italia Finance",
+      "name": "Jan 2033",
+      "subtitle": "Telecom Italia Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Italy",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2630111719",
+      "issuer": "Bayer",
+      "name": "May 2033",
+      "subtitle": "Bayer · EUR",
+      "sector": "Chemistry",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2842061421",
+      "issuer": "Heidelberg Materials",
+      "name": "Jul 2034",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US500769KJ23",
+      "issuer": "KfW",
+      "name": "May 2028",
+      "subtitle": "KfW · USD",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "USD",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2263684933",
+      "issuer": "Nestlé Finance",
+      "name": "Dec 2040",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS3171594636",
+      "issuer": "E.ON International Finance",
+      "name": "Sep 2035",
+      "subtitle": "E.ON International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3185374884",
+      "issuer": "Nestlé Finance",
+      "name": "Sep 2038",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "US24422ETW92",
+      "issuer": "Deere & Co",
+      "name": "Sep 2027",
+      "subtitle": "Deere & Co · USD",
+      "sector": "",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2625968776",
+      "issuer": "BMW Finance",
+      "name": "May 2035",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2584685387",
+      "issuer": "RWE",
+      "name": "Feb 2035",
+      "subtitle": "RWE · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A3LT423",
+      "issuer": "BMW",
+      "name": "Feb 2034",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A383FH4",
+      "issuer": "Semper idem Underberg AG",
+      "name": "Oct 2030",
+      "subtitle": "Semper idem Underberg AG · EUR",
+      "sector": "Consumer Goods",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US191216DJ60",
+      "issuer": "Coca-Cola",
+      "name": "Mar 2028",
+      "subtitle": "Coca-Cola · USD",
+      "sector": "Food",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2747600109",
+      "issuer": "E.ON",
+      "name": "Jan 2036",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2722717555",
+      "issuer": "EnBW International Finance",
+      "name": "May 2034",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2886118236",
+      "issuer": "OMV",
+      "name": "Sep 2036",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS1707075245",
+      "issuer": "Nestlé Finance",
+      "name": "Nov 2037",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS2887901911",
+      "issuer": "BMW",
+      "name": "Aug 2034",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US037833EC07",
+      "issuer": "Apple",
+      "name": "Feb 2028",
+      "subtitle": "Apple · USD",
+      "sector": "Computers & Network",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "BE6285457519",
+      "issuer": "Anheuser-Busch InBev N.V./S.A.",
+      "name": "Mar 2036",
+      "subtitle": "Anheuser-Busch InBev N.V./S.A. · EUR",
+      "sector": "",
+      "country": "Belgium",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2574873183",
+      "issuer": "E.ON",
+      "name": "Jan 2035",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US478160DH44",
+      "issuer": "Johnson & Johnson",
+      "name": "Mar 2028",
+      "subtitle": "Johnson & Johnson · USD",
+      "sector": "Consumer Goods",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US594918BY93",
+      "issuer": "Microsoft Corp.",
+      "name": "Feb 2027",
+      "subtitle": "Microsoft Corp. · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2698773913",
+      "issuer": "BMW Finance",
+      "name": "Oct 2033",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "US02079KAJ60",
+      "issuer": "Alphabet",
+      "name": "Aug 2027",
+      "subtitle": "Alphabet · USD",
+      "sector": "Internet & Software",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS3075490261",
+      "issuer": "BMW Finance",
+      "name": "Nov 2034",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2694874533",
+      "issuer": "Volkswagen Leasing",
+      "name": "Sep 2031",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2784415718",
+      "issuer": "DHL Group",
+      "name": "Mar 2036",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2928478747",
+      "issuer": "Nestlé Finance",
+      "name": "Oct 2036",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS2752873005",
+      "issuer": "Nestlé Finance",
+      "name": "Jan 2037",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "FR001400P3E2",
+      "issuer": "RCI Banque",
+      "name": "Apr 2031",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A4DFLP8",
+      "issuer": "Schaeffler",
+      "name": "Apr 2028",
+      "subtitle": "Schaeffler · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "US046353AN82",
+      "issuer": "AstraZeneca",
+      "name": "Jun 2027",
+      "subtitle": "AstraZeneca · USD",
+      "sector": "Pharmaceuticals & Cosmetics",
+      "country": "USA",
+      "currency": "USD",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS3036647777",
+      "issuer": "Fresenius Medical Care",
+      "name": "Apr 2032",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR001400SSO4",
+      "issuer": "RCI Banque",
+      "name": "Sep 2030",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A30WF84",
+      "issuer": "Deutsche Pfandbriefbank",
+      "name": "Feb 2027",
+      "subtitle": "Deutsche Pfandbriefbank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2237447961",
+      "issuer": "Fresenius",
+      "name": "Jan 2033",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2643320109",
+      "issuer": "Porsche Holding",
+      "name": "Sep 2030",
+      "subtitle": "Porsche Holding · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2982332319",
+      "issuer": "BMW",
+      "name": "Jan 2033",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2589367528",
+      "issuer": "B.A.T. Netherlands Finance BV",
+      "name": "Feb 2031",
+      "subtitle": "B.A.T. Netherlands Finance BV · EUR",
+      "sector": "Alcohol & Tobacco",
+      "country": "UK",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2726335099",
+      "issuer": "Roche Finance Europe B.V.",
+      "name": "Dec 2036",
+      "subtitle": "Roche Finance Europe B.V. · EUR",
+      "sector": "",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "XS2412044641",
+      "issuer": "RWE",
+      "name": "Nov 2033",
+      "subtitle": "RWE · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2978594989",
+      "issuer": "E.ON",
+      "name": "Apr 2033",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2823825802",
+      "issuer": "BMW",
+      "name": "Nov 2032",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2717310945",
+      "issuer": "Nestlé Finance",
+      "name": "Nov 2035",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2745726047",
+      "issuer": "Volkswagen Leasing",
+      "name": "Apr 2031",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A2YNZY4",
+      "issuer": "Mercedes Benz",
+      "name": "Aug 2034",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS0162990229",
+      "issuer": "EDF",
+      "name": "Feb 2033",
+      "subtitle": "EDF · EUR",
+      "sector": "Energy & Water",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2778370051",
+      "issuer": "Metro",
+      "name": "Mar 2029",
+      "subtitle": "Metro · EUR",
+      "sector": "Consumer Goods",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS3178086230",
+      "issuer": "Symrise",
+      "name": "Sep 2032",
+      "subtitle": "Symrise · EUR",
+      "sector": "Chemistry",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2802891833",
+      "issuer": "Porsche Holding",
+      "name": "Sep 2029",
+      "subtitle": "Porsche Holding · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS0162513211",
+      "issuer": "E.ON International Finance",
+      "name": "Feb 2033",
+      "subtitle": "E.ON International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A2YN2V0",
+      "issuer": "Hochtief",
+      "name": "Sep 2031",
+      "subtitle": "Hochtief · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2746662936",
+      "issuer": "T-Mobile US",
+      "name": "May 2032",
+      "subtitle": "T-Mobile US · EUR",
+      "sector": "Telecommunication",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR001400T9Q9",
+      "issuer": "Bque Fédérative du Cr. Mutuel",
+      "name": "Oct 2031",
+      "subtitle": "Bque Fédérative du Cr. Mutuel · EUR",
+      "sector": "",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2673547746",
+      "issuer": "E.ON",
+      "name": "Aug 2033",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR0000471930",
+      "issuer": "Orange",
+      "name": "Jan 2033",
+      "subtitle": "Orange · EUR",
+      "sector": "Telecommunication",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR00140106Z3",
+      "issuer": "RCI Banque",
+      "name": "Jun 2030",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1901055472",
+      "issuer": "EnBW International Finance",
+      "name": "Oct 2033",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1554373834",
+      "issuer": "Fresenius Finance Ireland PLC",
+      "name": "Jan 2032",
+      "subtitle": "Fresenius Finance Ireland PLC · EUR",
+      "sector": "",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2837886287",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Sep 2030",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2577874782",
+      "issuer": "Heidelberg Materials",
+      "name": "May 2032",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR001400KY69",
+      "issuer": "RCI Banque",
+      "name": "Oct 2029",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2462321485",
+      "issuer": "Nestlé Finance",
+      "name": "Mar 2035",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1167667283",
+      "issuer": "Volkswagen International Financial",
+      "name": "Jan 2030",
+      "subtitle": "Volkswagen International Financial · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS3233499089",
+      "issuer": "Fresenius Medical Care",
+      "name": "Nov 2030",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2887896574",
+      "issuer": "MTU Aero Engines",
+      "name": "Sep 2031",
+      "subtitle": "MTU Aero Engines · EUR",
+      "sector": "Aviation & Aeronautics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A2TSTR0",
+      "issuer": "KfW",
+      "name": "Jul 2039",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "More than 10 years"
+    },
+    {
+      "isin": "DE000A383EL9",
+      "issuer": "Hochtief",
+      "name": "May 2030",
+      "subtitle": "Hochtief · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2615940215",
+      "issuer": "Porsche Holding",
+      "name": "Sep 2028",
+      "subtitle": "Porsche Holding · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A3LSYH6",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Jan 2032",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2374594823",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Feb 2030",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "NO0013168005",
+      "issuer": "Karlsberg Brauerei",
+      "name": "May 2029",
+      "subtitle": "Karlsberg Brauerei · EUR",
+      "sector": "Alcohol & Tobacco",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2698713695",
+      "issuer": "Fresenius",
+      "name": "Oct 2030",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2791959906",
+      "issuer": "E.ON",
+      "name": "Mar 2032",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2644423035",
+      "issuer": "DHL Group",
+      "name": "Jul 2033",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A4EB2Y0",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Sep 2031",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR001400H2O3",
+      "issuer": "RCI Banque",
+      "name": "Apr 2027",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2555198162",
+      "issuer": "Nestlé Finance",
+      "name": "Nov 2034",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2862984510",
+      "issuer": "EnBW International Finance",
+      "name": "Jul 2031",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "FR001400N3F1",
+      "issuer": "RCI Banque",
+      "name": "Jan 2029",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2343822503",
+      "issuer": "Volkswagen Leasing",
+      "name": "Jul 2029",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2383886947",
+      "issuer": "Lanxess",
+      "name": "Sep 2027",
+      "subtitle": "Lanxess · EUR",
+      "sector": "Chemistry",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2YPFU9",
+      "issuer": "Mercedes Benz",
+      "name": "Nov 2031",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2350746215",
+      "issuer": "Nestlé Finance",
+      "name": "Feb 2034",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3084418907",
+      "issuer": "DHL Group",
+      "name": "Jun 2032",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3075490188",
+      "issuer": "BMW Finance",
+      "name": "May 2031",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2694872594",
+      "issuer": "Volkswagen Leasing",
+      "name": "Mar 2029",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2177580508",
+      "issuer": "E.ON",
+      "name": "Aug 2031",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3074499511",
+      "issuer": "Heidelberg Materials",
+      "name": "Jul 2030",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2107332640",
+      "issuer": "Goldman Sachs",
+      "name": "Jan 2030",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "FR001400D0F9",
+      "issuer": "Carrefour",
+      "name": "Oct 2028",
+      "subtitle": "Carrefour · EUR",
+      "sector": "Retail & Stores",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2595412631",
+      "issuer": "Nestlé Finance",
+      "name": "Mar 2033",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2815984732",
+      "issuer": "Lufthansa",
+      "name": "May 2030",
+      "subtitle": "Lufthansa · EUR",
+      "sector": "Aviation & Aeronautics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3229496180",
+      "issuer": "DHL Group",
+      "name": "Nov 2031",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3171591889",
+      "issuer": "E.ON International Finance",
+      "name": "Sep 2031",
+      "subtitle": "E.ON International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2077546682",
+      "issuer": "E.ON",
+      "name": "Nov 2031",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A3LH6U5",
+      "issuer": "Mercedes Benz Finance",
+      "name": "May 2031",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3178858497",
+      "issuer": "Fresenius",
+      "name": "Sep 2029",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2887901598",
+      "issuer": "BMW",
+      "name": "Aug 2030",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A4DFCB7",
+      "issuer": "Evonik Industries AG",
+      "name": "Jan 2030",
+      "subtitle": "Evonik Industries AG · EUR",
+      "sector": "",
+      "country": "",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "FR001400WK95",
+      "issuer": "RCI Banque",
+      "name": "Jan 2028",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2TR083",
+      "issuer": "Mercedes Benz",
+      "name": "Feb 2031",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2745725155",
+      "issuer": "Volkswagen Leasing",
+      "name": "Oct 2028",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2463518998",
+      "issuer": "E.ON",
+      "name": "Mar 2031",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A3827R4",
+      "issuer": "Sixt",
+      "name": "Jan 2029",
+      "subtitle": "Sixt · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2084488209",
+      "issuer": "Fresenius Medical Care",
+      "name": "Nov 2029",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2049616894",
+      "issuer": "Siemens Finance",
+      "name": "Sep 2034",
+      "subtitle": "Siemens Finance · EUR",
+      "sector": "Electronics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS3036647694",
+      "issuer": "Fresenius Medical Care",
+      "name": "Dec 2028",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2177122897",
+      "issuer": "DHL Group",
+      "name": "May 2032",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2630112014",
+      "issuer": "Bayer",
+      "name": "Aug 2029",
+      "subtitle": "Bayer · EUR",
+      "sector": "Chemistry",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2722717472",
+      "issuer": "EnBW International Finance",
+      "name": "May 2030",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2643320018",
+      "issuer": "Porsche Holding",
+      "name": "Sep 2027",
+      "subtitle": "Porsche Holding · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2634687912",
+      "issuer": "Bank of America",
+      "name": "Jun 2028",
+      "subtitle": "Bank of America · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2747600018",
+      "issuer": "E.ON",
+      "name": "Jan 2031",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2482872251",
+      "issuer": "Fresenius",
+      "name": "May 2030",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A383TE2",
+      "issuer": "KfW",
+      "name": "Jan 2035",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2536502227",
+      "issuer": "Goldman Sachs",
+      "name": "Sep 2029",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A382988",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Nov 2030",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2282095970",
+      "issuer": "Volkswagen Leasing",
+      "name": "Jan 2029",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2280845145",
+      "issuer": "BMW Finance",
+      "name": "Jan 2033",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2102357105",
+      "issuer": "BMW Finance",
+      "name": "Jan 2032",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2905504754",
+      "issuer": "Knorr Bremse",
+      "name": "Sep 2032",
+      "subtitle": "Knorr Bremse · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2263684776",
+      "issuer": "Nestlé Finance",
+      "name": "Mar 2033",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2976328760",
+      "issuer": "Nestlé Finance",
+      "name": "Jan 2032",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1362373224",
+      "issuer": "Goldman Sachs",
+      "name": "Feb 2031",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2441552192",
+      "issuer": "Goldman Sachs",
+      "name": "Feb 2029",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2886118079",
+      "issuer": "OMV",
+      "name": "Sep 2031",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2154348424",
+      "issuer": "OMV",
+      "name": "Apr 2032",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A382699",
+      "issuer": "Deutsche Pfandbriefbank",
+      "name": "Jan 2030",
+      "subtitle": "Deutsche Pfandbriefbank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2982332400",
+      "issuer": "BMW",
+      "name": "Jul 2029",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2558395278",
+      "issuer": "EnBW International Finance",
+      "name": "Nov 2029",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2292954893",
+      "issuer": "Goldman Sachs",
+      "name": "Jan 2028",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2482887879",
+      "issuer": "RWE",
+      "name": "May 2030",
+      "subtitle": "RWE · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A352ED1",
+      "issuer": "KfW",
+      "name": "Jan 2034",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A289XG8",
+      "issuer": "Mercedes Benz",
+      "name": "May 2030",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2558972415",
+      "issuer": "Continental",
+      "name": "Nov 2027",
+      "subtitle": "Continental · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2621007231",
+      "issuer": "Booking Holdings",
+      "name": "Nov 2028",
+      "subtitle": "Booking Holdings · EUR",
+      "sector": "Hotel & Tourism",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A351WB9",
+      "issuer": "Sixt",
+      "name": "Oct 2027",
+      "subtitle": "Sixt · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2152061904",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Apr 2028",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS3032045471",
+      "issuer": "DHL Group",
+      "name": "Mar 2030",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2695009998",
+      "issuer": "Grenke Finance",
+      "name": "Apr 2027",
+      "subtitle": "Grenke Finance · EUR",
+      "sector": "Internet & Software",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2047500926",
+      "issuer": "E.ON",
+      "name": "Feb 2030",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2438616240",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Jan 2028",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2895631567",
+      "issuer": "E.ON",
+      "name": "Mar 2030",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A2LQHT2",
+      "issuer": "KfW",
+      "name": "May 2033",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "BE6276040431",
+      "issuer": "Anheuser-Busch InBev N.V./S.A.",
+      "name": "Apr 2030",
+      "subtitle": "Anheuser-Busch InBev N.V./S.A. · EUR",
+      "sector": "",
+      "country": "Belgium",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2625968347",
+      "issuer": "BMW Finance",
+      "name": "Jul 2030",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1972547696",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Oct 2027",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A30V9M4",
+      "issuer": "KfW",
+      "name": "Jun 2033",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1948611840",
+      "issuer": "BMW Finance",
+      "name": "Feb 2029",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2942478822",
+      "issuer": "EnBW International Finance",
+      "name": "May 2029",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A2YNZX6",
+      "issuer": "Mercedes Benz",
+      "name": "Feb 2030",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2324724645",
+      "issuer": "Fraport",
+      "name": "Mar 2028",
+      "subtitle": "Fraport · EUR",
+      "sector": "Services",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2189613982",
+      "issuer": "OMV",
+      "name": "Jun 2030",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2047479469",
+      "issuer": "Hella",
+      "name": "Jan 2027",
+      "subtitle": "Hella · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1861206636",
+      "issuer": "Goldman Sachs",
+      "name": "Nov 2028",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A3E5L98",
+      "issuer": "EWE AG",
+      "name": "Jun 2028",
+      "subtitle": "EWE AG · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS1761785077",
+      "issuer": "E.ON International Finance",
+      "name": "Jul 2029",
+      "subtitle": "E.ON International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2530444624",
+      "issuer": "Fresenius Medical Care",
+      "name": "Sep 2027",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2GSE59",
+      "issuer": "KfW",
+      "name": "Sep 2032",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2698773830",
+      "issuer": "BMW Finance",
+      "name": "Oct 2028",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2447564332",
+      "issuer": "BMW Finance",
+      "name": "May 2028",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A2YB7B5",
+      "issuer": "Schaeffler",
+      "name": "Mar 2027",
+      "subtitle": "Schaeffler · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2892988275",
+      "issuer": "Lufthansa",
+      "name": "Sep 2028",
+      "subtitle": "Lufthansa · EUR",
+      "sector": "Aviation & Aeronautics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS1796209010",
+      "issuer": "Goldman Sachs",
+      "name": "Mar 2028",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2242728041",
+      "issuer": "EnBW International Finance",
+      "name": "Oct 2030",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2195096420",
+      "issuer": "Symrise",
+      "name": "Jul 2027",
+      "subtitle": "Symrise · EUR",
+      "sector": "Chemistry",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS0553728709",
+      "issuer": "Deutsche Telekom International Finance",
+      "name": "Oct 2030",
+      "subtitle": "Deutsche Telekom International Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1810653540",
+      "issuer": "Heidelberg Materials",
+      "name": "Apr 2028",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS1936208419",
+      "issuer": "Fresenius",
+      "name": "Feb 2029",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS3028251497",
+      "issuer": "Nordic Investment Bank",
+      "name": "Mar 2032",
+      "subtitle": "Nordic Investment Bank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Finland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2152329053",
+      "issuer": "Fresenius",
+      "name": "Oct 2027",
+      "subtitle": "Fresenius · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2412044567",
+      "issuer": "RWE",
+      "name": "Nov 2028",
+      "subtitle": "RWE · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000NLB4RS5",
+      "issuer": "Norddeutsche Landesbank",
+      "name": "Jul 2028",
+      "subtitle": "Norddeutsche Landesbank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A383P48",
+      "issuer": "KfW",
+      "name": "Oct 2031",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1823502577",
+      "issuer": "BASF SE",
+      "name": "May 2030",
+      "subtitle": "BASF SE · EUR",
+      "sector": "",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2574873266",
+      "issuer": "E.ON",
+      "name": "Jan 2028",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A382962",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Sep 2027",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1917590959",
+      "issuer": "OMV",
+      "name": "Dec 2028",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2555198089",
+      "issuer": "Nestlé Finance",
+      "name": "Jan 2031",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2177580250",
+      "issuer": "E.ON",
+      "name": "Feb 2028",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A169NC2",
+      "issuer": "Mercedes Benz",
+      "name": "May 2028",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A3LT431",
+      "issuer": "BMW",
+      "name": "Nov 2027",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2717309855",
+      "issuer": "Nestlé Finance",
+      "name": "Jan 2030",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS1828033834",
+      "issuer": "Deutsche Telekom International Finance",
+      "name": "Dec 2029",
+      "subtitle": "Deutsche Telekom International Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2018637327",
+      "issuer": "Heidelberg Materials",
+      "name": "Dec 2027",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2584685031",
+      "issuer": "RWE",
+      "name": "Feb 2029",
+      "subtitle": "RWE · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2928133334",
+      "issuer": "Nestlé Finance",
+      "name": "Oct 2030",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2887901325",
+      "issuer": "BMW",
+      "name": "Aug 2027",
+      "subtitle": "BMW · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A3LSYG8",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Jul 2027",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS0984087204",
+      "issuer": "ÖBB-Infrastruktur AG",
+      "name": "Oct 2033",
+      "subtitle": "ÖBB-Infrastruktur AG · EUR",
+      "sector": "Corporate Bonds",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS1702729275",
+      "issuer": "E.ON International Finance",
+      "name": "Oct 2027",
+      "subtitle": "E.ON International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2GSLY0",
+      "issuer": "Mercedes Benz",
+      "name": "Nov 2027",
+      "subtitle": "Mercedes Benz · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2480515662",
+      "issuer": "Wuerth Finance International",
+      "name": "Aug 2030",
+      "subtitle": "Wuerth Finance International · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS0782697071",
+      "issuer": "ÖBB-Infrastruktur AG",
+      "name": "May 2032",
+      "subtitle": "ÖBB-Infrastruktur AG · EUR",
+      "sector": "Corporate Bonds",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2103014291",
+      "issuer": "E.ON",
+      "name": "Sep 2027",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1747444831",
+      "issuer": "BMW Finance",
+      "name": "Jan 2028",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1382791975",
+      "issuer": "Deutsche Telekom International Finance",
+      "name": "Apr 2028",
+      "subtitle": "Deutsche Telekom International Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2055728054",
+      "issuer": "BMW Finance",
+      "name": "Sep 2027",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2176534795",
+      "issuer": "Wuerth Finance International",
+      "name": "Nov 2027",
+      "subtitle": "Wuerth Finance International · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2R9ZU9",
+      "issuer": "Mercedes Benz Finance",
+      "name": "May 2027",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2YN2U2",
+      "issuer": "Hochtief",
+      "name": "Sep 2027",
+      "subtitle": "Hochtief · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2595650222",
+      "issuer": "Landwirtschaftliche Rentenbank",
+      "name": "Sep 2030",
+      "subtitle": "Landwirtschaftliche Rentenbank · EUR",
+      "sector": "",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2595410775",
+      "issuer": "Nestlé Finance",
+      "name": "Dec 2027",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1629387462",
+      "issuer": "Heidelberg Materials",
+      "name": "Jun 2027",
+      "subtitle": "Heidelberg Materials · EUR",
+      "sector": "Constructions & Material",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000CZ45ZK9",
+      "issuer": "Commerzbank AG",
+      "name": "Feb 2028",
+      "subtitle": "Commerzbank AG · EUR",
+      "sector": "",
+      "country": "",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1718418103",
+      "issuer": "BASF SE",
+      "name": "Nov 2027",
+      "subtitle": "BASF SE · EUR",
+      "sector": "",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A30WFV1",
+      "issuer": "Deutsche Pfandbriefbank",
+      "name": "Aug 2026",
+      "subtitle": "Deutsche Pfandbriefbank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS0306646042",
+      "issuer": "ENEL S.p.A.",
+      "name": "Jun 2027",
+      "subtitle": "ENEL S.p.A. · EUR",
+      "sector": "",
+      "country": "Italy",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1707075328",
+      "issuer": "Nestlé Finance",
+      "name": "Nov 2029",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2198879145",
+      "issuer": "Fraport",
+      "name": "Jul 2027",
+      "subtitle": "Fraport · EUR",
+      "sector": "Services",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2154347707",
+      "issuer": "OMV",
+      "name": "Apr 2028",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A3LBMY2",
+      "issuer": "Mercedes Benz Finance Canada",
+      "name": "Feb 2027",
+      "subtitle": "Mercedes Benz Finance Canada · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A11QTF7",
+      "issuer": "KfW",
+      "name": "Apr 2030",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "DE000A2LQSN2",
+      "issuer": "KfW",
+      "name": "Jan 2029",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2350632472",
+      "issuer": "Nestlé Finance",
+      "name": "Jun 2029",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A351MT2",
+      "issuer": "KfW",
+      "name": "Oct 2028",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2286422071",
+      "issuer": "Council of Europe Developm.Bk",
+      "name": "Jan 2031",
+      "subtitle": "Council of Europe Developm.Bk · EUR",
+      "sector": "",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "4 to 10 years"
+    },
+    {
+      "isin": "XS2049616621",
+      "issuer": "Siemens Finance",
+      "name": "Sep 2029",
+      "subtitle": "Siemens Finance · EUR",
+      "sector": "Electronics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A382475",
+      "issuer": "KfW",
+      "name": "Apr 2029",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS1734533372",
+      "issuer": "DHL Group",
+      "name": "Dec 2027",
+      "subtitle": "DHL Group · EUR",
+      "sector": "Transportation",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2209794408",
+      "issuer": "KfW",
+      "name": "Sep 2028",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "DE000A2LQSH4",
+      "issuer": "KfW",
+      "name": "Jun 2028",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS0875797515",
+      "issuer": "Deutsche Telekom International Finance",
+      "name": "Jan 2028",
+      "subtitle": "Deutsche Telekom International Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1874128033",
+      "issuer": "Siemens Finance",
+      "name": "Sep 2027",
+      "subtitle": "Siemens Finance · EUR",
+      "sector": "Electronics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "FR0013476090",
+      "issuer": "RCI Banque",
+      "name": "Jan 2027",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2462321212",
+      "issuer": "Nestlé Finance",
+      "name": "Mar 2027",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A1UDWN5",
+      "issuer": "Siemens Finance",
+      "name": "Mar 2028",
+      "subtitle": "Siemens Finance · EUR",
+      "sector": "Electronics",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS0300113254",
+      "issuer": "Procter & Gamble Co., The",
+      "name": "May 2027",
+      "subtitle": "Procter & Gamble Co., The · EUR",
+      "sector": "Health Care",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2374595044",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Feb 2027",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2555196463",
+      "issuer": "Nestlé Finance",
+      "name": "Mar 2028",
+      "subtitle": "Nestlé Finance · EUR",
+      "sector": "Food",
+      "country": "Switzerland",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2558395351",
+      "issuer": "EnBW International Finance",
+      "name": "Nov 2026",
+      "subtitle": "EnBW International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A194DE7",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Feb 2027",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A2GSFA2",
+      "issuer": "KfW",
+      "name": "Sep 2027",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2084497705",
+      "issuer": "Fresenius Medical Care",
+      "name": "Nov 2026",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A383B10",
+      "issuer": "KfW",
+      "name": "Oct 2027",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A351Y94",
+      "issuer": "KfW",
+      "name": "Aug 2027",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS1893631769",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Oct 2026",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1071747023",
+      "issuer": "ÖBB-Infrastruktur AG",
+      "name": "May 2029",
+      "subtitle": "ÖBB-Infrastruktur AG · EUR",
+      "sector": "Corporate Bonds",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2630111982",
+      "issuer": "Bayer",
+      "name": "Aug 2026",
+      "subtitle": "Bayer · EUR",
+      "sector": "Chemistry",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "DE000A254PP9",
+      "issuer": "KfW",
+      "name": "Mar 2027",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A13SL34",
+      "issuer": "SAP",
+      "name": "Feb 2027",
+      "subtitle": "SAP · EUR",
+      "sector": "Internet & Software",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1557095616",
+      "issuer": "Deutsche Telekom International Finance",
+      "name": "Jan 2027",
+      "subtitle": "Deutsche Telekom International Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1999841445",
+      "issuer": "KfW",
+      "name": "May 2027",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A2YNZW8",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Nov 2026",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "DE000A2DAR65",
+      "issuer": "KfW",
+      "name": "Feb 2027",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1734689620",
+      "issuer": "OMV",
+      "name": "Dec 2026",
+      "subtitle": "OMV · EUR",
+      "sector": "Raw Materials",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2745344601",
+      "issuer": "Volkswagen Leasing",
+      "name": "Oct 2026",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS2069380991",
+      "issuer": "E.ON",
+      "name": "Oct 2026",
+      "subtitle": "E.ON · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1180130939",
+      "issuer": "Coöperatieve Rabobank",
+      "name": "Feb 2027",
+      "subtitle": "Coöperatieve Rabobank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Netherlands",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2625968693",
+      "issuer": "BMW Finance",
+      "name": "Nov 2026",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS1615677280",
+      "issuer": "Landwirtschaftliche Rentenbank",
+      "name": "May 2027",
+      "subtitle": "Landwirtschaftliche Rentenbank · EUR",
+      "sector": "",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "XS2837886014",
+      "issuer": "Volkswagen Financial Services",
+      "name": "Sep 2026",
+      "subtitle": "Volkswagen Financial Services · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1135277140",
+      "issuer": "Shell Finance",
+      "name": "Jan 2027",
+      "subtitle": "Shell Finance · EUR",
+      "sector": "Oil & Gas",
+      "country": "Netherlands",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS2178586157",
+      "issuer": "Continental",
+      "name": "Aug 2026",
+      "subtitle": "Continental · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "DE000BLB6J02",
+      "issuer": "Bayerische Landesbank",
+      "name": "Jan 2027",
+      "subtitle": "Bayerische Landesbank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "XS0691970601",
+      "issuer": "ÖBB-Infrastruktur AG",
+      "name": "Oct 2026",
+      "subtitle": "ÖBB-Infrastruktur AG · EUR",
+      "sector": "Corporate Bonds",
+      "country": "Austria",
+      "currency": "EUR",
+      "maturityBucket": "6 to 12 months"
+    },
+    {
+      "isin": "FR0013267473",
+      "issuer": "Crédit Agricole",
+      "name": "Aug 2027",
+      "subtitle": "Crédit Agricole · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "1 to 2 years"
+    },
+    {
+      "isin": "DE000A289XJ2",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Aug 2026",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1458408561",
+      "issuer": "Goldman Sachs",
+      "name": "Jul 2026",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS2010447238",
+      "issuer": "BMW Finance",
+      "name": "Jul 2026",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "DE000A2TSTU4",
+      "issuer": "KfW",
+      "name": "Sep 2026",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1897340854",
+      "issuer": "KfW",
+      "name": "Sep 2026",
+      "subtitle": "KfW · EUR",
+      "sector": "Banking & Finance",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS2343822842",
+      "issuer": "Volkswagen Leasing",
+      "name": "Jul 2026",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "DE000A2RYD91",
+      "issuer": "Mercedes Benz Finance",
+      "name": "Jun 2026",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS2014291616",
+      "issuer": "Volkswagen Leasing",
+      "name": "Jun 2026",
+      "subtitle": "Volkswagen Leasing · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1397134609",
+      "issuer": "Linde Finance",
+      "name": "Apr 2028",
+      "subtitle": "Linde Finance · EUR",
+      "sector": "Chemistry",
+      "country": "Ireland",
+      "currency": "EUR",
+      "maturityBucket": "2 to 4 years"
+    },
+    {
+      "isin": "XS2178769076",
+      "issuer": "Fresenius Medical Care",
+      "name": "May 2026",
+      "subtitle": "Fresenius Medical Care · EUR",
+      "sector": "Health Care",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1074144871",
+      "issuer": "Goldman Sachs",
+      "name": "Jun 2026",
+      "subtitle": "Goldman Sachs · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "DE000A3LH6T7",
+      "issuer": "Mercedes Benz Finance",
+      "name": "May 2026",
+      "subtitle": "Mercedes Benz Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS2479941499",
+      "issuer": "VISA",
+      "name": "Jun 2026",
+      "subtitle": "VISA · EUR",
+      "sector": "Banking & Finance",
+      "country": "USA",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1829217345",
+      "issuer": "E.ON International Finance",
+      "name": "May 2026",
+      "subtitle": "E.ON International Finance · EUR",
+      "sector": "Energy & Water",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "FR0013334695",
+      "issuer": "RCI Banque",
+      "name": "May 2026",
+      "subtitle": "RCI Banque · EUR",
+      "sector": "Banking & Finance",
+      "country": "France",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1617898363",
+      "issuer": "Deutsche Telekom International Finance",
+      "name": "May 2026",
+      "subtitle": "Deutsche Telekom International Finance · EUR",
+      "sector": "Telecommunication",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1823246803",
+      "issuer": "BMW Finance",
+      "name": "May 2026",
+      "subtitle": "BMW Finance · EUR",
+      "sector": "Vehicles",
+      "country": "Germany",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    },
+    {
+      "isin": "XS1412417617",
+      "issuer": "National Australia Bank",
+      "name": "May 2026",
+      "subtitle": "National Australia Bank · EUR",
+      "sector": "Banking & Finance",
+      "country": "Australia",
+      "currency": "EUR",
+      "maturityBucket": "1 to 6 months"
+    }
+  ]
+}

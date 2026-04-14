@@ -1,0 +1,236 @@
+═══════════════════════════════════════════════════════════════════════════════════════════════════
+  RUNWAY BONDS: DETAILED SCENARIO ANALYSIS WITH LIVE PRICES & YTM                                
+  Budget: €250,000 | Horizon: 3 years (Mar 2027 - Jun 2029)                                      
+  Strategy: Semi-annual laddered maturity (5 x ~€42K)                                             
+  Prices: Live bid/ask from Trade Republic LSX exchange (2026-04-13)                               
+═══════════════════════════════════════════════════════════════════════════════════════════════════
+
+  KEY TERMS:
+  • Coupon = annual interest the bond pays on its face value (€100)
+  • YTM (Yield to Maturity) = your ACTUAL annualized return, factoring in the purchase price
+    → If you buy at 98 and get back 100, the YTM > coupon (you gain on top of coupon)
+    → If you buy at 103 and get back 100, the YTM < coupon (capital loss eats into coupon)
+  • Ask = the price you pay to buy (always use ask for purchase decisions)
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 1: ULTRA-CONSERVATIVE (AAA/AA/A only)                                                │
+│ Highest credit quality. Near-zero default risk. Lowest yield.                                 │
+│ Risk: ★☆☆☆☆ Very Low — These issuers virtually never default                                  │
+│ Pool: 38 bonds (with prices)                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  ▸ H1 2027 (Mar-Jun 2027) | Budget: €42,000 | Eligible: 5
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    DE000A2R9ZU9   Mercedes Benz Finance          0.63%   +2.74%   97.82    2027-05-06   A      €14,000
+    XS2462321212   Nestlé Finance                 0.88%   +2.52%   98.46    2027-03-29   AA-    €14,000
+    DE000A254PP9   KfW                            0.00%   +2.32%   97.81    2027-03-31   AAA    €14,000
+
+  ▸ H2 2027 (Jul-Dec 2027) | Budget: €42,000 | Eligible: 14
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    DE000A382962   Mercedes Benz Finance          3.25%   +2.86%   100.53   2027-09-15   A      €14,000
+    DE000A3LT431   BMW                            3.00%   +2.83%   100.25   2027-11-02   A      €14,000
+    DE000A2GSLY0   Mercedes Benz                  1.00%   +2.78%   97.26    2027-11-15   A      €14,000
+
+  ▸ H1 2028 (Jan-Jun 2028) | Budget: €42,000 | Eligible: 8
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2447564332   BMW Finance                    1.00%   +2.95%   96.08    2028-05-22   A      €14,000
+    DE000A169NC2   Mercedes Benz                  1.38%   +2.83%   97.11    2028-05-11   A      €14,000
+    XS2154347707   OMV                            2.00%   +2.67%   98.72    2028-04-09   A-     €14,000
+
+  ▸ H2 2028 (Jul-Dec 2028) | Budget: €42,000 | Eligible: 5
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2698773830   BMW Finance                    3.88%   +2.97%   102.13   2028-10-04   A      €14,000
+    DE000NLB4RS5   Norddeutsche Landesbank        4.88%   +2.88%   104.28   2028-07-11   AA+    €14,000
+    XS1917590959   OMV                            1.88%   +2.85%   97.54    2028-12-04   A-     €14,000
+
+  ▸ H1 2029 (Jan-Jun 2029) | Budget: €42,000 | Eligible: 6
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS1948611840   BMW Finance                    1.50%   +3.00%   96.00    2029-02-06   A      €14,000
+    XS2942478822   EnBW International Finance     3.00%   +2.99%   100.02   2029-05-20   A-     €14,000
+    DE000A2LQSN2   KfW                            0.75%   +2.64%   95.04    2029-01-15   AAA    €14,000
+
+  ┌─ SCENARIO TOTALS ──────────────────────────────────────────────────────────────────────────┐
+  │ Bonds:           15 picks, 9 issuers, 5 sectors                                              │
+  │ Allocated:       €210,000                                                                   │
+  │ Avg Coupon:      1.93% (what the bond pays on face value)                                    │
+  │ Avg YTM:         2.79% (actual annualized return incl. price paid)                           │
+  │ Est. total P&L:  €11,831 over avg 2.0 years                                                 │
+  │ Avg rating:      A+                                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 2: BALANCED (Investment Grade BBB- and above)                                        │
+│ Standard institutional quality. Very low default risk. Better yield.                          │
+│ Risk: ★★☆☆☆ Low — Investment grade default rate ~0.1-0.3%/year historically                   │
+│ Pool: 73 bonds (with prices)                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  ▸ H1 2027 (Mar-Jun 2027) | Budget: €42,000 | Eligible: 8
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    FR001400H2O3   RCI Banque                     4.50%   +3.35%   101.09   2027-04-06   BBB-   €14,000
+    XS2695009998   Grenke Finance                 7.88%   +3.07%   104.57   2027-04-06   BBB    €14,000
+    DE000A2R9ZU9   Mercedes Benz Finance          0.63%   +2.74%   97.82    2027-05-06   A      €14,000
+
+  ▸ H2 2027 (Jul-Dec 2027) | Budget: €42,000 | Eligible: 24
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2383886947   Lanxess                        0.00%   +3.29%   95.55    2027-09-08   BBB-   €14,000
+    XS2558972415   Continental                    3.62%   +3.06%   100.88   2027-11-30   BBB    €14,000
+    XS1972547696   Volkswagen Financial Service   2.25%   +3.01%   98.92    2027-10-01   BBB+   €14,000
+
+  ▸ H1 2028 (Jan-Jun 2028) | Budget: €42,000 | Eligible: 18
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2292954893   Goldman Sachs                  0.25%   +3.07%   95.16    2028-01-26   BBB+   €14,000
+    XS2152061904   Volkswagen Financial Service   3.38%   +3.05%   100.62   2028-04-06   BBB+   €14,000
+    DE000A3E5L98   EWE AG                         0.25%   +2.96%   94.42    2028-06-08   BBB-   €14,000
+
+  ▸ H2 2028 (Jul-Dec 2028) | Budget: €42,000 | Eligible: 10
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    DE000A382665   Deutsche Pfandbriefbank        3.25%   +4.21%   97.86    2028-09-01   BBB    €14,000
+    XS2745725155   Volkswagen Leasing             3.88%   +3.24%   101.51   2028-10-11   BBB+   €14,000
+    XS2698773830   BMW Finance                    3.88%   +2.97%   102.13   2028-10-04   A      €14,000
+
+  ▸ H1 2029 (Jan-Jun 2029) | Budget: €42,000 | Eligible: 13
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2778370051   Metro                          4.63%   +3.54%   102.93   2029-03-07   BBB-   €14,000
+    FR001400N3F1   RCI Banque                     3.88%   +3.32%   101.44   2029-01-12   BBB-   €14,000
+    XS2694872594   Volkswagen Leasing             4.63%   +3.29%   103.69   2029-03-25   BBB+   €14,000
+
+  ┌─ SCENARIO TOTALS ──────────────────────────────────────────────────────────────────────────┐
+  │ Bonds:           15 picks, 12 issuers, 6 sectors                                             │
+  │ Allocated:       €210,000                                                                   │
+  │ Avg Coupon:      3.13% (what the bond pays on face value)                                    │
+  │ Avg YTM:         3.21% (actual annualized return incl. price paid)                           │
+  │ Est. total P&L:  €13,673 over avg 2.0 years                                                 │
+  │ Avg rating:      BBB                                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 3: YIELD HUNTER (All bonds incl. high-yield & unrated)                               │
+│ Includes BB+, unrated issuers. Higher yield compensates higher risk.                          │
+│ Risk: ★★★☆☆ Medium — Unrated/HY default rate ~1-3%/year, but diversified                      │
+│ Pool: 84 bonds (with prices)                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  ▸ H1 2027 (Mar-Jun 2027) | Budget: €42,000 | Eligible: 9
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    FR001400H2O3   RCI Banque                     4.50%   +3.35%   101.09   2027-04-06   BBB-   €14,000
+    XS2695009998   Grenke Finance                 7.88%   +3.07%   104.57   2027-04-06   BBB    €14,000
+    DE000A2YB7B5   Schaeffler                     2.88%   +2.95%   99.93    2027-03-26   BB+    €14,000
+
+  ▸ H2 2027 (Jul-Dec 2027) | Budget: €42,000 | Eligible: 28
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2383886947   Lanxess                        0.00%   +3.29%   95.55    2027-09-08   BBB-   €14,000
+    XS2643320018   Porsche Holding                4.13%   +3.18%   101.33   2027-09-27   NR     €14,000
+    DE000A351WB9   Sixt                           5.13%   +3.07%   102.95   2027-10-09   NR     €14,000
+
+  ▸ H1 2028 (Jan-Jun 2028) | Budget: €42,000 | Eligible: 20
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2292954893   Goldman Sachs                  0.25%   +3.07%   95.16    2028-01-26   BBB+   €14,000
+    XS2152061904   Volkswagen Financial Service   3.38%   +3.05%   100.62   2028-04-06   BBB+   €14,000
+    XS2324724645   Fraport                        1.88%   +2.99%   97.91    2028-03-31   NR     €14,000
+
+  ▸ H2 2028 (Jul-Dec 2028) | Budget: €42,000 | Eligible: 12
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    NO0012888769   Katjes International           6.75%   +4.93%   104.10   2028-09-21   NR     €14,000
+    DE000A382665   Deutsche Pfandbriefbank        3.25%   +4.21%   97.86    2028-09-01   BBB    €14,000
+    XS2615940215   Porsche Holding                4.50%   +3.42%   102.51   2028-09-27   NR     €14,000
+
+  ▸ H1 2029 (Jan-Jun 2029) | Budget: €42,000 | Eligible: 15
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Alloc
+    ────────────────────────────────────────────────────────────────────────────────────────────
+    XS2778370051   Metro                          4.63%   +3.54%   102.93   2029-03-07   BBB-   €14,000
+    NO0013168005   Karlsberg Brauerei             6.00%   +3.34%   107.60   2029-05-02   NR     €14,000
+    FR001400N3F1   RCI Banque                     3.88%   +3.32%   101.44   2029-01-12   BBB-   €14,000
+
+  ┌─ SCENARIO TOTALS ──────────────────────────────────────────────────────────────────────────┐
+  │ Bonds:           15 picks, 13 issuers, 7 sectors                                             │
+  │ Allocated:       €210,000                                                                   │
+  │ Avg Coupon:      3.93% (what the bond pays on face value)                                    │
+  │ Avg YTM:         3.39% (actual annualized return incl. price paid)                           │
+  │ Est. total P&L:  €14,611 over avg 2.0 years                                                 │
+  │ Avg rating:      NR                                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 4: CORE-SATELLITE (70% IG / 30% High-Yield)                                           │
+│ Blend: 70% investment grade for safety, 30% high-yield for extra income                        │
+│ Risk: ★★☆☆☆ Low-Medium — Diversified approach limits downside while boosting yield              │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Strategy: In each maturity bucket, allocate ~70% to IG and ~30% to highest-yield bonds.
+  This is the RECOMMENDED approach for runway money — balances safety with returns.
+
+  ▸ H1 2027 (Mar-Jun 2027) | IG: €29,400 + HY: €12,600
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Type  Alloc
+    ──────────────────────────────────────────────────────────────────────────────────────────────────
+    FR001400H2O3   RCI Banque                     4.50%   +3.35%   101.09   2027-04-06   BBB-   IG    €14,700
+    XS2695009998   Grenke Finance                 7.88%   +3.07%   104.57   2027-04-06   BBB    IG    €14,700
+    DE000A2YB7B5   Schaeffler                     2.88%   +2.95%   99.93    2027-03-26   BB+    HY    €12,600
+
+  ▸ H2 2027 (Jul-Dec 2027) | IG: €29,400 + HY: €12,600
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Type  Alloc
+    ──────────────────────────────────────────────────────────────────────────────────────────────────
+    XS2383886947   Lanxess                        0.00%   +3.29%   95.55    2027-09-08   BBB-   IG    €14,700
+    XS2558972415   Continental                    3.62%   +3.06%   100.88   2027-11-30   BBB    IG    €14,700
+    XS2643320018   Porsche Holding                4.13%   +3.18%   101.33   2027-09-27   NR     HY    €12,600
+
+  ▸ H1 2028 (Jan-Jun 2028) | IG: €29,400 + HY: €12,600
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Type  Alloc
+    ──────────────────────────────────────────────────────────────────────────────────────────────────
+    XS2292954893   Goldman Sachs                  0.25%   +3.07%   95.16    2028-01-26   BBB+   IG    €14,700
+    XS2152061904   Volkswagen Financial Service   3.38%   +3.05%   100.62   2028-04-06   BBB+   IG    €14,700
+    XS2324724645   Fraport                        1.88%   +2.99%   97.91    2028-03-31   NR     HY    €12,600
+
+  ▸ H2 2028 (Jul-Dec 2028) | IG: €29,400 + HY: €12,600
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Type  Alloc
+    ──────────────────────────────────────────────────────────────────────────────────────────────────
+    DE000A382665   Deutsche Pfandbriefbank        3.25%   +4.21%   97.86    2028-09-01   BBB    IG    €14,700
+    XS2745725155   Volkswagen Leasing             3.88%   +3.24%   101.51   2028-10-11   BBB+   IG    €14,700
+    NO0012888769   Katjes International           6.75%   +4.93%   104.10   2028-09-21   NR     HY    €12,600
+
+  ▸ H1 2029 (Jan-Jun 2029) | IG: €29,400 + HY: €12,600
+    ISIN           Issuer                         Coupon  YTM     Ask     Maturity     Rating  Type  Alloc
+    ──────────────────────────────────────────────────────────────────────────────────────────────────
+    XS2778370051   Metro                          4.63%   +3.54%   102.93   2029-03-07   BBB-   IG    €14,700
+    FR001400N3F1   RCI Banque                     3.88%   +3.32%   101.44   2029-01-12   BBB-   IG    €14,700
+    NO0013168005   Karlsberg Brauerei             6.00%   +3.34%   107.60   2029-05-02   NR     HY    €12,600
+
+  ┌─ SCENARIO TOTALS ──────────────────────────────────────────────────────────────────────────┐
+  │ Bonds:           15 picks (10 IG + 5 HY)                                                     │
+  │ Allocated:       €210,000                                                                   │
+  │ Avg Coupon:      3.77%                                                                       │
+  │ Avg YTM:         3.37%                                                                       │
+  │ Est. total P&L:  €14,481 over ~2 years avg                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════
+  HEAD-TO-HEAD COMPARISON                                                                          
+═══════════════════════════════════════════════════════════════════════════════════════════════════
+
+                          Ultra-Conserv.   Balanced         Yield Hunter     Core-Satellite
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  Avg Coupon              1.93%            3.13%            3.93%            3.77%
+  Avg YTM                 2.79%            3.21%            3.39%            3.37%
+  Est. Total P&L          €11831           €13673           €14611           €14481
+  Extra vs Conservative   baseline         +€1,842         +€2,780         +€2,650
+  Risk                    Very Low          Low-Medium       Medium           Low-Medium
+  Best for                Max safety        Most people      Yield seekers    RECOMMENDED
+
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  💡 RECOMMENDATION: Scenario 4 (Core-Satellite) offers the best risk/reward for runway money.
+     You get ~3.37% YTM with mostly investment-grade bonds and small high-yield satellite.
+     The €2,650 extra vs ultra-conservative is meaningful on €250K.

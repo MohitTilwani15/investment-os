@@ -1,0 +1,132 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║    BOND INVESTMENT RECOMMENDATION - TRADE REPUBLIC CORPORATE BONDS         ║
+║    Total: €900,000 | Date: 2026-04-13 | EUR Corporate Bonds Only           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SECTION A: PARKING BONDS (€600K for stocks/crypto, 4 tranches)              
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠ TRANCHE 1 (€150K, deploy 01.05.2026): NO CORPORATE BONDS AVAILABLE
+  Maturity window too short (< 3 weeks). Options:
+  → Keep in TR cash account (interest ~2.5% p.a.)
+  → Or deploy directly to stocks on 01.05.2026
+
+▸ TRANCHE 2 (€150K, deploy ~Aug 2026): Bonds maturing May-Jul 2026
+  Budget: €150,000 | Eligible bonds (min nom ≤ €10K, non-callable pref): 13
+  RECOMMENDED PICKS (diversified by issuer, highest coupon):
+    1. Mercedes Benz Finance (DE000A3LH6T7)
+       Coupon: 3.500% | Maturity: 2026-05-30 | Rating: A | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    2. Goldman Sachs (XS1074144871)
+       Coupon: 2.875% | Maturity: 2026-06-03 | Rating: BBB+ | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    3. RCI Banque (FR0013334695)
+       Coupon: 1.625% | Maturity: 2026-05-26 | Rating: BBB- | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    4. E.ON International Finance (XS1829217345)
+       Coupon: 1.625% | Maturity: 2026-05-30 | Rating: BBB | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    5. Volkswagen Leasing (XS2014291616)
+       Coupon: 1.500% | Maturity: 2026-06-19 | Rating: BBB+ | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+
+▸ TRANCHE 3 (€150K, deploy ~Nov 2026): Bonds maturing Aug-Oct 2026
+  Budget: €150,000 | Eligible bonds (min nom ≤ €10K, non-callable pref): 10
+  RECOMMENDED PICKS (diversified by issuer, highest coupon):
+    1. Bayer (XS2630111982)
+       Coupon: 4.000% | Maturity: 2026-08-26 | Rating: BBB | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    2. Volkswagen Financial Services (XS2837886014)
+       Coupon: 3.750% | Maturity: 2026-09-10 | Rating: BBB+ | Callable: No
+       Suggested: ~€30,000 (min €1000 increments of €1000)
+    3. Volkswagen Leasing (XS2745344601)
+       Coupon: 3.625% | Maturity: 2026-10-11 | Rating: BBB+ | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    4. ÖBB-Infrastruktur AG (XS0691970601)
+       Coupon: 3.500% | Maturity: 2026-10-19 | Rating: AA+ | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    5. Continental (XS2178586157)
+       Coupon: 2.500% | Maturity: 2026-08-27 | Rating: BBB | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+
+▸ TRANCHE 4 (€150K, deploy ~Feb 2027): Bonds maturing Nov 2026-Feb 2027
+  Budget: €150,000 | Eligible bonds (min nom ≤ €10K, non-callable pref): 16
+  RECOMMENDED PICKS (diversified by issuer, highest coupon):
+    1. Deutsche Pfandbriefbank (DE000A30WF84)
+       Coupon: 5.000% | Maturity: 2027-02-05 | Rating: BBB | Callable: No
+       Suggested: ~€30,000 (min €1000 increments of €1000)
+    2. EnBW International Finance (XS2558395351)
+       Coupon: 3.625% | Maturity: 2026-11-22 | Rating: A- | Callable: No
+       Suggested: ~€30,000 (min €1000 increments of €1000)
+    3. Bayerische Landesbank (DE000BLB6J02)
+       Coupon: 3.500% | Maturity: 2027-01-11 | Rating: AAA | Callable: No
+       Suggested: ~€30,000 (min €1000 increments of €1000)
+    4. BMW Finance (XS2625968693)
+       Coupon: 3.250% | Maturity: 2026-11-22 | Rating: A | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+    5. Mercedes Benz Finance Canada (DE000A3LBMY2)
+       Coupon: 3.000% | Maturity: 2027-02-23 | Rating: A | Callable: No
+       Suggested: ~€30,000 (min €1000.0 increments of €1000.0)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SECTION B: RUNWAY BONDS (€250K, 3-year horizon staggered)                  
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+▸ RUNWAY YEAR 1 (~€83K): Bonds maturing Mar-Jun 2027
+  Budget: €83,000 | Eligible bonds (min nom ≤ €10K, non-callable pref): 9
+  RECOMMENDED PICKS (diversified by issuer, highest coupon):
+    1. Grenke Finance (XS2695009998)
+       Coupon: 7.875% | Maturity: 2027-04-06 | Rating: BBB | Callable: No
+       Suggested: ~€16,600 (min €1000 increments of €1000)
+    2. RCI Banque (FR001400H2O3)
+       Coupon: 4.500% | Maturity: 2027-04-06 | Rating: BBB- | Callable: No
+       Suggested: ~€16,600 (min €1000.0 increments of €1000.0)
+    3. Schaeffler (DE000A2YB7B5)
+       Coupon: 2.875% | Maturity: 2027-03-26 | Rating: BB+ | Callable: No
+       Suggested: ~€16,600 (min €1000 increments of €1000)
+    4. Heidelberg Materials (XS1629387462)
+       Coupon: 1.500% | Maturity: 2027-06-14 | Rating: BBB | Callable: No
+       Suggested: ~€16,600 (min €1000.0 increments of €1000.0)
+    5. Nestlé Finance (XS2462321212)
+       Coupon: 0.875% | Maturity: 2027-03-29 | Rating: AA- | Callable: No
+       Suggested: ~€16,600 (min €1000.0 increments of €1000.0)
+
+▸ RUNWAY YEAR 2 (~€83K): Bonds maturing Jul 2027-Jun 2028
+  Budget: €83,000 | Eligible bonds (min nom ≤ €10K, non-callable pref): 49
+  RECOMMENDED PICKS (diversified by issuer, highest coupon):
+    1. Sixt (DE000A351WB9)
+       Coupon: 5.125% | Maturity: 2027-10-09 | Rating: NR | Callable: No
+       Suggested: ~€16,600 (min €1000 increments of €1000)
+    2. Porsche Holding (XS2643320018)
+       Coupon: 4.125% | Maturity: 2027-09-27 | Rating: NR | Callable: No
+       Suggested: ~€16,600 (min €1000 increments of €1000)
+    3. Fresenius Medical Care (XS2530444624)
+       Coupon: 3.875% | Maturity: 2027-09-20 | Rating: BBB- | Callable: No
+       Suggested: ~€16,600 (min €1000 increments of €1000)
+    4. Continental (XS2558972415)
+       Coupon: 3.625% | Maturity: 2027-11-30 | Rating: BBB | Callable: No
+       Suggested: ~€16,600 (min €1000.0 increments of €1000.0)
+    5. Nestlé Finance (XS2595410775)
+       Coupon: 3.500% | Maturity: 2027-12-13 | Rating: AA- | Callable: No
+       Suggested: ~€16,600 (min €1000.0 increments of €1000.0)
+
+▸ RUNWAY YEAR 3 (~€84K): Bonds maturing Jul 2028-Jun 2029
+  Budget: €84,000 | Eligible bonds (min nom ≤ €10K, non-callable pref): 28
+  RECOMMENDED PICKS (diversified by issuer, highest coupon):
+    1. Katjes International (NO0012888769)
+       Coupon: 6.750% | Maturity: 2028-09-21 | Rating: NR | Callable: No
+       Suggested: ~€16,800 (min €1000 increments of €1000)
+    2. Karlsberg Brauerei (NO0013168005)
+       Coupon: 6.000% | Maturity: 2029-05-02 | Rating: NR | Callable: No
+       Suggested: ~€16,800 (min €1000 increments of €1000)
+    3. Norddeutsche Landesbank (DE000NLB4RS5)
+       Coupon: 4.875% | Maturity: 2028-07-11 | Rating: AA+ | Callable: No
+       Suggested: ~€16,800 (min €1000 increments of €1000)
+    4. Metro (XS2778370051)
+       Coupon: 4.625% | Maturity: 2029-03-07 | Rating: BBB- | Callable: No
+       Suggested: ~€16,800 (min €1000 increments of €1000)
+    5. Volkswagen Leasing (XS2694872594)
+       Coupon: 4.625% | Maturity: 2029-03-25 | Rating: BBB+ | Callable: No
+       Suggested: ~€16,800 (min €1000 increments of €1000)
+

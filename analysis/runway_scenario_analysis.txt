@@ -1,0 +1,143 @@
+═══════════════════════════════════════════════════════════════════════════════
+  RUNWAY BONDS: DETAILED SCENARIO ANALYSIS                                   
+  Budget: €250,000 | Horizon: 3 years (Mar 2027 - Jun 2029)                  
+  Strategy: Semi-annual laddered maturity (5 x €42,000 + buffer)              
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 1: ULTRA-CONSERVATIVE (Safety First)                              │
+│ Only AAA, AA, A rated bonds. Lowest risk, lowest yield.                    │
+│ Risk: ★☆☆☆☆ Very Low                                                       │
+│ Pool: 38 bonds                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  ▸ H1 2027 (Mar-Jun) | Budget: €42,000 | Eligible: 5
+    XS2462321212 Nestlé Finance               | 0.88% | 2027-03-29 | AA-  | 1.0y | €14,000
+    DE000A2R9ZU9 Mercedes Benz Finance        | 0.63% | 2027-05-06 | A    | 1.1y | €14,000
+    XS1615677280 Landwirtschaftliche Rentenbank | 0.63% | 2027-05-18 | AAA  | 1.1y | €14,000
+
+  ▸ H2 2027 (Jul-Dec) | Budget: €42,000 | Eligible: 14
+    XS2595410775 Nestlé Finance               | 3.50% | 2027-12-13 | AA-  | 1.7y | €14,000
+    DE000A382962 Mercedes Benz Finance        | 3.25% | 2027-09-15 | A    | 1.4y | €14,000
+    XS2887901325 BMW                          | 3.00% | 2027-08-27 | A    | 1.4y | €14,000
+
+  ▸ H1 2028 (Jan-Jun) | Budget: €42,000 | Eligible: 8
+    XS2555196463 Nestlé Finance               | 3.00% | 2028-03-15 | AA-  | 1.9y | €14,000
+    DE000A1UDWN5 Siemens Finance              | 2.88% | 2028-03-10 | A+   | 1.9y | €14,000
+    XS2154347707 OMV                          | 2.00% | 2028-04-09 | A-   | 2.0y | €14,000
+
+  ▸ H2 2028 (Jul-Dec) | Budget: €42,000 | Eligible: 5
+    DE000NLB4RS5 Norddeutsche Landesbank      | 4.88% | 2028-07-11 | AA+  | 2.2y | €14,000
+    XS2698773830 BMW Finance                  | 3.88% | 2028-10-04 | A    | 2.5y | €14,000
+    DE000A351MT2 KfW                          | 3.13% | 2028-10-10 | AAA  | 2.5y | €14,000
+
+  ▸ H1 2029 (Jan-Jun) | Budget: €42,000 | Eligible: 6
+    XS2942478822 EnBW International Finance   | 3.00% | 2029-05-20 | A-   | 3.1y | €14,000
+    DE000A382475 KfW                          | 2.63% | 2029-04-26 | AAA  | 3.0y | €14,000
+    XS1071747023 ÖBB-Infrastruktur AG         | 2.25% | 2029-05-28 | AA+  | 3.1y | €14,000
+
+  ┌─ SCENARIO SUMMARY ──────────────────────────────────────────────────────┐
+  │ Total allocated:       €210,000                                          │
+  │ Bonds selected:        15 across 11 issuers, 8 sectors                   │
+  │ Est. total interest:   €11,850                                           │
+  │ Est. avg annual yield: 2.83% (weighted by time held)                     │
+  │ Avg time to maturity:  2.0 years                                         │
+  │ Avg portfolio rating:  AA-                                               │
+  │ Callable bonds:        None                                              │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 2: BALANCED (Quality + Yield)                                     │
+│ Investment grade (AAA to BBB-). Good balance of safety and return.         │
+│ Risk: ★★☆☆☆ Low-Medium                                                     │
+│ Pool: 73 bonds                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  ▸ H1 2027 (Mar-Jun) | Budget: €42,000 | Eligible: 8
+    XS2695009998 Grenke Finance               | 7.88% | 2027-04-06 | BBB  | 1.0y | €14,000
+    FR001400H2O3 RCI Banque                   | 4.50% | 2027-04-06 | BBB- | 1.0y | €14,000
+    XS1629387462 Heidelberg Materials         | 1.50% | 2027-06-14 | BBB  | 1.2y | €14,000
+
+  ▸ H2 2027 (Jul-Dec) | Budget: €42,000 | Eligible: 24
+    XS2530444624 Fresenius Medical Care       | 3.88% | 2027-09-20 | BBB- | 1.4y | €14,000
+    XS2558972415 Continental                  | 3.62% | 2027-11-30 | BBB  | 1.6y | €14,000
+    XS2595410775 Nestlé Finance               | 3.50% | 2027-12-13 | AA-  | 1.7y | €14,000
+
+  ▸ H1 2028 (Jan-Jun) | Budget: €42,000 | Eligible: 18
+    XS2574873266 E.ON                         | 3.50% | 2028-01-12 | BBB  | 1.7y | €14,000
+    XS2152061904 Volkswagen Financial Services | 3.38% | 2028-04-06 | BBB+ | 2.0y | €14,000
+    XS0875797515 Deutsche Telekom International Finance | 3.25% | 2028-01-17 | BBB+ | 1.8y | €14,000
+
+  ▸ H2 2028 (Jul-Dec) | Budget: €42,000 | Eligible: 10
+    DE000NLB4RS5 Norddeutsche Landesbank      | 4.88% | 2028-07-11 | AA+  | 2.2y | €14,000
+    XS2698773830 BMW Finance                  | 3.88% | 2028-10-04 | A    | 2.5y | €14,000
+    XS2745725155 Volkswagen Leasing           | 3.88% | 2028-10-11 | BBB+ | 2.5y | €14,000
+
+  ▸ H1 2029 (Jan-Jun) | Budget: €42,000 | Eligible: 13
+    XS2778370051 Metro                        | 4.63% | 2029-03-07 | BBB- | 2.9y | €14,000
+    XS2694872594 Volkswagen Leasing           | 4.63% | 2029-03-25 | BBB+ | 2.9y | €14,000
+    FR001400N3F1 RCI Banque                   | 3.88% | 2029-01-12 | BBB- | 2.8y | €14,000
+
+  ┌─ SCENARIO SUMMARY ──────────────────────────────────────────────────────┐
+  │ Total allocated:       €210,000                                          │
+  │ Bonds selected:        15 across 13 issuers, 9 sectors                   │
+  │ Est. total interest:   €16,475                                           │
+  │ Est. avg annual yield: 4.03% (weighted by time held)                     │
+  │ Avg time to maturity:  1.9 years                                         │
+  │ Avg portfolio rating:  BBB+                                              │
+  │ Callable bonds:        None                                              │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SCENARIO 4: AGGRESSIVE (Include High-Yield & Unrated)                      │
+│ All bonds including BB+ and unrated. Higher yield, higher risk.            │
+│ Risk: ★★★★☆ Medium-High                                                    │
+│ Pool: 84 bonds                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  ▸ H1 2027 (Mar-Jun) | Budget: €42,000 | Eligible: 9
+    XS2695009998 Grenke Finance               | 7.88% | 2027-04-06 | BBB  | 1.0y | €14,000
+    FR001400H2O3 RCI Banque                   | 4.50% | 2027-04-06 | BBB- | 1.0y | €14,000
+    DE000A2YB7B5 Schaeffler                   | 2.88% | 2027-03-26 | BB+  | 1.0y | €14,000
+
+  ▸ H2 2027 (Jul-Dec) | Budget: €42,000 | Eligible: 28
+    DE000A351WB9 Sixt                         | 5.13% | 2027-10-09 | NR   | 1.5y | €14,000
+    XS2643320018 Porsche Holding              | 4.13% | 2027-09-27 | NR   | 1.5y | €14,000
+    XS2530444624 Fresenius Medical Care       | 3.88% | 2027-09-20 | BBB- | 1.4y | €14,000
+
+  ▸ H1 2028 (Jan-Jun) | Budget: €42,000 | Eligible: 20
+    XS2574873266 E.ON                         | 3.50% | 2028-01-12 | BBB  | 1.7y | €14,000
+    XS2152061904 Volkswagen Financial Services | 3.38% | 2028-04-06 | BBB+ | 2.0y | €14,000
+    XS0875797515 Deutsche Telekom International Finance | 3.25% | 2028-01-17 | BBB+ | 1.8y | €14,000
+
+  ▸ H2 2028 (Jul-Dec) | Budget: €42,000 | Eligible: 12
+    NO0012888769 Katjes International         | 6.75% | 2028-09-21 | NR   | 2.4y | €14,000
+    DE000NLB4RS5 Norddeutsche Landesbank      | 4.88% | 2028-07-11 | AA+  | 2.2y | €14,000
+    XS2615940215 Porsche Holding              | 4.50% | 2028-09-27 | NR   | 2.5y | €14,000
+
+  ▸ H1 2029 (Jan-Jun) | Budget: €42,000 | Eligible: 15
+    NO0013168005 Karlsberg Brauerei           | 6.00% | 2029-05-02 | NR   | 3.1y | €14,000
+    XS2778370051 Metro                        | 4.63% | 2029-03-07 | BBB- | 2.9y | €14,000
+    XS2694872594 Volkswagen Leasing           | 4.63% | 2029-03-25 | BBB+ | 2.9y | €14,000
+
+  ┌─ SCENARIO SUMMARY ──────────────────────────────────────────────────────┐
+  │ Total allocated:       €210,000                                          │
+  │ Bonds selected:        15 across 14 issuers, 8 sectors                   │
+  │ Est. total interest:   €19,106                                           │
+  │ Est. avg annual yield: 4.73% (weighted by time held)                     │
+  │ Avg time to maturity:  1.9 years                                         │
+  │ Avg portfolio rating:  BB                                                │
+  │ Callable bonds:        None                                              │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+  SCENARIO COMPARISON                                                         
+═══════════════════════════════════════════════════════════════════════════════
+
+  Metric                    Ultra-Conserv.    Balanced         Aggressive      
+  ─────────────────────────────────────────────────────────────────────────────
+  Est. total interest       €11850             €16475            €19106
+  Avg annual yield          2.83%             4.03%            4.73%
+  Risk level                Very Low          Low-Medium       Medium-High
+  Default probability       ~0.05%/yr         ~0.2%/yr         ~0.5-2%/yr
+  Extra vs conservative     baseline          +€4,625         +€7,256
